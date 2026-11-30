@@ -1,4 +1,5 @@
 <!doctype html>
+
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -27,48 +28,49 @@
     .mode-toggle{display:inline-flex;gap:6px;background:#f0f3f8;border-radius:10px;padding:4px;margin:6px 0 14px}.mode-toggle button{border:0;background:transparent;padding:8px 16px;border-radius:7px;font-weight:750;font-size:13px;color:#66758a}.mode-toggle button.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px #10233f12}.mode-toggle button.debit-active.active{color:var(--red)}
     .inline-edit-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.inline-edit-box input{border:1px solid #dce3ec;border-radius:8px;padding:7px 10px;min-width:200px}
 
-    /* Target Customer Internet Banking Preview (#customerView) */
-    .hb-mobile-preview-wrap{display:flex;justify-content:center;padding:6px 0 10px}
-    .hb-phone-frame{width:100%;max-width:420px;background:#f7f8fa;border:1px solid #dce2ea;border-radius:36px;box-shadow:0 22px 54px rgba(16,35,63,.14);overflow:hidden}
-    .hb-phone-body{padding:18px 16px 14px}
-    .hb-cib-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.06em;color:#0b2447;text-transform:uppercase;margin-bottom:8px}
-    .hb-cib-monogram{font-size:20px;font-weight:900;font-style:italic;letter-spacing:-.08em;color:#0b2447;line-height:1}
-    .hb-cib-greeting{font-size:27px;font-weight:800;letter-spacing:-.03em;color:#0f172a;line-height:1.15;margin:0}
-    .hb-cib-sub{font-size:13px;color:#64748b;margin:2px 0 14px}
-    .hb-cib-hero{background:linear-gradient(155deg,#0c284d 0%,#071933 100%);color:#fff;border-radius:16px;padding:18px 18px 14px;box-shadow:0 10px 24px rgba(12,40,77,.2)}
-    .hb-cib-avail-label{text-align:center;font-size:12px;color:rgba(255,255,255,.82)}
-    .hb-cib-avail-val{text-align:center;font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:3px 0 14px;font-variant-numeric:tabular-nums}
-    .hb-cib-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
-    .hb-cib-split-right{text-align:right}
-    .hb-cib-mini-label{font-size:11px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:4px}
-    .hb-cib-split-right .hb-cib-mini-label{justify-content:flex-end}
-    .hb-cib-mini-val{font-size:13px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
-    .hb-cib-mini-sub{font-size:10px;color:rgba(255,255,255,.72);margin-top:1px}
-    .hb-cib-holder{text-align:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.92);padding-top:11px;font-variant-numeric:tabular-nums}
-    .hb-cib-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;text-align:center}
-    .hb-cib-act-btn{background:transparent;border:0;padding:6px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#0b2447;font-size:9px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
-    .hb-cib-act-btn:hover{background:rgba(11,36,71,.06)}
-    .hb-cib-act-ico{font-size:18px;line-height:1}
-    .hb-cib-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:15px 16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
-    .hb-cib-card-eyebrow{font-size:11px;color:#64748b}
-    .hb-cib-acct-type{font-size:21px;font-weight:800;color:#0f172a;margin:2px 0 10px}
-    .hb-cib-acct-pill{background:#f3f4f6;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:600;color:#1e293b;display:flex;align-items:center;gap:7px;margin-bottom:12px}
-    .hb-cib-acct-bal{font-size:22px;font-weight:800;color:#0f172a;line-height:1.2;font-variant-numeric:tabular-nums}
-    .hb-cib-apy{font-size:11px;color:#64748b;margin-top:2px;display:flex;align-items:center;gap:4px}
-    .hb-cib-tx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-    .hb-cib-tx-title{font-size:15px;font-weight:800;color:#0f172a;margin:0}
-    .hb-cib-view-all{background:none;border:0;padding:0;font-size:12px;font-weight:600;color:#2563eb}
-    .hb-cib-tx-list{display:flex;flex-direction:column;gap:12px}
-    .hb-cib-tx-row{display:flex;align-items:center;gap:11px}
-    .hb-cib-tx-badge{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;flex-shrink:0}
-    .hb-cib-tx-badge.credit{background:#dcfce7;color:#15803d}
-    .hb-cib-tx-badge.debit{background:#fee2e2;color:#b91c1c}
-    .hb-cib-tx-amt{font-size:13px;font-weight:800;color:#0f172a;line-height:1.2;font-variant-numeric:tabular-nums}
-    .hb-cib-tx-desc{font-size:11px;color:#64748b}
-    .hb-cib-bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e2e8f0;padding:8px 4px 10px}
-    .hb-cib-nav-btn{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#475569;font-weight:600;padding:4px}
-    .hb-cib-nav-btn.active{color:#0b2447;font-weight:800}
-    .hb-cib-nav-ico{font-size:15px;line-height:1}
+/* Target Customer Internet Banking Preview (#customerView) */
+.hb-mobile-preview-wrap{display:flex;justify-content:center;padding:6px 0 10px}
+.hb-phone-frame{width:100%;max-width:420px;background:#f7f8fa;border:1px solid #dce2ea;border-radius:36px;box-shadow:0 22px 54px rgba(16,35,63,.14);overflow:hidden}
+.hb-phone-body{padding:18px 16px 14px}
+.hb-cib-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.06em;color:#0b2447;text-transform:uppercase;margin-bottom:8px}
+.hb-cib-monogram{font-size:20px;font-weight:900;font-style:italic;letter-spacing:-.08em;color:#0b2447;line-height:1}
+.hb-cib-greeting{font-size:27px;font-weight:800;letter-spacing:-.03em;color:#0f172a;line-height:1.15;margin:0}
+.hb-cib-sub{font-size:13px;color:#64748b;margin:2px 0 14px}
+.hb-cib-hero{background:linear-gradient(155deg,#0c284d 0%,#071933 100%);color:#fff;border-radius:16px;padding:18px 18px 14px;box-shadow:0 10px 24px rgba(12,40,77,.2)}
+.hb-cib-avail-label{text-align:center;font-size:12px;color:rgba(255,255,255,.82)}
+.hb-cib-avail-val{text-align:center;font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:3px 0 14px;font-variant-numeric:tabular-nums}
+.hb-cib-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+.hb-cib-split-right{text-align:right}
+.hb-cib-mini-label{font-size:11px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:4px}
+.hb-cib-split-right .hb-cib-mini-label{justify-content:flex-end}
+.hb-cib-mini-val{font-size:13px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.hb-cib-mini-sub{font-size:10px;color:rgba(255,255,255,.72);margin-top:1px}
+.hb-cib-holder{text-align:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.92);padding-top:11px;font-variant-numeric:tabular-nums}
+.hb-cib-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;text-align:center}
+.hb-cib-act-btn{background:transparent;border:0;padding:6px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#0b2447;font-size:9px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.hb-cib-act-btn:hover{background:rgba(11,36,71,.06)}
+.hb-cib-act-ico{font-size:18px;line-height:1}
+.hb-cib-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:15px 16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.hb-cib-card-eyebrow{font-size:11px;color:#64748b}
+.hb-cib-acct-type{font-size:21px;font-weight:800;color:#0f172a;margin:2px 0 10px}
+.hb-cib-acct-pill{background:#f3f4f6;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:600;color:#1e293b;display:flex;align-items:center;gap:7px;margin-bottom:12px}
+.hb-cib-acct-bal{font-size:22px;font-weight:800;color:#0f172a;line-height:1.2;font-variant-numeric:tabular-nums}
+.hb-cib-apy{font-size:11px;color:#64748b;margin-top:2px;display:flex;align-items:center;gap:4px}
+.hb-cib-tx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hb-cib-tx-title{font-size:15px;font-weight:800;color:#0f172a;margin:0}
+.hb-cib-view-all{background:none;border:0;padding:0;font-size:12px;font-weight:600;color:#2563eb}
+.hb-cib-tx-list{display:flex;flex-direction:column;gap:12px}
+.hb-cib-tx-row{display:flex;align-items:center;gap:11px}
+.hb-cib-tx-badge{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;flex-shrink:0}
+.hb-cib-tx-badge.credit{background:#dcfce7;color:#15803d}
+.hb-cib-tx-badge.debit{background:#fee2e2;color:#b91c1c}
+.hb-cib-tx-amt{font-size:13px;font-weight:800;color:#0f172a;line-height:1.2;font-variant-numeric:tabular-nums}
+.hb-cib-tx-desc{font-size:11px;color:#64748b}
+.hb-cib-bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e2e8f0;padding:8px 4px 10px}
+.hb-cib-nav-btn{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#475569;font-weight:600;padding:4px}
+.hb-cib-nav-btn.active{color:#0b2447;font-weight:800}
+.hb-cib-nav-ico{font-size:15px;line-height:1}
+
   </style>
 </head>
 <body>
@@ -83,161 +85,163 @@
       </div>
     </section>
 
-    <section id="pendingView" class="hidden"><div class="card" style="max-width:720px;margin:50px auto;padding:36px"><div class="eyebrow">Registration status</div><h1 style="margin:8px 0 5px">Your registration is awaiting approval</h1><p class="muted">Thank you for registering with Horizon Bank. Your email has been confirmed, and your registration is awaiting administrator approval. You will be able to access your customer dashboard once your registration is approved.</p><div id="pendingMessage" class="message">Your registration is currently pending review.</div><button id="pendingSignOut" class="secondary" type="button">Sign out</button></div></section>
+<section id="pendingView" class="hidden"><div class="card" style="max-width:720px;margin:50px auto;padding:36px"><div class="eyebrow">Registration status</div><h1 style="margin:8px 0 5px">Your registration is awaiting approval</h1><p class="muted">Thank you for registering with Horizon Bank. Your email has been confirmed, and your registration is awaiting administrator approval. You will be able to access your customer dashboard once your registration is approved.</p><div id="pendingMessage" class="message">Your registration is currently pending review.</div><button id="pendingSignOut" class="secondary" type="button">Sign out</button></div></section>
 
-    <section id="rejectedView" class="hidden"><div class="card" style="max-width:720px;margin:50px auto;padding:36px"><div class="eyebrow">Registration status</div><h1 style="margin:8px 0 5px">We could not approve this registration</h1><p class="muted">Your registration has not been approved. Please contact the prototype administrator for further information.</p><button id="rejectedSignOut" class="secondary" type="button">Sign out</button></div></section>
+<section id="rejectedView" class="hidden"><div class="card" style="max-width:720px;margin:50px auto;padding:36px"><div class="eyebrow">Registration status</div><h1 style="margin:8px 0 5px">We could not approve this registration</h1><p class="muted">Your registration has not been approved. Please contact the prototype administrator for further information.</p><button id="rejectedSignOut" class="secondary" type="button">Sign out</button></div></section>
 
-    <section id="customerView" class="hidden">
-      <div class="hb-mobile-preview-wrap">
-        <div class="hb-phone-frame">
-          <div class="hb-phone-body">
-            <div class="hb-cib-top">
-              <span class="hb-cib-monogram" aria-hidden="true">A</span>
-              <span>CUSTOMER INTERNET BANKING</span>
-            </div>
-            <h1 class="hb-cib-greeting" id="customerGreeting">Welcome, Alexander</h1>
-            <p class="hb-cib-sub">Here is your account overview.</p>
-
-            <section class="hb-cib-hero" id="accountBalanceCard">
-              <div class="hb-cib-avail-label">Available balance</div>
-              <div class="hb-cib-avail-val" id="availableBalanceView">$0.00</div>
-              <div class="hb-cib-split">
-                <div>
-                  <div class="hb-cib-mini-label">Pending Transactions</div>
-                  <div class="hb-cib-mini-val" id="pendingTransactionsView">$0.00</div>
-                </div>
-                <div class="hb-cib-split-right">
-                  <div class="hb-cib-mini-label">ⓘ Current balance</div>
-                  <div class="hb-cib-mini-val" id="customerBalance">$0.00</div>
-                  <div class="hb-cib-mini-sub" id="currentBalancePendingNote">(includes $0.00 pending)</div>
-                </div>
-              </div>
-              <div class="hb-cib-holder" id="accountLabel">Account information</div>
-            </section>
-
-            <div class="hb-cib-actions" role="group" aria-label="Quick banking actions">
-              <button class="hb-cib-act-btn" id="quickTransferBtn" type="button">
-                <span class="hb-cib-act-ico" aria-hidden="true">⇄</span>
-                <span>TRANSFER</span>
-              </button>
-              <button class="hb-cib-act-btn" id="quickBillsBtn" type="button">
-                <span class="hb-cib-act-ico" aria-hidden="true">🧾</span>
-                <span>PAY BILLS</span>
-              </button>
-              <button class="hb-cib-act-btn" id="quickDepositBtn" type="button">
-                <span class="hb-cib-act-ico" aria-hidden="true">☑️</span>
-                <span>DEPOSIT CHECK</span>
-              </button>
-              <button class="hb-cib-act-btn" id="quickStatementsBtn" type="button">
-                <span class="hb-cib-act-ico" aria-hidden="true">📄</span>
-                <span>STATEMENTS</span>
-              </button>
-            </div>
-
-            <section class="hb-cib-card">
-              <div class="hb-cib-card-eyebrow">Account type</div>
-              <div class="hb-cib-acct-type" id="accountType">Savings</div>
-              <div class="hb-cib-acct-pill">
-                <span aria-hidden="true">🏦</span>
-                <span id="accountDisplayName">Primary Savings Account</span>
-              </div>
-              <div class="hb-cib-acct-bal" id="accountCardBalance">$0.00</div>
-              <div class="hb-cib-apy" id="accountApyText">APY: 2.15% ⓘ</div>
-              <span class="hidden" id="customerStatus">Approved</span>
-            </section>
-
-            <section class="hb-cib-card">
-              <div class="hb-cib-tx-head">
-                <h2 class="hb-cib-tx-title">Recent Transactions</h2>
-                <button class="hb-cib-view-all" id="viewAllTransactionsBtn" type="button">View All</button>
-              </div>
-              <div class="hb-cib-tx-list" id="customerTransactions">
-                <div class="empty">Loading account activity…</div>
-              </div>
-            </section>
-
-            <div class="card" id="transferRequestCard" style="padding:16px;margin-bottom:0">
-              <div class="section-title" style="margin-bottom:8px">
-                <h2 style="font-size:15px">Transfer request</h2>
-                <button class="secondary" id="toggleTransferSectionBtn" type="button" aria-expanded="true" aria-controls="transferSectionBody" style="padding:6px 10px;font-size:11px">Hide form</button>
-              </div>
-              <div id="transferSectionBody">
-                <form id="transferForm">
-                  <div class="field"><label for="transferAccountName">Account Name</label><input id="transferAccountName" type="text" maxlength="120" autocomplete="off" required></div>
-                  <div class="field"><label for="transferAccountNumber">Account Number</label><input id="transferAccountNumber" type="text" maxlength="80" autocomplete="off" required></div>
-                  <div class="field"><label for="transferAmount">Amount USD</label><input id="transferAmount" type="number" min="0.01" step="0.01" required></div>
-                  <button class="primary wide" id="transferSubmit" type="submit">Submit request</button>
-                  <p class="fineprint">Send and receive money directly from your bank account. Fast delivery, with money typically available in minutes, available through Horizon Bank Internet Banking and Mobile Banking.</p>
-                </form>
-              </div>
-              <div id="transferMessage" aria-live="polite"></div>
-            </div>
-
-            <div id="customerMessage" aria-live="polite"></div>
-          </div>
-
-          <nav class="hb-cib-bottom-nav" aria-label="Customer navigation">
-            <button class="hb-cib-nav-btn active" data-cib-tab="home" type="button">
-              <span class="hb-cib-nav-ico" aria-hidden="true">🏠</span>
-              <span>Home</span>
-            </button>
-            <button class="hb-cib-nav-btn" data-cib-tab="cards" type="button">
-              <span class="hb-cib-nav-ico" aria-hidden="true">💳</span>
-              <span>Cards</span>
-            </button>
-            <button class="hb-cib-nav-btn" data-cib-tab="payments" type="button">
-              <span class="hb-cib-nav-ico" aria-hidden="true">💲</span>
-              <span>Payments</span>
-            </button>
-            <button class="hb-cib-nav-btn" data-cib-tab="more" type="button">
-              <span class="hb-cib-nav-ico" aria-hidden="true">•••</span>
-              <span>More</span>
-            </button>
-          </nav>
+<section id="customerView" class="hidden">
+  <div class="hb-mobile-preview-wrap">
+    <div class="hb-phone-frame">
+      <div class="hb-phone-body">
+        <div class="hb-cib-top">
+          <span class="hb-cib-monogram" aria-hidden="true">A</span>
+          <span>CUSTOMER INTERNET BANKING</span>
         </div>
+        <h1 class="hb-cib-greeting" id="customerGreeting">Welcome, Alexander</h1>
+        <p class="hb-cib-sub">Here is your account overview.</p>
+
+        <section class="hb-cib-hero" id="accountBalanceCard">
+          <div class="hb-cib-avail-label">Available balance</div>
+          <div class="hb-cib-avail-val" id="availableBalanceView">$0.00</div>
+          <div class="hb-cib-split">
+            <div>
+              <div class="hb-cib-mini-label">Pending Transactions</div>
+              <div class="hb-cib-mini-val" id="pendingTransactionsView">$0.00</div>
+            </div>
+            <div class="hb-cib-split-right">
+              <div class="hb-cib-mini-label">ⓘ Current balance</div>
+              <div class="hb-cib-mini-val" id="customerBalance">$0.00</div>
+              <div class="hb-cib-mini-sub" id="currentBalancePendingNote">(includes $0.00 pending)</div>
+            </div>
+          </div>
+          <div class="hb-cib-holder" id="accountLabel">Account information</div>
+        </section>
+
+        <div class="hb-cib-actions" role="group" aria-label="Quick banking actions">
+          <button class="hb-cib-act-btn" id="quickTransferBtn" type="button">
+            <span class="hb-cib-act-ico" aria-hidden="true">⇄</span>
+            <span>TRANSFER</span>
+          </button>
+          <button class="hb-cib-act-btn" id="quickBillsBtn" type="button">
+            <span class="hb-cib-act-ico" aria-hidden="true">🧾</span>
+            <span>PAY BILLS</span>
+          </button>
+          <button class="hb-cib-act-btn" id="quickDepositBtn" type="button">
+            <span class="hb-cib-act-ico" aria-hidden="true">☑️</span>
+            <span>DEPOSIT CHECK</span>
+          </button>
+          <button class="hb-cib-act-btn" id="quickStatementsBtn" type="button">
+            <span class="hb-cib-act-ico" aria-hidden="true">📄</span>
+            <span>STATEMENTS</span>
+          </button>
+        </div>
+
+        <section class="hb-cib-card">
+          <div class="hb-cib-card-eyebrow">Account type</div>
+          <div class="hb-cib-acct-type" id="accountType">Savings</div>
+          <div class="hb-cib-acct-pill">
+            <span aria-hidden="true">🏦</span>
+            <span id="accountDisplayName">Primary Savings Account</span>
+          </div>
+          <div class="hb-cib-acct-bal" id="accountCardBalance">$0.00</div>
+          <div class="hb-cib-apy" id="accountApyText">APY: 2.15% ⓘ</div>
+          <span class="hidden" id="customerStatus">Approved</span>
+        </section>
+
+        <section class="hb-cib-card">
+          <div class="hb-cib-tx-head">
+            <h2 class="hb-cib-tx-title">Recent Transactions</h2>
+            <button class="hb-cib-view-all" id="viewAllTransactionsBtn" type="button">View All</button>
+          </div>
+          <div class="hb-cib-tx-list" id="customerTransactions">
+            <div class="empty">Loading account activity…</div>
+          </div>
+        </section>
+
+        <div class="card" id="transferRequestCard" style="padding:16px;margin-bottom:0">
+          <div class="section-title" style="margin-bottom:8px">
+            <h2 style="font-size:15px">Transfer request</h2>
+            <button class="secondary" id="toggleTransferSectionBtn" type="button" aria-expanded="true" aria-controls="transferSectionBody" style="padding:6px 10px;font-size:11px">Hide form</button>
+          </div>
+          <div id="transferSectionBody">
+            <form id="transferForm">
+              <div class="field"><label for="transferAccountName">Account Name</label><input id="transferAccountName" type="text" maxlength="120" autocomplete="off" required></div>
+              <div class="field"><label for="transferAccountNumber">Account Number</label><input id="transferAccountNumber" type="text" maxlength="80" autocomplete="off" required></div>
+              <div class="field"><label for="transferAmount">Amount USD</label><input id="transferAmount" type="number" min="0.01" step="0.01" required></div>
+              <button class="primary wide" id="transferSubmit" type="submit">Submit request</button>
+              <p class="fineprint">Send and receive money directly from your bank account. Fast delivery, with money typically available in minutes, available through Horizon Bank Internet Banking and Mobile Banking.</p>
+            </form>
+          </div>
+          <div id="transferMessage" aria-live="polite"></div>
+        </div>
+
+        <div id="customerMessage" aria-live="polite"></div>
       </div>
-    </section>
 
-    <section id="adminView" class="hidden"><div class="app-head"><div><div class="eyebrow">Administration · prototype</div><h1>Administrator overview</h1><div class="muted">Review demo registrations and illustrative customer records.</div></div><div class="toolbar"><button class="secondary" id="adminRefresh" type="button">Refresh records</button></div></div><div class="grid"><div class="card"><div class="muted">Total customers</div><div class="metric" id="adminCustomerCount">—</div></div><div class="card"><div class="muted">Pending registrations</div><div class="metric" id="adminPendingCount">—</div></div><div class="card"><div class="muted">Approved customers</div><div class="metric" id="adminApprovedCount">—</div></div><div class="card"><div class="muted">Pending transaction requests</div><div class="metric" id="adminPendingTransactions">—</div></div></div><div class="card section"><div class="section-title"><h2>Customer registrations</h2><span class="muted small">Review and update status</span></div><input class="admin-search" id="adminCustomerSearch" type="search" placeholder="Search name, email, or account number" aria-label="Search customers"><div id="adminCustomers"><div class="empty">Loading customer profiles…</div></div></div><div class="card section"><div class="section-title"><h2>Account records</h2></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Account name</th><th>Account number</th><th>Type</th><th>Illustrative balance</th></tr></thead><tbody id="adminAccounts"><tr><td colspan="5" class="empty">Loading account records…</td></tr></tbody></table></div></div>
-      <div class="card section">
-        <div class="section-title">
-          <h2 id="adjustmentHeading">Add illustrative credit</h2>
-          <span class="muted small">Administrator only · Demo balances</span>
-        </div>
-        <div class="mode-toggle" role="group" aria-label="Adjustment type">
-          <button id="toggleCreditMode" class="active" type="button">Credit (+)</button>
-          <button id="toggleDebitMode" class="debit-active" type="button">Debit (−)</button>
-        </div>
-        <form id="adminCreditForm">
-          <div class="field">
-            <label for="creditAccount">Select customer account</label>
-            <select id="creditAccount" required>
-              <option value="">Choose an approved customer account</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="creditDateTime">Date &amp; Time</label>
-            <input id="creditDateTime" type="datetime-local" required>
-          </div>
-          <div class="field">
-            <label id="creditAmountLabel" for="creditAmount">Credit Amount USD</label>
-            <input id="creditAmount" type="number" min="0.01" step="0.01" required>
-          </div>
-          <div class="field">
-            <label for="creditDescription">Description</label>
-            <input id="creditDescription" type="text" maxlength="200" value="Administrator demo credit" required>
-          </div>
-          <button class="primary" id="creditSubmit" type="submit">Add illustrative credit</button>
-          <p class="fineprint" id="adjustmentFineprint">This updates demo data only. No real money is deposited or transferred.</p>
-        </form>
-        <div id="creditMessage" aria-live="polite"></div>
+      <nav class="hb-cib-bottom-nav" aria-label="Customer navigation">
+        <button class="hb-cib-nav-btn active" data-cib-tab="home" type="button">
+          <span class="hb-cib-nav-ico" aria-hidden="true">🏠</span>
+          <span>Home</span>
+        </button>
+        <button class="hb-cib-nav-btn" data-cib-tab="cards" type="button">
+          <span class="hb-cib-nav-ico" aria-hidden="true">💳</span>
+          <span>Cards</span>
+        </button>
+        <button class="hb-cib-nav-btn" data-cib-tab="payments" type="button">
+          <span class="hb-cib-nav-ico" aria-hidden="true">💲</span>
+          <span>Payments</span>
+        </button>
+        <button class="hb-cib-nav-btn" data-cib-tab="more" type="button">
+          <span class="hb-cib-nav-ico" aria-hidden="true">•••</span>
+          <span>More</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section id="adminView" class="hidden"><div class="app-head"><div><div class="eyebrow">Administration · prototype</div><h1>Administrator overview</h1><div class="muted">Review demo registrations and illustrative customer records.</div></div><div class="toolbar"><button class="secondary" id="adminRefresh" type="button">Refresh records</button></div></div><div class="grid"><div class="card"><div class="muted">Total customers</div><div class="metric" id="adminCustomerCount">—</div></div><div class="card"><div class="muted">Pending registrations</div><div class="metric" id="adminPendingCount">—</div></div><div class="card"><div class="muted">Approved customers</div><div class="metric" id="adminApprovedCount">—</div></div><div class="card"><div class="muted">Pending transaction requests</div><div class="metric" id="adminPendingTransactions">—</div></div></div><div class="card section"><div class="section-title"><h2>Customer registrations</h2><span class="muted small">Review and update status</span></div><input class="admin-search" id="adminCustomerSearch" type="search" placeholder="Search name, email, or account number" aria-label="Search customers"><div id="adminCustomers"><div class="empty">Loading customer profiles…</div></div></div><div class="card section"><div class="section-title"><h2>Account records</h2></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Account name</th><th>Account number</th><th>Type</th><th>Illustrative balance</th></tr></thead><tbody id="adminAccounts"><tr><td colspan="5" class="empty">Loading account records…</td></tr></tbody></table></div></div>
+  <div class="card section">
+    <div class="section-title">
+      <h2 id="adjustmentHeading">Add illustrative credit</h2>
+      <span class="muted small">Administrator only · Demo balances</span>
+    </div>
+    <div class="mode-toggle" role="group" aria-label="Adjustment type">
+      <button id="toggleCreditMode" class="active" type="button">Credit (+)</button>
+      <button id="toggleDebitMode" class="debit-active" type="button">Debit (−)</button>
+    </div>
+    <form id="adminCreditForm">
+      <div class="field">
+        <label for="creditAccount">Select customer account</label>
+        <select id="creditAccount" required>
+          <option value="">Choose an approved customer account</option>
+        </select>
       </div>
-      <div class="card section"><div class="section-title"><h2>Recent illustrative transactions</h2></div><div class="table-wrap"><table><thead><tr><th>Date &amp; time</th><th>Customer ID</th><th>Description</th><th>Recipient account name</th><th>Recipient account number</th><th>Type</th><th>Amount</th><th>Status</th><th>Review</th></tr></thead><tbody id="adminTransactions"><tr><td colspan="9" class="empty">Loading transactions…</td></tr></tbody></table></div></div><div id="adminMessage" aria-live="polite"></div></section>
-    <div id="customerDetailsModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customerDetailsTitle"><div class="details-panel"><div class="section-title"><div><div class="eyebrow">Customer record · prototype</div><h2 id="customerDetailsTitle">Customer details</h2></div><button class="secondary" id="closeCustomerDetails" type="button">Close</button></div><div id="customerDetailsContent"><div class="empty">Loading customer details…</div></div></div></div>
+      <div class="field">
+        <label for="creditDateTime">Date &amp; Time</label>
+        <input id="creditDateTime" type="datetime-local" required>
+      </div>
+      <div class="field">
+        <label id="creditAmountLabel" for="creditAmount">Credit Amount USD</label>
+        <input id="creditAmount" type="number" min="0.01" step="0.01" required>
+      </div>
+      <div class="field">
+        <label for="creditDescription">Description</label>
+        <input id="creditDescription" type="text" maxlength="200" value="Administrator demo credit" required>
+      </div>
+      <button class="primary" id="creditSubmit" type="submit">Add illustrative credit</button>
+      <p class="fineprint" id="adjustmentFineprint">This updates demo data only. No real money is deposited or transferred.</p>
+    </form>
+    <div id="creditMessage" aria-live="polite"></div>
+  </div>
+  <div class="card section"><div class="section-title"><h2>Recent illustrative transactions</h2></div><div class="table-wrap"><table><thead><tr><th>Date &amp; time</th><th>Customer ID</th><th>Description</th><th>Recipient account name</th><th>Recipient account number</th><th>Type</th><th>Amount</th><th>Status</th><th>Review</th></tr></thead><tbody id="adminTransactions"><tr><td colspan="9" class="empty">Loading transactions…</td></tr></tbody></table></div></div><div id="adminMessage" aria-live="polite"></div></section>
+<div id="customerDetailsModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customerDetailsTitle"><div class="details-panel"><div class="section-title"><div><div class="eyebrow">Customer record · prototype</div><h2 id="customerDetailsTitle">Customer details</h2></div><button class="secondary" id="closeCustomerDetails" type="button">Close</button></div><div id="customerDetailsContent"><div class="empty">Loading customer details…</div></div></div></div>
+
   </main>
   <footer class="footer">Advanced security features and 24/7 monitoring to protect your accounts and personal information..</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
     // Browser code must use only the Supabase publishable/anon key, never a service-role secret.
     const supabaseUrl = "https://zmhovqgwetqqmfekngmc.supabase.co";
@@ -365,6 +369,8 @@
         return;
       }
 
+      // submit_demo_transfer does not deduct from accounts.balance until review_demo_transfer
+      // marks the transfer 'Successful'; 'Reversed' adds funds back.
       const ledgerBalance = Number(account.balance ?? 0);
       let pendingDebitTotal = 0;
       let pendingCreditTotal = 0;
@@ -388,13 +394,14 @@
       }
 
       const totalPending = pendingDebitTotal + pendingCreditTotal;
-      const availableBalance = ledgerBalance - pendingDebitTotal;
+      const availableBalance = Math.max(0, ledgerBalance - pendingDebitTotal);
+      const currentBalance = ledgerBalance;
 
       $("availableBalanceView").textContent = money(availableBalance);
-      $("customerBalance").textContent = money(ledgerBalance);
+      $("customerBalance").textContent = money(currentBalance);
       $("pendingTransactionsView").textContent = money(totalPending);
       $("currentBalancePendingNote").textContent = `(includes ${money(totalPending)} pending)`;
-      $("accountCardBalance").textContent = money(ledgerBalance);
+      $("accountCardBalance").textContent = money(availableBalance);
       $("accountDisplayName").textContent = account.account_name || "Primary Savings Account";
 
       const apyVal = Number(account.apy ?? 2.15);
@@ -805,6 +812,7 @@
   </script>
 
 <!--Start of Tawk.to Script-->
+
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 (function(){
@@ -816,5 +824,7 @@ s1.setAttribute('crossorigin','*');
 s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
+
 <!--End of Tawk.to Script--></body>
+
 </html>
