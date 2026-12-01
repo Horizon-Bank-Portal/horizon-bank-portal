@@ -64,7 +64,7 @@
 .hb-cib-tx-badge{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;flex-shrink:0}
 .hb-cib-tx-badge.credit{background:#dcfce7;color:#15803d}
 .hb-cib-tx-badge.debit{background:#fee2e2;color:#b91c1c}
-.hb-cib-tx-amt{font-size:13px;font-weight:800;color:#0f172a;line-height:1.2;font-variant-numeric:tabular-nums}
+.hb-cib-tx-amt{font-size:13px;font-weight:800;color:#0f172a;line-height:1.2;font-variant-numeric:tabular-nums;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .hb-cib-tx-desc{font-size:11px;color:#64748b}
 .hb-cib-tx-time{font-size:11px;color:#64748b;margin-top:1px}
 .hb-cib-bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e2e8f0;padding:8px 4px 10px}
@@ -272,10 +272,16 @@
     };
     const formatTxLabel = (value, status = "") => {
       const raw = String(value ?? "").trim();
-      if (/^illustrative transfer request$/i.test(raw)) return "Transfer request";
-      if (/^reversal of illustrative( demo)? transfer$/i.test(raw)) return "Reversal";
-      if (!raw && String(status).toLowerCase() === "reversed") return "Reversal";
-      return raw || "Account activity";
+      const normalizedStatus = String(status ?? "").trim().toLowerCase();
+      let label = raw || "Account activity";
+      if (/^illustrative transfer request$/i.test(raw)) label = "Transfer request";
+      else if (/^reversal of illustrative( demo)? transfer$/i.test(raw)) label = "Reversal";
+      else if (!raw && normalizedStatus === "reversed") label = "Reversal";
+
+      if (normalizedStatus === "declined" && !/declined/i.test(label)) {
+        return `${label} · Declined`;
+      }
+      return label;
     };
     function showMessage(target, text, type="") { const el=$(target); el.className=text ? `message ${type}` : ""; el.textContent=text || ""; }
     function applyTransferSectionVisibility(hidden) {
@@ -430,18 +436,24 @@
       $("customerTransactions").innerHTML = visibleTx.length
         ? visibleTx.map(t => {
             const type = String(t.transaction_type || "").toLowerCase();
-            const isCredit = type === "credit";
-            const isDebit = type === "debit";
-            const badgeSymbol = isCredit ? "+" : isDebit ? "−" : "•";
-            const badgeClass = isCredit ? "credit" : isDebit ? "debit" : "";
-            const prefix = isCredit ? "+ " : isDebit ? "- " : "";
+            const status = String(t.status || "").trim().toLowerCase();
+            const isDeclined = status === "declined";
+            const isCredit = type === "credit" && !isDeclined;
+            const isDebit = type === "debit" && !isDeclined;
+            const badgeSymbol = isDeclined ? "✕" : isCredit ? "+" : isDebit ? "−" : "•";
+            const badgeClass = isCredit ? "credit" : (isDebit || isDeclined) ? "debit" : "";
+            const prefix = isDeclined ? "" : isCredit ? "+ " : isDebit ? "- " : "";
             const desc = formatTxLabel(t.description || t.reference, t.status);
             const dateTime = formatTxDateTime(t.created_at);
+            const showStatusPill = isDeclined || status === "pending";
+            const statusPill = showStatusPill
+              ? `<span class="pill ${safe(status)}" style="padding:2px 7px;font-size:10px">${safe(t.status)}</span>`
+              : "";
             return `
               <div class="hb-cib-tx-row">
                 <span class="hb-cib-tx-badge ${badgeClass}" aria-hidden="true">${badgeSymbol}</span>
                 <div>
-                  <div class="hb-cib-tx-amt">${prefix}${money(t.amount)}</div>
+                  <div class="hb-cib-tx-amt">${prefix}${money(t.amount)}${statusPill}</div>
                   <div class="hb-cib-tx-desc">${safe(desc)}</div>
                   ${dateTime ? `<div class="hb-cib-tx-time">${safe(dateTime)}</div>` : ""}
                 </div>
