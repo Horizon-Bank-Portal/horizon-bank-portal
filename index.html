@@ -66,6 +66,7 @@
 .hb-cib-tx-badge.debit{background:#fee2e2;color:#b91c1c}
 .hb-cib-tx-amt{font-size:13px;font-weight:800;color:#0f172a;line-height:1.2;font-variant-numeric:tabular-nums}
 .hb-cib-tx-desc{font-size:11px;color:#64748b}
+.hb-cib-tx-time{font-size:11px;color:#64748b;margin-top:1px}
 .hb-cib-bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e2e8f0;padding:8px 4px 10px}
 .hb-cib-nav-btn{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#475569;font-weight:600;padding:4px}
 .hb-cib-nav-btn.active{color:#0b2447;font-weight:800}
@@ -261,6 +262,14 @@
     const $ = (id) => document.getElementById(id);
     const money = (value) => new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"}).format(Number(value || 0));
     const safe = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const formatTxDateTime = (value) => {
+      if (!value) return "";
+      const parsed = new Date(value);
+      if (Number.isNaN(parsed.getTime())) return String(value);
+      const datePart = parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      const timePart = parsed.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      return `${datePart} • ${timePart}`;
+    };
     const formatTxLabel = (value, status = "") => {
       const raw = String(value ?? "").trim();
       if (/^illustrative transfer request$/i.test(raw)) return "Transfer request";
@@ -427,12 +436,14 @@
             const badgeClass = isCredit ? "credit" : isDebit ? "debit" : "";
             const prefix = isCredit ? "+ " : isDebit ? "- " : "";
             const desc = formatTxLabel(t.description || t.reference, t.status);
+            const dateTime = formatTxDateTime(t.created_at);
             return `
               <div class="hb-cib-tx-row">
                 <span class="hb-cib-tx-badge ${badgeClass}" aria-hidden="true">${badgeSymbol}</span>
                 <div>
                   <div class="hb-cib-tx-amt">${prefix}${money(t.amount)}</div>
                   <div class="hb-cib-tx-desc">${safe(desc)}</div>
+                  ${dateTime ? `<div class="hb-cib-tx-time">${safe(dateTime)}</div>` : ""}
                 </div>
               </div>
             `;
