@@ -618,8 +618,8 @@ const formatTxLabel = (value, status = "") => {
  const raw = String(value ?? "").trim();
  const normalizedStatus = String(status ?? "").trim().toLowerCase();
  let label = raw || "Account activity";
- if (/^illustrative transfer request$/i.test(raw)) label = "Transfer request";
- else if (/^reversal of illustrative( demo)? transfer$/i.test(raw)) label = "Reversal";
+ if (/^(illustrative )?transfer request$/i.test(raw)) label = "Transfer request";
+ else if (/^reversal( of illustrative( demo)? transfer)?$/i.test(raw)) label = "Reversal";
  else if (!raw && normalizedStatus === "reversed") label = "Reversal";
  if (normalizedStatus === "declined" && !/declined/i.test(label)) {
  return `${label} · Declined`;
@@ -629,8 +629,8 @@ const formatTxLabel = (value, status = "") => {
 
 const getTxReference = (tx) => {
  const explicit = String(tx?.reference ?? "").trim();
- if (explicit) return explicit;
- return tx?.id !== undefined && tx?.id !== null ? `HB-TXN-${tx.id}` : "HB-TXN-DEMO";
+ if (explicit) return explicit.replace(/\bHB-DEMO\b/gi, "HB-BEVO").replace(/-DEMO$/i, "");
+ return tx?.id !== undefined && tx?.id !== null ? `HB-BEVO-${tx.id}` : "HB-BEVO";
 };
 
 const getTxRecipientName = (tx) => {
@@ -662,7 +662,7 @@ function openCustomerTransactionDetails(txId) {
  ["Status", status],
  ["Transaction type", tx.transaction_type || "—"],
  ["Date & time", tx.created_at ? (formatTxDateTime(tx.created_at) || new Date(tx.created_at).toLocaleString()) : "—"],
- ["Description", tx.description || "—"],
+ ["Description", formatTxLabel(tx.description, tx.status)],
  ["Reference", getTxReference(tx)],
  ["Recipient name", getTxRecipientName(tx)],
  ["Recipient account", getTxRecipientAccount(tx)],
@@ -1086,7 +1086,7 @@ async function loadAdminData() {
  $("creditAccount").innerHTML = '<option value="">No approved active customer accounts available</option>';
  }
  $("adminTransactions").innerHTML = tx?.length ? tx.map(t => {
- const isTransfer = t.transaction_type === "Debit" && ["Transfer request", "Illustrative transfer request"].includes(t.description);
+ const isTransfer = t.transaction_type === "Debit" && /^(illustrative )?transfer request$/i.test(String(t.description || "").trim());
  const reviewBtns = isTransfer && t.status === "Pending"
  ? `<button class="primary" type="button" data-review="${safe(t.id)}" data-new-status="Successful">Approve demo</button> <button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Declined">Decline</button>`
  : isTransfer && t.status === "Successful"
@@ -1260,6 +1260,10 @@ document.querySelectorAll("[data-cib-tab]").forEach(btn => {
  applyTransferSectionVisibility(false);
  localStorage.setItem(TRANSFER_HIDDEN_KEY, "false");
  $("transferRequestCard")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+ } else if (tab === "cards") {
+ showMessage("customerMessage", "You currently do not have an active card to display.");
+ } else if (tab === "more") {
+ showMessage("customerMessage", "Security and Privacy.");
  } else {
  showMessage("customerMessage", `${btn.textContent.trim()} view preview is in prototype mode.`);
  }
