@@ -259,7 +259,7 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
  <span class="hb-cib-monogram" aria-hidden="true">A</span>
  <span>CUSTOMER INTERNET BANKING</span>
  </div>
- <h1 class="hb-cib-greeting" id="customerGreeting">Good afternoon, Alexander</h1>
+ <h1 class="hb-cib-greeting" id="customerGreeting">Good evening, Alexander</h1>
  <p class="hb-cib-sub">Here is your account overview.</p>
  <p class="hb-cib-last-login" id="customerLastLogin"></p>
 
@@ -501,56 +501,47 @@ const getTimeOfDayGreeting = (value = new Date()) => {
  return "Good evening";
 };
 
-const recordLoginSession = (userId) => {
- if (!userId) return { previousLoginIso: null, currentLoginIso: new Date().toISOString() };
- const key = `${LOGIN_HISTORY_PREFIX}${userId}`;
+const recordLoginSession = (userId, isNewSignIn = false) => {
  const nowIso = new Date().toISOString();
- let previousLoginIso = null;
+ if (!userId) return { previousLoginIso: null, currentLoginIso: nowIso };
+ const key = `${LOGIN_HISTORY_PREFIX}${userId}`;
+ let saved = null;
  try {
- const raw = localStorage.getItem(key);
- if (raw) {
- const parsed = JSON.parse(raw);
- const nowMs = Date.parse(nowIso);
- const currentMs = Date.parse(parsed.current || "");
- const prevMs = Date.parse(parsed.previous || "");
- if (parsed.current && !Number.isNaN(currentMs) && (nowMs - currentMs) < 12 * 60 * 60 * 1000) {
- previousLoginIso = parsed.previous || null;
- localStorage.setItem(key, JSON.stringify({ previous: previousLoginIso, current: parsed.current }));
- } else {
- previousLoginIso = parsed.current || (!Number.isNaN(prevMs) ? parsed.previous : null);
- localStorage.setItem(key, JSON.stringify({ previous: previousLoginIso, current: nowIso }));
- }
- } else {
- localStorage.setItem(key, JSON.stringify({ previous: null, current: nowIso }));
- }
+ saved = JSON.parse(localStorage.getItem(key) || "null");
  } catch (_) {
- previousLoginIso = null;
+ saved = null;
  }
- const updated = (() => {
- try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { return null; }
- })();
- return {
- previousLoginIso: updated?.previous || previousLoginIso,
- currentLoginIso: updated?.current || nowIso
- };
+
+ if (!saved || !saved.current) {
+ const initial = { previous: null, current: nowIso };
+ try { localStorage.setItem(key, JSON.stringify(initial)); } catch (_) {}
+ return { previousLoginIso: null, currentLoginIso: nowIso };
+ }
+
+ if (isNewSignIn) {
+ const rotated = { previous: saved.current, current: nowIso };
+ try { localStorage.setItem(key, JSON.stringify(rotated)); } catch (_) {}
+ return { previousLoginIso: rotated.previous, currentLoginIso: rotated.current };
+ }
+
+ return { previousLoginIso: saved.previous || null, currentLoginIso: saved.current };
 };
 
-const renderCustomerHeader = (profile, userId = null) => {
+const renderCustomerHeader = (profile, userId = null, isNewSignIn = false) => {
  const rawName = String(profile?.full_name || "Customer").trim();
  const firstName = rawName.split(/\s+/)[0] || "Customer";
- const sessionInfo = recordLoginSession(userId || profile?.id || "");
- const greeting = getTimeOfDayGreeting(sessionInfo.currentLoginIso);
+ const sessionInfo = recordLoginSession(userId || profile?.id || "", isNewSignIn);
+ const greeting = getTimeOfDayGreeting(new Date());
  if ($("customerGreeting")) {
  $("customerGreeting").textContent = `${greeting}, ${firstName}`;
  }
  if ($("customerLastLogin")) {
  if (sessionInfo.previousLoginIso) {
  $("customerLastLogin").textContent = `Last login: ${formatTxDateTime(sessionInfo.previousLoginIso)}`;
- $("customerLastLogin").classList.remove("hidden");
  } else {
- $("customerLastLogin").textContent = "";
- $("customerLastLogin").classList.add("hidden");
+ $("customerLastLogin").textContent = "Last login: First session on this device";
  }
+ $("customerLastLogin").classList.remove("hidden");
  }
 };
 
@@ -699,7 +690,7 @@ async function loadProfile(user) {
  return data;
 }
 
-async function routeUser(user) {
+async function routeUser(user, isNewSignIn = false) {
  if (!user || isRoutingUser) return;
  isRoutingUser = true;
  try {
@@ -740,7 +731,7 @@ async function routeUser(user) {
  showMessage("authMessage", "Your profile status could not be verified. Please contact the prototype administrator.", "error");
  return;
  }
- await loadCustomerData(user);
+ await loadCustomerData(user, isNewSignIn);
  showOnly("customerView");
  startInactivityTimer();
  } finally {
@@ -818,10 +809,10 @@ function renderCustomerTransactionsList() {
  }).join("") : '<div class="empty">No illustrative account activity is available yet.</div>';
 }
 
-async function loadCustomerData(user) {
+async function loadCustomerData(user, isNewSignIn = false) {
  if (!currentProfile) await loadProfile(user);
  applyTransferSectionVisibility(localStorage.getItem(TRANSFER_HIDDEN_KEY) === "true");
- renderCustomerHeader(currentProfile, user?.id);
+ renderCustomerHeader(currentProfile, user?.id, isNewSignIn);
  const { data: accounts, error: accountError } = await supabaseClient
  .from("accounts")
  .select("id,account_name,account_number,balance,account_type")
@@ -1074,7 +1065,7 @@ $("loginForm").addEventListener("submit", async e => {
  return;
  }
  try {
- await routeUser(data.user);
+ await routeUser(data.user, true);
  } catch (err) {
  showMessage("authMessage", err.message || "Unable to load your account.", "error");
  }
@@ -1136,7 +1127,7 @@ $("transferForm").addEventListener("submit", async e => {
  if (error) throw error;
  $("transferForm").reset();
  const { data: { user } } = await supabaseClient.auth.getUser();
- if (user) await loadCustomerData(user);
+ if (user) await loadCustomerData(user, false);
  showMessage("transferMessage", "Your transfer request is pending administrator review. No money has been sent or deducted.", "success");
  } catch (err) {
  showMessage("transferMessage", err.message || "Unable to submit the request.", "error");
@@ -1383,7 +1374,7 @@ supabaseClient.auth.onAuthStateChange(async (event, session) => {
  showOnly("authView");
  } else if (event === "SIGNED_IN" && session?.user) {
  try {
- await routeUser(session.user);
+ await routeUser(session.user, false);
  } catch (err) {
  showMessage("authMessage", err.message || "Unable to load your account.", "error");
  }
@@ -1395,7 +1386,7 @@ supabaseClient.auth.onAuthStateChange(async (event, session) => {
  const { data: { session } } = await supabaseClient.auth.getSession();
  if (session?.user) {
  try {
- await routeUser(session.user);
+ await routeUser(session.user, false);
  } catch (err) {
  showOnly("authView");
  showMessage("authMessage", err.message || "Unable to load your account.", "error");
