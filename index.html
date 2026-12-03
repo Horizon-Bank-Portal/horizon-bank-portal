@@ -474,7 +474,7 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
  <div class="details-panel" style="max-width:480px">
  <div class="section-title">
  <div>
- <div class="eyebrow">Bill payment · prototype</div>
+ <div class="eyebrow">BILL PAYMENT</div>
  <h2 id="billPayTitle">Pay Bills</h2>
  </div>
  <button class="secondary" id="closeBillPayModal" type="button">Close</button>
@@ -493,7 +493,7 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
  <input id="billAmount" type="number" min="0.01" step="0.01" required>
  </div>
  <button class="primary wide" id="billPaySubmit" type="submit">Submit bill payment</button>
- <p class="fineprint">Creates a pending illustrative debit request for administrator review.</p>
+ <p class="fineprint">Creates a pending debit request for administrator review.</p>
  </form>
  <div id="billPayMessage" aria-live="polite"></div>
  </div>
@@ -503,7 +503,7 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
  <div class="details-panel" style="max-width:480px">
  <div class="section-title">
  <div>
- <div class="eyebrow">Mobile check deposit · prototype</div>
+ <div class="eyebrow">MOBILE CHECK DEPOSIT</div>
  <h2 id="checkDepositTitle">Deposit Check</h2>
  </div>
  <button class="secondary" id="closeCheckDepositModal" type="button">Close</button>
@@ -518,7 +518,7 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
  <input id="checkAmount" type="number" min="0.01" step="0.01" required>
  </div>
  <button class="primary wide" id="checkDepositSubmit" type="submit">Submit check deposit</button>
- <p class="fineprint">Creates a pending illustrative credit request for administrator review.</p>
+ <p class="fineprint">Creates a pending credit request for administrator review.</p>
  </form>
  <div id="checkDepositMessage" aria-live="polite"></div>
  </div>
@@ -672,7 +672,7 @@ function openCustomerTransactionDetails(txId) {
  <div class="details-grid">
  ${cells.map(([label, val]) => `<div class="detail-cell"><div class="muted">${safe(label)}</div><div class="detail-value">${safe(val)}</div></div>`).join("")}
  </div>
- <p class="fineprint">Illustrative prototype record. All balances and transactions shown are for demonstration purposes.</p>
+ <p class="fineprint">Transaction record.</p>
  `;
  $("txDetailsModal").classList.remove("hidden");
 }
