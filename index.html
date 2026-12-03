@@ -461,12 +461,66 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
  <div class="details-panel" style="max-width:560px">
  <div class="section-title">
  <div>
- <div class="eyebrow">Transaction receipt · prototype</div>
+ <div class="eyebrow">TRANSACTION RECEIPT</div>
  <h2 id="txDetailsTitle">Transaction details</h2>
  </div>
  <button class="secondary" id="closeTxDetails" type="button">Close</button>
  </div>
  <div id="txDetailsContent"></div>
+ </div>
+ </div>
+
+ <div id="billPayModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="billPayTitle">
+ <div class="details-panel" style="max-width:480px">
+ <div class="section-title">
+ <div>
+ <div class="eyebrow">Bill payment · prototype</div>
+ <h2 id="billPayTitle">Pay Bills</h2>
+ </div>
+ <button class="secondary" id="closeBillPayModal" type="button">Close</button>
+ </div>
+ <form id="billPayForm">
+ <div class="field">
+ <label for="billerName">Biller / Payee Name</label>
+ <input id="billerName" type="text" maxlength="120" placeholder="e.g., City Electric Utility" required>
+ </div>
+ <div class="field">
+ <label for="billerAccount">Biller Account / Reference Number</label>
+ <input id="billerAccount" type="text" maxlength="80" placeholder="e.g., BILL-884920" required>
+ </div>
+ <div class="field">
+ <label for="billAmount">Amount USD</label>
+ <input id="billAmount" type="number" min="0.01" step="0.01" required>
+ </div>
+ <button class="primary wide" id="billPaySubmit" type="submit">Submit bill payment</button>
+ <p class="fineprint">Creates a pending illustrative debit request for administrator review.</p>
+ </form>
+ <div id="billPayMessage" aria-live="polite"></div>
+ </div>
+ </div>
+
+ <div id="checkDepositModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkDepositTitle">
+ <div class="details-panel" style="max-width:480px">
+ <div class="section-title">
+ <div>
+ <div class="eyebrow">Mobile check deposit · prototype</div>
+ <h2 id="checkDepositTitle">Deposit Check</h2>
+ </div>
+ <button class="secondary" id="closeCheckDepositModal" type="button">Close</button>
+ </div>
+ <form id="checkDepositForm">
+ <div class="field">
+ <label for="checkNumber">Check Number</label>
+ <input id="checkNumber" type="text" maxlength="60" placeholder="e.g., 1042" required>
+ </div>
+ <div class="field">
+ <label for="checkAmount">Amount USD</label>
+ <input id="checkAmount" type="number" min="0.01" step="0.01" required>
+ </div>
+ <button class="primary wide" id="checkDepositSubmit" type="submit">Submit check deposit</button>
+ <p class="fineprint">Creates a pending illustrative credit request for administrator review.</p>
+ </form>
+ <div id="checkDepositMessage" aria-live="polite"></div>
  </div>
  </div>
 </main>
@@ -1088,11 +1142,85 @@ $("quickTransferBtn").addEventListener("click", () => {
 });
 
 $("quickBillsBtn").addEventListener("click", () => {
- showMessage("customerMessage", "Pay Bills preview is available in demo mode.");
+ showMessage("billPayMessage", "");
+ $("billPayModal").classList.remove("hidden");
+ $("billerName")?.focus();
+});
+
+$("closeBillPayModal").addEventListener("click", () => $("billPayModal").classList.add("hidden"));
+$("billPayModal").addEventListener("click", e => {
+ if (e.target.id === "billPayModal") $("billPayModal").classList.add("hidden");
+});
+
+$("billPayForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ const billerName = $("billerName").value.trim();
+ const billerAccount = $("billerAccount").value.trim();
+ const amount = Number($("billAmount").value);
+ if (!billerName || !billerAccount || !Number.isFinite(amount) || amount <= 0) {
+ showMessage("billPayMessage", "Enter the biller name, account/reference number, and an amount greater than zero.", "error");
+ return;
+ }
+ const btn = $("billPaySubmit");
+ btn.disabled = true;
+ showMessage("billPayMessage", "Submitting bill payment request…");
+ try {
+ const { error } = await supabaseClient.rpc("submit_demo_bill_pay", {
+ p_biller_name: billerName,
+ p_biller_account: billerAccount,
+ p_amount: amount
+ });
+ if (error) throw error;
+ $("billPayForm").reset();
+ const { data: { user } } = await supabaseClient.auth.getUser();
+ if (user) await loadCustomerData(user, false);
+ showMessage("billPayMessage", "Bill payment submitted and is pending administrator review.", "success");
+ showMessage("customerMessage", "Bill payment request submitted for review.", "success");
+ } catch (err) {
+ showMessage("billPayMessage", err.message || "Unable to submit bill payment.", "error");
+ } finally {
+ btn.disabled = false;
+ }
 });
 
 $("quickDepositBtn").addEventListener("click", () => {
- showMessage("customerMessage", "Deposit Check preview is available in demo mode.");
+ showMessage("checkDepositMessage", "");
+ $("checkDepositModal").classList.remove("hidden");
+ $("checkNumber")?.focus();
+});
+
+$("closeCheckDepositModal").addEventListener("click", () => $("checkDepositModal").classList.add("hidden"));
+$("checkDepositModal").addEventListener("click", e => {
+ if (e.target.id === "checkDepositModal") $("checkDepositModal").classList.add("hidden");
+});
+
+$("checkDepositForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ const checkNumber = $("checkNumber").value.trim();
+ const amount = Number($("checkAmount").value);
+ if (!checkNumber || !Number.isFinite(amount) || amount <= 0) {
+ showMessage("checkDepositMessage", "Enter a check number and an amount greater than zero.", "error");
+ return;
+ }
+ const btn = $("checkDepositSubmit");
+ btn.disabled = true;
+ showMessage("checkDepositMessage", "Submitting check deposit…");
+ try {
+ const { error } = await supabaseClient.rpc("submit_demo_check_deposit", {
+ p_check_number: checkNumber,
+ p_amount: amount
+ });
+ if (error) throw error;
+ $("checkDepositForm").reset();
+ const { data: { user } } = await supabaseClient.auth.getUser();
+ if (user) await loadCustomerData(user, false);
+ showMessage("checkDepositMessage", "Check deposit submitted and is pending administrator review.", "success");
+ showMessage("customerMessage", "Mobile check deposit submitted for review.", "success");
+ } catch (err) {
+ showMessage("checkDepositMessage", err.message || "Unable to submit check deposit.", "error");
+ } finally {
+ btn.disabled = false;
+ }
 });
 
 $("quickStatementsBtn").addEventListener("click", () => {
@@ -1417,6 +1545,8 @@ document.addEventListener("keydown", e => {
  if (e.key === "Escape") {
  $("customerDetailsModal").classList.add("hidden");
  $("txDetailsModal").classList.add("hidden");
+ $("billPayModal").classList.add("hidden");
+ $("checkDepositModal").classList.add("hidden");
  }
 });
 
