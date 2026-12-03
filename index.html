@@ -143,9 +143,17 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-cib-split-right{text-align:right}
 .hb-cib-mini-label{font-size:11px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:4px}
 .hb-cib-split-right .hb-cib-mini-label{justify-content:flex-end}
+.hb-cib-info-btn{background:none;border:0;padding:0;color:inherit;font:inherit;font-size:inherit;display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:2px}
+.hb-cib-info-btn:hover{color:#fff;text-decoration-color:rgba(255,255,255,.85)}
+.hb-cib-apy-info-btn{background:none;border:0;padding:0;color:inherit;font:inherit;font-size:inherit;display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-decoration-color:rgba(100,116,139,.45);text-underline-offset:2px}
+.hb-cib-apy-info-btn:hover{color:#0f172a}
 .hb-cib-mini-val{font-size:13px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 .hb-cib-mini-sub{font-size:10px;color:rgba(255,255,255,.72);margin-top:1px}
-.hb-cib-holder{text-align:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.92);padding-top:11px;font-variant-numeric:tabular-nums}
+.hb-cib-holder-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding-top:11px}
+.hb-cib-holder{font-size:12px;font-weight:600;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums}
+.hb-cib-acct-tools{display:inline-flex;align-items:center;gap:4px}
+.hb-cib-chip-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:6px;padding:1px 6px;font-size:10px;font-weight:700;line-height:1.4}
+.hb-cib-chip-btn:hover{background:rgba(255,255,255,.22)}
 .hb-cib-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;text-align:center}
 .hb-cib-act-btn{background:transparent;border:0;padding:6px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#0b2447;font-size:9px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
 .hb-cib-act-btn:hover{background:rgba(11,36,71,.06)}
@@ -169,6 +177,14 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-cib-tx-amt{font-size:13px;font-weight:800;color:#0f172a;line-height:1.2;font-variant-numeric:tabular-nums;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .hb-cib-tx-desc{font-size:11px;color:#64748b}
 .hb-cib-tx-time{font-size:11px;color:#64748b;margin-top:1px}
+.hb-virtual-card{background:linear-gradient(135deg,#0c284d 0%,#1d4777 60%,#285da8 100%);color:#fff;border-radius:16px;padding:18px;box-shadow:0 12px 26px rgba(12,40,77,.22);position:relative;overflow:hidden}
+.hb-virtual-card.frozen{filter:grayscale(.45);opacity:.82}
+.hb-virtual-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.86)}
+.hb-virtual-card-badge{background:rgba(200,164,93,.22);border:1px solid rgba(200,164,93,.55);color:#f7e5be;border-radius:99px;padding:2px 8px;font-size:10px;letter-spacing:.04em}
+.hb-virtual-card-num{font-size:17px;font-weight:800;letter-spacing:.12em;margin:18px 0 14px;font-variant-numeric:tabular-nums;word-break:break-word}
+.hb-virtual-card-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:11px}
+.hb-virtual-card-label{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.72)}
+.hb-virtual-card-val{font-size:12px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 .hb-cib-bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e2e8f0;padding:8px 4px 10px}
 .hb-cib-nav-btn{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#475569;font-weight:600;padding:4px}
 .hb-cib-nav-btn.active{color:#0b2447;font-weight:800}
@@ -265,6 +281,7 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
  <p class="hb-cib-sub">Here is your account overview.</p>
  <p class="hb-cib-last-login" id="customerLastLogin"></p>
 
+ <div id="cibOverviewSection">
  <section class="hb-cib-hero" id="accountBalanceCard">
  <div class="hb-cib-avail-label">Available balance</div>
  <div class="hb-cib-avail-val" id="availableBalanceView">$0.00</div>
@@ -274,12 +291,20 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
  <div class="hb-cib-mini-val" id="pendingTransactionsView">$0.00</div>
  </div>
  <div class="hb-cib-split-right">
- <div class="hb-cib-mini-label">ⓘ Current balance</div>
+ <div class="hb-cib-mini-label">
+ <button type="button" class="hb-cib-info-btn" id="currentBalanceInfoBtn" aria-label="Learn how current balance differs from available balance and pending transactions">ⓘ Current balance</button>
+ </div>
  <div class="hb-cib-mini-val" id="customerBalance">$0.00</div>
  <div class="hb-cib-mini-sub" id="currentBalancePendingNote">(includes $0.00 pending)</div>
  </div>
  </div>
+ <div class="hb-cib-holder-row">
  <div class="hb-cib-holder" id="accountLabel">Account information</div>
+ <div class="hb-cib-acct-tools">
+ <button type="button" class="hb-cib-chip-btn" id="toggleAccountNumberBtn" aria-pressed="false">Show</button>
+ <button type="button" class="hb-cib-chip-btn" id="copyAccountNumberBtn">Copy</button>
+ </div>
+ </div>
  </section>
 
  <div class="hb-cib-actions" role="group" aria-label="Quick banking actions">
@@ -309,7 +334,10 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
  <span id="accountDisplayName">Primary Savings Account</span>
  </div>
  <div class="hb-cib-acct-bal" id="accountCardBalance">$0.00</div>
- <div class="hb-cib-apy" id="accountApyText">APY: 2.15% ⓘ</div>
+ <div class="hb-cib-apy" id="accountApyText">
+ <span id="accountApyLabel">APY: 2.15%</span>
+ <button type="button" class="hb-cib-apy-info-btn" id="apyInfoBtn" aria-label="Learn how APY works">ⓘ</button>
+ </div>
  <span class="hidden" id="customerStatus">Approved</span>
  </section>
 
@@ -339,6 +367,69 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
  </div>
  <div id="transferMessage" aria-live="polite"></div>
  </div>
+ </div>
+
+ <section class="hb-cib-card hidden" id="cibCardsPanel" aria-label="Virtual Card">
+ <div class="hb-cib-tx-head">
+ <h2 class="hb-cib-tx-title">Virtual Card</h2>
+ <button class="hb-cib-view-all" id="backToOverviewFromCardBtn" type="button">Overview</button>
+ </div>
+ <div class="hb-virtual-card" id="virtualCardVisual">
+ <div class="hb-virtual-card-top">
+ <span>HORIZON VIRTUAL DEBIT</span>
+ <span class="hb-virtual-card-badge" id="virtualCardStatusBadge">Active</span>
+ </div>
+ <div class="hb-virtual-card-num" id="virtualCardNumber">4532 •••• •••• 4209</div>
+ <div class="hb-virtual-card-foot">
+ <div>
+ <div class="hb-virtual-card-label">Cardholder</div>
+ <div class="hb-virtual-card-val" id="virtualCardHolder">Account Holder</div>
+ </div>
+ <div>
+ <div class="hb-virtual-card-label">Expires</div>
+ <div class="hb-virtual-card-val">08/29</div>
+ </div>
+ <div>
+ <div class="hb-virtual-card-label">Security Code</div>
+ <div class="hb-virtual-card-val" id="virtualCardCvv">•••</div>
+ </div>
+ </div>
+ </div>
+ <div class="toolbar" style="margin-top:12px">
+ <button class="secondary" id="toggleVirtualCardMaskBtn" type="button" style="padding:7px 12px;font-size:12px">Show card details</button>
+ <button class="secondary" id="toggleVirtualCardFreezeBtn" type="button" style="padding:7px 12px;font-size:12px">Freeze card</button>
+ </div>
+ <p class="fineprint" id="virtualCardHelper">Linked to your primary account. Toggle card details or freeze status anytime.</p>
+ </section>
+
+ <section class="hb-cib-card hidden" id="cibMorePanel" aria-label="Security and Privacy">
+ <div class="hb-cib-tx-head">
+ <h2 class="hb-cib-tx-title">Security and Privacy</h2>
+ <button class="hb-cib-view-all" id="backToOverviewFromMoreBtn" type="button">Overview</button>
+ </div>
+ <div class="details-grid" style="grid-template-columns:1fr;gap:8px;margin-bottom:12px">
+ <div class="detail-cell">
+ <div class="muted">Account holder</div>
+ <div class="detail-value" id="moreProfileName">—</div>
+ </div>
+ <div class="detail-cell">
+ <div class="muted">Email address</div>
+ <div class="detail-value" id="moreProfileEmail">—</div>
+ </div>
+ <div class="detail-cell">
+ <div class="muted">Phone number</div>
+ <div class="detail-value" id="moreProfilePhone">—</div>
+ </div>
+ <div class="detail-cell">
+ <div class="muted">Account status</div>
+ <div class="detail-value" id="moreAccountStatus">Approved · Active</div>
+ </div>
+ </div>
+ <p class="fineprint" style="margin-top:0">Your session automatically signs out after 3 minutes of inactivity. Continuous monitoring helps protect your account information.</p>
+ <div class="toolbar" style="margin-top:12px">
+ <button class="secondary" id="moreSignOutBtn" type="button" style="padding:8px 14px;font-size:12px">Sign out</button>
+ </div>
+ </section>
 
  <div id="customerMessage" aria-live="polite"></div>
  </div>
@@ -444,6 +535,50 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
  <div id="adminMessage" aria-live="polite"></div>
  </section>
 
+ <div id="balanceInfoModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="balanceInfoTitle">
+ <div class="details-panel" style="max-width:500px">
+ <div class="section-title">
+ <div>
+ <div class="eyebrow">BALANCE BREAKDOWN</div>
+ <h2 id="balanceInfoTitle">Current vs. Available Balance</h2>
+ </div>
+ <button class="secondary" id="closeBalanceInfoModal" type="button">Close</button>
+ </div>
+ <div class="details-grid" style="grid-template-columns:1fr">
+ <div class="detail-cell">
+ <div class="muted">Current balance</div>
+ <div class="detail-value">Total ledger balance on your account, including amounts tied to pending items before final settlement.</div>
+ </div>
+ <div class="detail-cell">
+ <div class="muted">Pending transactions</div>
+ <div class="detail-value">Requests or activity currently awaiting review or clearing (such as pending transfers, bill payments, or check deposits).</div>
+ </div>
+ <div class="detail-cell">
+ <div class="muted">Available balance</div>
+ <div class="detail-value">Funds currently available on your account after subtracting pending debit requests from your ledger balance.</div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div id="apyInfoModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="apyInfoTitle">
+ <div class="details-panel" style="max-width:480px">
+ <div class="section-title">
+ <div>
+ <div class="eyebrow">ANNUAL PERCENTAGE YIELD</div>
+ <h2 id="apyInfoTitle">About APY</h2>
+ </div>
+ <button class="secondary" id="closeApyInfoModal" type="button">Close</button>
+ </div>
+ <div class="details-grid" style="grid-template-columns:1fr">
+ <div class="detail-cell">
+ <div class="muted" id="apyModalRateLabel">Current rate</div>
+ <div class="detail-value">Annual Percentage Yield (APY) reflects the annualized rate of return on an account, taking compounding into account. Rates shown on this portal are for demonstration purposes.</div>
+ </div>
+ </div>
+ </div>
+ </div>
+
  <div id="customerDetailsModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customerDetailsTitle">
  <div class="details-panel">
  <div class="section-title">
@@ -543,6 +678,10 @@ let editingCustomerId = null;
 let allCustomerTransactions = [];
 let showingAllTransactions = false;
 let isRoutingUser = false;
+let activeCustomerAccount = null;
+let accountNumberRevealed = false;
+let virtualCardDetailsRevealed = false;
+let virtualCardFrozen = false;
 
 const INACTIVITY_LIMIT = 3 * 60 * 1000;
 let inactivityTimer = null;
@@ -570,40 +709,60 @@ const getTimeOfDayGreeting = (value = new Date()) => {
  return "Good evening";
 };
 
-const recordLoginSession = (userId, isNewSignIn = false) => {
+const syncSupabaseLastLogin = async (userId, isNewSignIn = false) => {
  const nowIso = new Date().toISOString();
- if (!userId) return { previousLoginIso: null, currentLoginIso: nowIso };
- const key = `${LOGIN_HISTORY_PREFIX}${userId}`;
- let saved = null;
+ const key = userId ? `${LOGIN_HISTORY_PREFIX}${userId}` : null;
+ let localSaved = null;
+ if (key) {
+ try { localSaved = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { localSaved = null; }
+ }
+
+ let dbPreviousIso = null;
+ if (userId) {
  try {
- saved = JSON.parse(localStorage.getItem(key) || "null");
+ const { data, error } = await supabaseClient
+ .from("profiles")
+ .select("last_login_at")
+ .eq("id", userId)
+ .maybeSingle();
+ if (!error && data?.last_login_at) {
+ dbPreviousIso = data.last_login_at;
+ }
+ if (isNewSignIn && !error) {
+ await supabaseClient
+ .from("profiles")
+ .update({ last_login_at: nowIso })
+ .eq("id", userId);
+ }
  } catch (_) {
- saved = null;
+ // Fallback to local history if last_login_at column is not yet present
+ }
  }
 
- if (!saved || !saved.current) {
- const initial = { previous: null, current: nowIso };
- try { localStorage.setItem(key, JSON.stringify(initial)); } catch (_) {}
- return { previousLoginIso: null, currentLoginIso: nowIso };
+ if (key) {
+ if (!localSaved || !localSaved.current) {
+ try { localStorage.setItem(key, JSON.stringify({ previous: dbPreviousIso, current: nowIso })); } catch (_) {}
+ return { previousLoginIso: dbPreviousIso };
  }
-
  if (isNewSignIn) {
- const rotated = { previous: saved.current, current: nowIso };
- try { localStorage.setItem(key, JSON.stringify(rotated)); } catch (_) {}
- return { previousLoginIso: rotated.previous, currentLoginIso: rotated.current };
+ const prev = dbPreviousIso || localSaved.current;
+ try { localStorage.setItem(key, JSON.stringify({ previous: prev, current: nowIso })); } catch (_) {}
+ return { previousLoginIso: prev };
+ }
+ return { previousLoginIso: dbPreviousIso || localSaved.previous || null };
  }
 
- return { previousLoginIso: saved.previous || null, currentLoginIso: saved.current };
+ return { previousLoginIso: dbPreviousIso };
 };
 
-const renderCustomerHeader = (profile, userId = null, isNewSignIn = false) => {
+const renderCustomerHeader = async (profile, userId = null, isNewSignIn = false) => {
  const rawName = String(profile?.full_name || "Customer").trim();
  const firstName = rawName.split(/\s+/)[0] || "Customer";
- const sessionInfo = recordLoginSession(userId || profile?.id || "", isNewSignIn);
  const greeting = getTimeOfDayGreeting(new Date());
  if ($("customerGreeting")) {
  $("customerGreeting").textContent = `${greeting}, ${firstName}`;
  }
+ const sessionInfo = await syncSupabaseLastLogin(userId || profile?.id || "", isNewSignIn);
  if ($("customerLastLogin")) {
  if (sessionInfo.previousLoginIso) {
  $("customerLastLogin").textContent = `Last login: ${formatTxDateTime(sessionInfo.previousLoginIso)}`;
@@ -612,6 +771,15 @@ const renderCustomerHeader = (profile, userId = null, isNewSignIn = false) => {
  }
  $("customerLastLogin").classList.remove("hidden");
  }
+};
+
+const renderMoreProfileView = () => {
+ $("moreProfileName").textContent = currentProfile?.full_name || "—";
+ $("moreProfileEmail").textContent = currentProfile?.email || "—";
+ $("moreProfilePhone").textContent = currentProfile?.phone_number || "—";
+ const approval = currentProfile?.approval_status || "approved";
+ const access = currentProfile?.account_status || "active";
+ $("moreAccountStatus").textContent = `${approval.charAt(0).toUpperCase() + approval.slice(1)} · ${access.charAt(0).toUpperCase() + access.slice(1)}`;
 };
 
 const formatTxLabel = (value, status = "") => {
@@ -682,6 +850,56 @@ function showMessage(target, text, type = "") {
  if (!el) return;
  el.className = text ? `message ${type}` : "";
  el.textContent = text || "";
+}
+
+function setCustomerSubView(tabName) {
+ const isCards = tabName === "cards";
+ const isMore = tabName === "more";
+ $("cibOverviewSection")?.classList.toggle("hidden", isCards || isMore);
+ $("cibCardsPanel")?.classList.toggle("hidden", !isCards);
+ $("cibMorePanel")?.classList.toggle("hidden", !isMore);
+ if (isCards) {
+ renderVirtualCardView();
+ showMessage("customerMessage", "");
+ } else if (isMore) {
+ renderMoreProfileView();
+ showMessage("customerMessage", "");
+ }
+}
+
+function renderAccountHolderLine() {
+ const holderName = currentProfile?.full_name || "Customer";
+ const rawAcct = String(activeCustomerAccount?.account_number || "").trim();
+ const last4 = rawAcct.replace(/\s+/g, "").slice(-4) || "4209";
+ if (!rawAcct) {
+ $("accountLabel").textContent = `${holderName} · No account assigned`;
+ $("toggleAccountNumberBtn").classList.add("hidden");
+ $("copyAccountNumberBtn").classList.add("hidden");
+ return;
+ }
+ $("toggleAccountNumberBtn").classList.remove("hidden");
+ $("copyAccountNumberBtn").classList.remove("hidden");
+ const displayAcct = accountNumberRevealed ? rawAcct : `•••••• ${last4}`;
+ $("accountLabel").textContent = `${holderName} ${displayAcct}`;
+ $("toggleAccountNumberBtn").textContent = accountNumberRevealed ? "Hide" : "Show";
+ $("toggleAccountNumberBtn").setAttribute("aria-pressed", String(accountNumberRevealed));
+}
+
+function renderVirtualCardView() {
+ const holderName = currentProfile?.full_name || "Account Holder";
+ const rawAcct = String(activeCustomerAccount?.account_number || "").replace(/\D+/g, "");
+ const last4 = rawAcct.slice(-4) || "4209";
+ const fullNumber = `4532 8910 ${last4.padStart(4, "0")} ${last4}`;
+ $("virtualCardHolder").textContent = holderName;
+ $("virtualCardNumber").textContent = virtualCardDetailsRevealed ? fullNumber : `4532 •••• •••• ${last4}`;
+ $("virtualCardCvv").textContent = virtualCardDetailsRevealed ? "842" : "•••";
+ $("toggleVirtualCardMaskBtn").textContent = virtualCardDetailsRevealed ? "Hide card details" : "Show card details";
+ $("virtualCardVisual")?.classList.toggle("frozen", virtualCardFrozen);
+ $("virtualCardStatusBadge").textContent = virtualCardFrozen ? "Frozen" : "Active";
+ $("toggleVirtualCardFreezeBtn").textContent = virtualCardFrozen ? "Unfreeze card" : "Freeze card";
+ $("virtualCardHelper").textContent = virtualCardFrozen
+ ? "This virtual card is currently frozen. Unfreeze it anytime to resume use."
+ : `Linked to ${activeCustomerAccount?.account_name || "your primary account"}. Toggle card details or freeze status anytime.`;
 }
 
 function applyTransferSectionVisibility(hidden) {
@@ -783,6 +1001,10 @@ async function signOut() {
  await supabaseClient.auth.signOut();
  currentProfile = null;
  currentIsAdmin = false;
+ activeCustomerAccount = null;
+ accountNumberRevealed = false;
+ virtualCardDetailsRevealed = false;
+ virtualCardFrozen = false;
  editingCustomerId = null;
  showOnly("authView");
  setAuthMode("login");
@@ -859,15 +1081,20 @@ async function routeUser(user, isNewSignIn = false) {
 }
 
 function renderCustomerBalanceCard(account, transactions = [], profile = null) {
+ activeCustomerAccount = account || null;
+ if (profile) currentProfile = profile;
  if (!account) {
  $("availableBalanceView").textContent = "—";
  $("customerBalance").textContent = "—";
  $("pendingTransactionsView").textContent = "$0.00";
  $("currentBalancePendingNote").textContent = "(includes $0.00 pending)";
  $("accountLabel").textContent = "No demo account has been assigned yet";
+ $("toggleAccountNumberBtn").classList.add("hidden");
+ $("copyAccountNumberBtn").classList.add("hidden");
  $("accountCardBalance").textContent = "—";
  $("accountDisplayName").textContent = "Primary Savings Account";
- $("accountApyText").textContent = "APY: 2.15% ⓘ";
+ $("accountApyLabel").textContent = "APY: 2.15%";
+ $("apyModalRateLabel").textContent = "Current rate: APY 2.15%";
  return;
  }
  const ledgerBalance = Number(account.balance ?? 0);
@@ -893,10 +1120,12 @@ function renderCustomerBalanceCard(account, transactions = [], profile = null) {
  $("accountCardBalance").textContent = money(availableBalance);
  $("accountDisplayName").textContent = account.account_name || "Primary Savings Account";
  const apyVal = Number(account.apy ?? 2.15);
- $("accountApyText").textContent = `APY: ${Number.isFinite(apyVal) ? apyVal.toFixed(2) : "2.15"}% ⓘ`;
- const holderName = profile?.full_name || currentProfile?.full_name || "Customer";
- const last4 = String(account.account_number || "").replace(/\s+/g, "").slice(-4) || "4209";
- $("accountLabel").textContent = `${holderName} •••••• ${last4}`;
+ const formattedApy = `${Number.isFinite(apyVal) ? apyVal.toFixed(2) : "2.15"}%`;
+ $("accountApyLabel").textContent = `APY: ${formattedApy}`;
+ $("apyModalRateLabel").textContent = `Current rate: APY ${formattedApy}`;
+ renderAccountHolderLine();
+ renderVirtualCardView();
+ renderMoreProfileView();
 }
 
 function renderCustomerTransactionsList() {
@@ -931,10 +1160,10 @@ function renderCustomerTransactionsList() {
 async function loadCustomerData(user, isNewSignIn = false) {
  if (!currentProfile) await loadProfile(user);
  applyTransferSectionVisibility(localStorage.getItem(TRANSFER_HIDDEN_KEY) === "true");
- renderCustomerHeader(currentProfile, user?.id, isNewSignIn);
+ await renderCustomerHeader(currentProfile, user?.id, isNewSignIn);
  const { data: accounts, error: accountError } = await supabaseClient
  .from("accounts")
- .select("id,account_name,account_number,balance,account_type")
+ .select("id,account_name,account_number,balance,account_type,apy")
  .eq("user_id", user.id)
  .order("created_at", { ascending: false });
  if (accountError) throw accountError;
@@ -1124,6 +1353,75 @@ $("registerTab").addEventListener("click", () => setAuthMode("register"));
 $("toggleCreditMode").addEventListener("click", () => setAdjustmentMode("credit"));
 $("toggleDebitMode").addEventListener("click", () => setAdjustmentMode("debit"));
 
+$("currentBalanceInfoBtn").addEventListener("click", () => {
+ $("balanceInfoModal").classList.remove("hidden");
+});
+$("closeBalanceInfoModal").addEventListener("click", () => {
+ $("balanceInfoModal").classList.add("hidden");
+});
+$("balanceInfoModal").addEventListener("click", e => {
+ if (e.target.id === "balanceInfoModal") $("balanceInfoModal").classList.add("hidden");
+});
+
+$("apyInfoBtn").addEventListener("click", () => {
+ $("apyInfoModal").classList.remove("hidden");
+});
+$("closeApyInfoModal").addEventListener("click", () => {
+ $("apyInfoModal").classList.add("hidden");
+});
+$("apyInfoModal").addEventListener("click", e => {
+ if (e.target.id === "apyInfoModal") $("apyInfoModal").classList.add("hidden");
+});
+
+$("toggleAccountNumberBtn").addEventListener("click", () => {
+ accountNumberRevealed = !accountNumberRevealed;
+ renderAccountHolderLine();
+});
+
+$("copyAccountNumberBtn").addEventListener("click", async () => {
+ const acct = String(activeCustomerAccount?.account_number || "").trim();
+ if (!acct) return;
+ try {
+ if (navigator.clipboard?.writeText) {
+ await navigator.clipboard.writeText(acct);
+ } else {
+ const ta = document.createElement("textarea");
+ ta.value = acct;
+ ta.style.position = "fixed";
+ ta.style.opacity = "0";
+ document.body.appendChild(ta);
+ ta.select();
+ document.execCommand("copy");
+ document.body.removeChild(ta);
+ }
+ showMessage("customerMessage", "Account number copied to clipboard.", "success");
+ } catch (_) {
+ showMessage("customerMessage", "Unable to copy account number.", "error");
+ }
+});
+
+$("toggleVirtualCardMaskBtn").addEventListener("click", () => {
+ virtualCardDetailsRevealed = !virtualCardDetailsRevealed;
+ renderVirtualCardView();
+});
+
+$("toggleVirtualCardFreezeBtn").addEventListener("click", () => {
+ virtualCardFrozen = !virtualCardFrozen;
+ renderVirtualCardView();
+});
+
+$("backToOverviewFromCardBtn").addEventListener("click", () => {
+ document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
+ setCustomerSubView("home");
+});
+
+$("backToOverviewFromMoreBtn").addEventListener("click", () => {
+ document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
+ setCustomerSubView("home");
+});
+
+$("moreSignOutBtn").addEventListener("click", signOut);
+
 $("toggleTransferSectionBtn").addEventListener("click", () => {
  const isNowHidden = !$("transferSectionBody").classList.contains("hidden");
  localStorage.setItem(TRANSFER_HIDDEN_KEY, String(isNowHidden));
@@ -1155,6 +1453,8 @@ $("txDetailsModal").addEventListener("click", e => {
 });
 
 $("quickTransferBtn").addEventListener("click", () => {
+ setCustomerSubView("home");
+ document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
  applyTransferSectionVisibility(false);
  localStorage.setItem(TRANSFER_HIDDEN_KEY, "false");
  $("transferRequestCard")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1244,6 +1544,8 @@ $("checkDepositForm").addEventListener("submit", async e => {
 });
 
 $("quickStatementsBtn").addEventListener("click", () => {
+ setCustomerSubView("home");
+ document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
  showingAllTransactions = true;
  renderCustomerTransactionsList();
  $("customerTransactions")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1255,16 +1557,19 @@ document.querySelectorAll("[data-cib-tab]").forEach(btn => {
  btn.classList.add("active");
  const tab = btn.dataset.cibTab;
  if (tab === "home") {
+ setCustomerSubView("home");
  window.scrollTo({ top: 0, behavior: "smooth" });
  } else if (tab === "payments") {
+ setCustomerSubView("payments");
  applyTransferSectionVisibility(false);
  localStorage.setItem(TRANSFER_HIDDEN_KEY, "false");
  $("transferRequestCard")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
  } else if (tab === "cards") {
- showMessage("customerMessage", "You currently do not have an active card to display.");
+ setCustomerSubView("cards");
  } else if (tab === "more") {
- showMessage("customerMessage", "Security and Privacy.");
+ setCustomerSubView("more");
  } else {
+ setCustomerSubView("home");
  showMessage("customerMessage", `${btn.textContent.trim()} view preview is in prototype mode.`);
  }
  });
@@ -1571,6 +1876,8 @@ document.addEventListener("keydown", e => {
  $("txDetailsModal").classList.add("hidden");
  $("billPayModal").classList.add("hidden");
  $("checkDepositModal").classList.add("hidden");
+ $("balanceInfoModal").classList.add("hidden");
+ $("apyInfoModal").classList.add("hidden");
  }
 });
 
