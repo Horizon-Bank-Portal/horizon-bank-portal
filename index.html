@@ -160,7 +160,9 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-cib-tx-title{font-size:15px;font-weight:800;color:#0f172a;margin:0}
 .hb-cib-view-all{background:none;border:0;padding:0;font-size:12px;font-weight:600;color:#2563eb}
 .hb-cib-tx-list{display:flex;flex-direction:column;gap:12px}
-.hb-cib-tx-row{display:flex;align-items:center;gap:11px}
+.hb-cib-tx-row{display:flex;align-items:center;gap:11px;padding:6px;margin:-6px;border-radius:10px;cursor:pointer;transition:background .15s ease}
+.hb-cib-tx-row:hover{background:#f3f6fa}
+.hb-cib-tx-row:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .hb-cib-tx-badge{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;flex-shrink:0}
 .hb-cib-tx-badge.credit{background:#dcfce7;color:#15803d}
 .hb-cib-tx-badge.debit{background:#fee2e2;color:#b91c1c}
@@ -454,6 +456,19 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
  <div id="customerDetailsContent"><div class="empty">Loading customer details…</div></div>
  </div>
  </div>
+
+ <div id="txDetailsModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="txDetailsTitle">
+ <div class="details-panel" style="max-width:560px">
+ <div class="section-title">
+ <div>
+ <div class="eyebrow">Transaction receipt · prototype</div>
+ <h2 id="txDetailsTitle">Transaction details</h2>
+ </div>
+ <button class="secondary" id="closeTxDetails" type="button">Close</button>
+ </div>
+ <div id="txDetailsContent"></div>
+ </div>
+ </div>
 </main>
 
 <footer class="footer">Advanced security features and 24/7 monitoring to protect your accounts and personal information..</footer>
@@ -557,6 +572,36 @@ const formatTxLabel = (value, status = "") => {
  }
  return label;
 };
+
+function openCustomerTransactionDetails(txId) {
+ const tx = allCustomerTransactions.find(item => String(item.id) === String(txId));
+ if (!tx) return;
+ const type = String(tx.transaction_type || "").toLowerCase();
+ const status = String(tx.status || "—");
+ const isCredit = type === "credit" && status.toLowerCase() !== "declined";
+ const isDebit = type === "debit" && status.toLowerCase() !== "declined";
+ const amountText = `${isCredit ? "+ " : isDebit ? "- " : ""}${money(tx.amount)}`;
+
+ $("txDetailsTitle").textContent = formatTxLabel(tx.description || tx.reference, tx.status);
+ const cells = [
+ ["Amount", amountText],
+ ["Status", status],
+ ["Transaction type", tx.transaction_type || "—"],
+ ["Date & time", tx.created_at ? (formatTxDateTime(tx.created_at) || new Date(tx.created_at).toLocaleString()) : "—"],
+ ["Description", tx.description || "—"],
+ ["Reference", tx.reference || "—"],
+ ["Recipient name", tx.recipient_account_name || "—"],
+ ["Recipient account", tx.recipient_account_number || "—"],
+ ["Transaction ID", `#${tx.id ?? "—"}`]
+ ];
+ $("txDetailsContent").innerHTML = `
+ <div class="details-grid">
+ ${cells.map(([label, val]) => `<div class="detail-cell"><div class="muted">${safe(label)}</div><div class="detail-value">${safe(val)}</div></div>`).join("")}
+ </div>
+ <p class="fineprint">Illustrative prototype record. All balances and transactions shown are for demonstration purposes.</p>
+ `;
+ $("txDetailsModal").classList.remove("hidden");
+}
 
 function showMessage(target, text, type = "") {
  const el = $(target);
@@ -797,7 +842,7 @@ function renderCustomerTransactionsList() {
  const showStatusPill = isDeclined || status === "pending";
  const statusPill = showStatusPill ? `<span class="pill ${safe(status)}" style="padding:2px 7px;font-size:10px">${safe(t.status)}</span>` : "";
  return `
- <div class="hb-cib-tx-row">
+ <div class="hb-cib-tx-row" data-tx-id="${safe(t.id)}" tabindex="0" role="button" aria-label="View transaction details for ${safe(desc)}">
  <span class="hb-cib-tx-badge ${badgeClass}" aria-hidden="true">${badgeSymbol}</span>
  <div>
  <div class="hb-cib-tx-amt">${prefix}${money(t.amount)}${statusPill}</div>
@@ -1014,6 +1059,25 @@ $("toggleTransferSectionBtn").addEventListener("click", () => {
 $("viewAllTransactionsBtn").addEventListener("click", () => {
  showingAllTransactions = !showingAllTransactions;
  renderCustomerTransactionsList();
+});
+
+$("customerTransactions").addEventListener("click", e => {
+ const row = e.target.closest(".hb-cib-tx-row[data-tx-id]");
+ if (!row) return;
+ openCustomerTransactionDetails(row.dataset.txId);
+});
+
+$("customerTransactions").addEventListener("keydown", e => {
+ if (e.key !== "Enter" && e.key !== " ") return;
+ const row = e.target.closest(".hb-cib-tx-row[data-tx-id]");
+ if (!row) return;
+ e.preventDefault();
+ openCustomerTransactionDetails(row.dataset.txId);
+});
+
+$("closeTxDetails").addEventListener("click", () => $("txDetailsModal").classList.add("hidden"));
+$("txDetailsModal").addEventListener("click", e => {
+ if (e.target.id === "txDetailsModal") $("txDetailsModal").classList.add("hidden");
 });
 
 $("quickTransferBtn").addEventListener("click", () => {
@@ -1350,7 +1414,10 @@ $("customerDetailsModal").addEventListener("click", e => {
  if (e.target.id === "customerDetailsModal") $("customerDetailsModal").classList.add("hidden");
 });
 document.addEventListener("keydown", e => {
- if (e.key === "Escape") $("customerDetailsModal").classList.add("hidden");
+ if (e.key === "Escape") {
+ $("customerDetailsModal").classList.add("hidden");
+ $("txDetailsModal").classList.add("hidden");
+ }
 });
 
 $("adminCustomers").addEventListener("click", async e => {
