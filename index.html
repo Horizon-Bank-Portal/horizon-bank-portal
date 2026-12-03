@@ -90,12 +90,12 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .spinner{display:inline-block;width:15px;height:15px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:820px){
- .auth-layout{grid-template-columns:1fr}
- .welcome{min-height:350px}
- .grid{grid-template-columns:1fr}
- .app-head{align-items:flex-start;flex-direction:column}
- .topinner{padding:15px 18px}
- .shell{padding:24px 16px 48px}
+.auth-layout{grid-template-columns:1fr}
+.welcome{min-height:350px}
+.grid{grid-template-columns:1fr}
+.app-head{align-items:flex-start;flex-direction:column}
+.topinner{padding:15px 18px}
+.shell{padding:24px 16px 48px}
 }
 .amount-credit{color:#18794e;font-weight:800}
 .amount-debit{color:#b53b42;font-weight:800}
@@ -107,18 +107,18 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .detail-cell .muted{font-size:11px}
 .detail-value{font-weight:750;overflow-wrap:anywhere}
 @media(max-width:600px){
- .details-grid{grid-template-columns:1fr}
- .details-panel{padding:17px}
- .customer-item{align-items:flex-start;flex-direction:column}
+.details-grid{grid-template-columns:1fr}
+.details-panel{padding:17px}
+.customer-item{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:640px){
- .topinner{flex-wrap:wrap;gap:10px 12px;padding:12px 14px}
- .brand{gap:8px;font-size:13px;letter-spacing:.05em;min-width:0}
- .brandmark{width:88px;height:32px}
- .brandmark img{width:88px!important;height:32px;object-fit:contain}
- .top-actions{gap:8px;flex-shrink:0}
- .top-actions span{font-size:11px;white-space:nowrap}
- #signOutBtn{padding:7px 11px;font-size:12px;white-space:nowrap}
+.topinner{flex-wrap:wrap;gap:10px 12px;padding:12px 14px}
+.brand{gap:8px;font-size:13px;letter-spacing:.05em;min-width:0}
+.brandmark{width:88px;height:32px}
+.brandmark img{width:88px!important;height:32px;object-fit:contain}
+.top-actions{gap:8px;flex-shrink:0}
+.top-actions span{font-size:11px;white-space:nowrap}
+#signOutBtn{padding:7px 11px;font-size:12px;white-space:nowrap}
 }
 .mode-toggle{display:inline-flex;gap:6px;background:#f0f3f8;border-radius:10px;padding:4px;margin:6px 0 14px}
 .mode-toggle button{border:0;background:transparent;padding:8px 16px;border-radius:7px;font-weight:750;font-size:13px;color:#66758a}
@@ -150,7 +150,7 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-cib-mini-val{font-size:13px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 .hb-cib-mini-sub{font-size:10px;color:rgba(255,255,255,.72);margin-top:1px}
 .hb-cib-holder-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding-top:11px}
-.hb-cib-holder{font-size:12px;font-weight:600;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums}
+.hb-cib-holder{font-size:12px;font-weight:600;color:rgba(255,255,255,.92);font-variant-numeric:tabular-nums;text-align:center}
 .hb-cib-acct-tools{display:inline-flex;align-items:center;gap:4px}
 .hb-cib-chip-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:6px;padding:1px 6px;font-size:10px;font-weight:700;line-height:1.4}
 .hb-cib-chip-btn:hover{background:rgba(255,255,255,.22)}
@@ -185,6 +185,10 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-virtual-card-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:11px}
 .hb-virtual-card-label{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.72)}
 .hb-virtual-card-val{font-size:12px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.hb-mc-emblem{display:inline-flex;align-items:center;flex-shrink:0}
+.hb-mc-circle{width:18px;height:18px;border-radius:50%;display:inline-block}
+.hb-mc-circle.red{background:#eb001b}
+.hb-mc-circle.orange{background:#f79e1b;margin-left:-7px;mix-blend-mode:screen}
 .hb-cib-bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e2e8f0;padding:8px 4px 10px}
 .hb-cib-nav-btn{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#475569;font-weight:600;padding:4px}
 .hb-cib-nav-btn.active{color:#0b2447;font-weight:800}
@@ -193,471 +197,475 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 </head>
 <body>
 <header class="topbar">
- <div class="topinner">
- <div class="brand">
- <div class="brandmark"><img src="horizon-bank-logo.png" alt="Horizon Bank" style="width:180px;height:auto;object-fit:contain;"></div>
- <div>HORIZON BANK<small>PERSONAL BANKING.</small></div>
- </div>
- <div class="top-actions">
- <span id="topStatus">Secure customer access</span>
- <button id="signOutBtn" class="quiet hidden" type="button">Sign out</button>
- </div>
- </div>
+<div class="topinner">
+<div class="brand">
+<div class="brandmark"><img src="horizon-bank-logo.png" alt="Horizon Bank" style="width:180px;height:auto;object-fit:contain;"></div>
+<div>HORIZON BANK<small>PERSONAL BANKING.</small></div>
+</div>
+<div class="top-actions">
+<span id="topStatus">Secure customer access</span>
+<button id="signOutBtn" class="quiet hidden" type="button">Sign out</button>
+</div>
+</div>
 </header>
 
 <main class="shell">
- <section id="authView" class="auth-layout">
- <div class="welcome">
- <div>
- <div class="eyebrow">A clearer view of your finances</div>
- <h1>Banking with a more personal perspective.</h1>
- <p>Access your account information through a considered customer experience.</p>
- <div class="feature-list">
- <div class="feature"><i>✓</i><span>Private customer account access</span></div>
- <div class="feature"><i>✓</i><span>Account activity in one place</span></div>
- <div class="feature"><i>✓</i><span>Administrator-reviewed requests</span></div>
- </div>
- </div>
- <div class="welcome-foot">Horizon Bank · Customer portal preview</div>
- </div>
+<section id="authView" class="auth-layout">
+<div class="welcome">
+<div>
+<div class="eyebrow">A clearer view of your finances</div>
+<h1>Banking with a more personal perspective.</h1>
+<p>Access your account information through a considered customer experience.</p>
+<div class="feature-list">
+<div class="feature"><i>✓</i><span>Private customer account access</span></div>
+<div class="feature"><i>✓</i><span>Account activity in one place</span></div>
+<div class="feature"><i>✓</i><span>Administrator-reviewed requests</span></div>
+</div>
+</div>
+<div class="welcome-foot">Horizon Bank · Customer portal preview</div>
+</div>
 
- <div class="auth-card">
- <div class="eyebrow">Welcome to Horizon</div>
- <h2 id="authTitle">Sign in to your account</h2>
- <div class="muted small" id="authSubtitle">Enter your details to continue.</div>
- <div class="tabs">
- <button id="loginTab" class="active" type="button">Sign in</button>
- <button id="registerTab" type="button">Open an account</button>
- </div>
+<div class="auth-card">
+<div class="eyebrow">Welcome to Horizon</div>
+<h2 id="authTitle">Sign in to your account</h2>
+<div class="muted small" id="authSubtitle">Enter your details to continue.</div>
+<div class="tabs">
+<button id="loginTab" class="active" type="button">Sign in</button>
+<button id="registerTab" type="button">Open an account</button>
+</div>
 
- <form id="loginForm">
- <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required></div>
- <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
- <button class="primary wide" type="submit">Sign in securely</button>
- </form>
+<form id="loginForm">
+<div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required></div>
+<div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+<button class="primary wide" type="submit">Sign in securely</button>
+</form>
 
- <form id="registerForm" class="hidden">
- <div class="field"><label for="fullName">Full name</label><input id="fullName" type="text" autocomplete="name" maxlength="100" required></div>
- <div class="field"><label for="regEmail">Email address</label><input id="regEmail" type="email" autocomplete="email" required></div>
- <div class="field"><label for="phoneNumber">Phone number</label><input id="phoneNumber" type="tel" autocomplete="tel" maxlength="30" required></div>
- <div class="field"><label for="regPassword">Create password</label><input id="regPassword" type="password" autocomplete="new-password" minlength="8" required></div>
- <button class="primary wide" type="submit">Submit registration</button>
- <p class="fineprint">This prototype is not a licensed financial institution. Registration is reviewed before demo customer access is enabled.</p>
- </form>
+<form id="registerForm" class="hidden">
+<div class="field"><label for="fullName">Full name</label><input id="fullName" type="text" autocomplete="name" maxlength="100" required></div>
+<div class="field"><label for="regEmail">Email address</label><input id="regEmail" type="email" autocomplete="email" required></div>
+<div class="field"><label for="phoneNumber">Phone number</label><input id="phoneNumber" type="tel" autocomplete="tel" maxlength="30" required></div>
+<div class="field"><label for="regPassword">Create password</label><input id="regPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+<button class="primary wide" type="submit">Submit registration</button>
+<p class="fineprint">This prototype is not a licensed financial institution. Registration is reviewed before demo customer access is enabled.</p>
+</form>
 
- <div id="authMessage" aria-live="polite"></div>
- <div class="fineprint">Horizon was recognized among Forbes 2026 World’s Best Banks for our unwavering commitment to our clients, trustworthiness, and quality of financial services.</div>
- </div>
- </section>
+<div id="authMessage" aria-live="polite"></div>
+<div class="fineprint">Horizon was recognized among Forbes 2026 World’s Best Banks for our unwavering commitment to our clients, trustworthiness, and quality of financial services.</div>
+</div>
+</section>
 
- <section id="pendingView" class="hidden">
- <div class="card" style="max-width:720px;margin:50px auto;padding:36px">
- <div class="eyebrow">Registration status</div>
- <h1 style="margin:8px 0 5px">Your registration is awaiting approval</h1>
- <p class="muted">Thank you for registering with Horizon Bank. Your email has been confirmed, and your registration is awaiting administrator approval. You will be able to access your customer dashboard once your registration is approved.</p>
- <div id="pendingMessage" class="message">Your registration is currently pending review.</div>
- <button id="pendingSignOut" class="secondary" type="button">Sign out</button>
- </div>
- </section>
+<section id="pendingView" class="hidden">
+<div class="card" style="max-width:720px;margin:50px auto;padding:36px">
+<div class="eyebrow">Registration status</div>
+<h1 style="margin:8px 0 5px">Your registration is awaiting approval</h1>
+<p class="muted">Thank you for registering with Horizon Bank. Your email has been confirmed, and your registration is awaiting administrator approval. You will be able to access your customer dashboard once your registration is approved.</p>
+<div id="pendingMessage" class="message">Your registration is currently pending review.</div>
+<button id="pendingSignOut" class="secondary" type="button">Sign out</button>
+</div>
+</section>
 
- <section id="rejectedView" class="hidden">
- <div class="card" style="max-width:720px;margin:50px auto;padding:36px">
- <div class="eyebrow">Registration status</div>
- <h1 style="margin:8px 0 5px">We could not approve this registration</h1>
- <p class="muted">Your registration has not been approved. Please contact the prototype administrator for further information.</p>
- <button id="rejectedSignOut" class="secondary" type="button">Sign out</button>
- </div>
- </section>
+<section id="rejectedView" class="hidden">
+<div class="card" style="max-width:720px;margin:50px auto;padding:36px">
+<div class="eyebrow">Registration status</div>
+<h1 style="margin:8px 0 5px">We could not approve this registration</h1>
+<p class="muted">Your registration has not been approved. Please contact the prototype administrator for further information.</p>
+<button id="rejectedSignOut" class="secondary" type="button">Sign out</button>
+</div>
+</section>
 
- <section id="customerView" class="hidden">
- <div class="hb-mobile-preview-wrap">
- <div class="hb-phone-frame">
- <div class="hb-phone-body">
- <div class="hb-cib-top">
- <span class="hb-cib-monogram" aria-hidden="true">A</span>
- <span>CUSTOMER INTERNET BANKING</span>
- </div>
- <h1 class="hb-cib-greeting" id="customerGreeting">Good evening, Alexander</h1>
- <p class="hb-cib-sub">Here is your account overview.</p>
- <p class="hb-cib-last-login" id="customerLastLogin"></p>
+<section id="customerView" class="hidden">
+<div class="hb-mobile-preview-wrap">
+<div class="hb-phone-frame">
+<div class="hb-phone-body">
+<div class="hb-cib-top">
+<span class="hb-cib-monogram" aria-hidden="true">A</span>
+<span>CUSTOMER INTERNET BANKING</span>
+</div>
+<h1 class="hb-cib-greeting" id="customerGreeting">Good evening, Alexander</h1>
+<p class="hb-cib-sub">Here is your account overview.</p>
+<p class="hb-cib-last-login" id="customerLastLogin"></p>
 
- <div id="cibOverviewSection">
- <section class="hb-cib-hero" id="accountBalanceCard">
- <div class="hb-cib-avail-label">Available balance</div>
- <div class="hb-cib-avail-val" id="availableBalanceView">$0.00</div>
- <div class="hb-cib-split">
- <div>
- <div class="hb-cib-mini-label">Pending Transactions</div>
- <div class="hb-cib-mini-val" id="pendingTransactionsView">$0.00</div>
- </div>
- <div class="hb-cib-split-right">
- <div class="hb-cib-mini-label">
- <button type="button" class="hb-cib-info-btn" id="currentBalanceInfoBtn" aria-label="Learn how current balance differs from available balance and pending transactions">ⓘ Current balance</button>
- </div>
- <div class="hb-cib-mini-val" id="customerBalance">$0.00</div>
- <div class="hb-cib-mini-sub" id="currentBalancePendingNote">(includes $0.00 pending)</div>
- </div>
- </div>
- <div class="hb-cib-holder-row">
- <div class="hb-cib-holder" id="accountLabel">Account information</div>
- <div class="hb-cib-acct-tools">
- <button type="button" class="hb-cib-chip-btn" id="toggleAccountNumberBtn" aria-pressed="false">Show</button>
- <button type="button" class="hb-cib-chip-btn" id="copyAccountNumberBtn">Copy</button>
- </div>
- </div>
- </section>
+<div id="cibOverviewSection">
+<section class="hb-cib-hero" id="accountBalanceCard">
+<div class="hb-cib-avail-label">Available balance</div>
+<div class="hb-cib-avail-val" id="availableBalanceView">$0.00</div>
+<div class="hb-cib-split">
+<div>
+<div class="hb-cib-mini-label">Pending Transactions</div>
+<div class="hb-cib-mini-val" id="pendingTransactionsView">$0.00</div>
+</div>
+<div class="hb-cib-split-right">
+<div class="hb-cib-mini-label">
+<button type="button" class="hb-cib-info-btn" id="currentBalanceInfoBtn" aria-label="Learn how current balance differs from available balance and pending transactions">ⓘ Current balance</button>
+</div>
+<div class="hb-cib-mini-val" id="customerBalance">$0.00</div>
+<div class="hb-cib-mini-sub" id="currentBalancePendingNote">(includes $0.00 pending)</div>
+</div>
+</div>
+<div class="hb-cib-holder-row">
+<div class="hb-cib-holder" id="accountLabel">Account information</div>
+<div class="hb-cib-acct-tools">
+<button type="button" class="hb-cib-chip-btn" id="toggleAccountNumberBtn" aria-pressed="false">Show</button>
+<button type="button" class="hb-cib-chip-btn" id="copyAccountNumberBtn">Copy</button>
+</div>
+</div>
+</section>
 
- <div class="hb-cib-actions" role="group" aria-label="Quick banking actions">
- <button class="hb-cib-act-btn" id="quickTransferBtn" type="button">
- <span class="hb-cib-act-ico" aria-hidden="true">⇄</span>
- <span>TRANSFER</span>
- </button>
- <button class="hb-cib-act-btn" id="quickBillsBtn" type="button">
- <span class="hb-cib-act-ico" aria-hidden="true"> </span>
- <span>PAY BILLS</span>
- </button>
- <button class="hb-cib-act-btn" id="quickDepositBtn" type="button">
- <span class="hb-cib-act-ico" aria-hidden="true"> </span>
- <span>DEPOSIT CHECK</span>
- </button>
- <button class="hb-cib-act-btn" id="quickStatementsBtn" type="button">
- <span class="hb-cib-act-ico" aria-hidden="true"> </span>
- <span>STATEMENTS</span>
- </button>
- </div>
+<div class="hb-cib-actions" role="group" aria-label="Quick banking actions">
+<button class="hb-cib-act-btn" id="quickTransferBtn" type="button">
+<span class="hb-cib-act-ico" aria-hidden="true">⇄</span>
+<span>TRANSFER</span>
+</button>
+<button class="hb-cib-act-btn" id="quickBillsBtn" type="button">
+<span class="hb-cib-act-ico" aria-hidden="true">🧾</span>
+<span>PAY BILLS</span>
+</button>
+<button class="hb-cib-act-btn" id="quickDepositBtn" type="button">
+<span class="hb-cib-act-ico" aria-hidden="true">☑️</span>
+<span>DEPOSIT CHECK</span>
+</button>
+<button class="hb-cib-act-btn" id="quickStatementsBtn" type="button">
+<span class="hb-cib-act-ico" aria-hidden="true">📄</span>
+<span>STATEMENTS</span>
+</button>
+</div>
 
- <section class="hb-cib-card">
- <div class="hb-cib-card-eyebrow">Account type</div>
- <div class="hb-cib-acct-type" id="accountType">Savings</div>
- <div class="hb-cib-acct-pill">
- <span aria-hidden="true"> </span>
- <span id="accountDisplayName">Primary Savings Account</span>
- </div>
- <div class="hb-cib-acct-bal" id="accountCardBalance">$0.00</div>
- <div class="hb-cib-apy" id="accountApyText">
- <span id="accountApyLabel">APY: 2.15%</span>
- <button type="button" class="hb-cib-apy-info-btn" id="apyInfoBtn" aria-label="Learn how APY works">ⓘ</button>
- </div>
- <span class="hidden" id="customerStatus">Approved</span>
- </section>
+<section class="hb-cib-card">
+<div class="hb-cib-card-eyebrow">Account type</div>
+<div class="hb-cib-acct-type" id="accountType">Savings</div>
+<div class="hb-cib-acct-pill">
+<span aria-hidden="true">🏦</span>
+<span id="accountDisplayName">Primary Savings Account</span>
+</div>
+<div class="hb-cib-acct-bal" id="accountCardBalance">$0.00</div>
+<div class="hb-cib-apy" id="accountApyText">
+<span id="accountApyLabel">APY: 2.15%</span>
+<button type="button" class="hb-cib-apy-info-btn" id="apyInfoBtn" aria-label="Learn how APY works">ⓘ</button>
+</div>
+<span class="hidden" id="customerStatus">Approved</span>
+</section>
 
- <section class="hb-cib-card">
- <div class="hb-cib-tx-head">
- <h2 class="hb-cib-tx-title">Recent Transactions</h2>
- <button class="hb-cib-view-all" id="viewAllTransactionsBtn" type="button">View All</button>
- </div>
- <div class="hb-cib-tx-list" id="customerTransactions">
- <div class="empty">Loading account activity…</div>
- </div>
- </section>
+<section class="hb-cib-card">
+<div class="hb-cib-tx-head">
+<h2 class="hb-cib-tx-title">Recent Transactions</h2>
+<button class="hb-cib-view-all" id="viewAllTransactionsBtn" type="button">View All</button>
+</div>
+<div class="hb-cib-tx-list" id="customerTransactions">
+<div class="empty">Loading account activity…</div>
+</div>
+</section>
 
- <div class="card" id="transferRequestCard" style="padding:16px;margin-bottom:0">
- <div class="section-title" style="margin-bottom:8px">
- <h2 style="font-size:15px">Transfer request</h2>
- <button class="secondary" id="toggleTransferSectionBtn" type="button" aria-expanded="true" aria-controls="transferSectionBody" style="padding:6px 10px;font-size:11px">Hide form</button>
- </div>
- <div id="transferSectionBody">
- <form id="transferForm">
- <div class="field"><label for="transferAccountName">Account Name</label><input id="transferAccountName" type="text" maxlength="120" autocomplete="off" required></div>
- <div class="field"><label for="transferAccountNumber">Account Number</label><input id="transferAccountNumber" type="text" maxlength="80" autocomplete="off" required></div>
- <div class="field"><label for="transferAmount">Amount USD</label><input id="transferAmount" type="number" min="0.01" step="0.01" required></div>
- <button class="primary wide" id="transferSubmit" type="submit">Submit request</button>
- <p class="fineprint">Send and receive money directly from your bank account. Fast delivery, with money typically available in minutes, available through Horizon Bank Internet Banking and Mobile Banking.</p>
- </form>
- </div>
- <div id="transferMessage" aria-live="polite"></div>
- </div>
- </div>
+<div class="card" id="transferRequestCard" style="padding:16px;margin-bottom:0">
+<div class="section-title" style="margin-bottom:8px">
+<h2 style="font-size:15px">Transfer request</h2>
+<button class="secondary" id="toggleTransferSectionBtn" type="button" aria-expanded="true" aria-controls="transferSectionBody" style="padding:6px 10px;font-size:11px">Hide form</button>
+</div>
+<div id="transferSectionBody">
+<form id="transferForm">
+<div class="field"><label for="transferAccountName">Account Name</label><input id="transferAccountName" type="text" maxlength="120" autocomplete="off" required></div>
+<div class="field"><label for="transferAccountNumber">Account Number</label><input id="transferAccountNumber" type="text" maxlength="80" autocomplete="off" required></div>
+<div class="field"><label for="transferAmount">Amount USD</label><input id="transferAmount" type="number" min="0.01" step="0.01" required></div>
+<button class="primary wide" id="transferSubmit" type="submit">Submit request</button>
+<p class="fineprint">Send and receive money directly from your bank account. Fast delivery, with money typically available in minutes, available through Horizon Bank Internet Banking and Mobile Banking.</p>
+</form>
+</div>
+<div id="transferMessage" aria-live="polite"></div>
+</div>
+</div>
 
- <section class="hb-cib-card hidden" id="cibCardsPanel" aria-label="Virtual Card">
- <div class="hb-cib-tx-head">
- <h2 class="hb-cib-tx-title">Virtual Card</h2>
- <button class="hb-cib-view-all" id="backToOverviewFromCardBtn" type="button">Overview</button>
- </div>
- <div class="hb-virtual-card" id="virtualCardVisual">
- <div class="hb-virtual-card-top">
- <span>HORIZON VIRTUAL DEBIT</span>
- <span class="hb-virtual-card-badge" id="virtualCardStatusBadge">Active</span>
- </div>
- <div class="hb-virtual-card-num" id="virtualCardNumber">4532 •••• •••• 4209</div>
- <div class="hb-virtual-card-foot">
- <div>
- <div class="hb-virtual-card-label">Cardholder</div>
- <div class="hb-virtual-card-val" id="virtualCardHolder">Account Holder</div>
- </div>
- <div>
- <div class="hb-virtual-card-label">Expires</div>
- <div class="hb-virtual-card-val">08/29</div>
- </div>
- <div>
- <div class="hb-virtual-card-label">Security Code</div>
- <div class="hb-virtual-card-val" id="virtualCardCvv">•••</div>
- </div>
- </div>
- </div>
- <div class="toolbar" style="margin-top:12px">
- <button class="secondary" id="toggleVirtualCardMaskBtn" type="button" style="padding:7px 12px;font-size:12px">Show card details</button>
- <button class="secondary" id="toggleVirtualCardFreezeBtn" type="button" style="padding:7px 12px;font-size:12px">Freeze card</button>
- </div>
- <p class="fineprint" id="virtualCardHelper">Linked to your primary account. Toggle card details or freeze status anytime.</p>
- </section>
+<section class="hb-cib-card hidden" id="cibCardsPanel" aria-label="Virtual Card">
+<div class="hb-cib-tx-head">
+<h2 class="hb-cib-tx-title">Virtual Card</h2>
+<button class="hb-cib-view-all" id="backToOverviewFromCardBtn" type="button">Overview</button>
+</div>
+<div class="hb-virtual-card" id="virtualCardVisual">
+<div class="hb-virtual-card-top">
+<span>HORIZON MASTERCARD</span>
+<span class="hb-virtual-card-badge" id="virtualCardStatusBadge">Active</span>
+</div>
+<div class="hb-virtual-card-num" id="virtualCardNumber">5412 •••• •••• 4209</div>
+<div class="hb-virtual-card-foot">
+<div>
+<div class="hb-virtual-card-label">Cardholder</div>
+<div class="hb-virtual-card-val" id="virtualCardHolder">Account Holder</div>
+</div>
+<div>
+<div class="hb-virtual-card-label">Expires</div>
+<div class="hb-virtual-card-val">08/29</div>
+</div>
+<div>
+<div class="hb-virtual-card-label">Security Code</div>
+<div class="hb-virtual-card-val" id="virtualCardCvv">•••</div>
+</div>
+<div class="hb-mc-emblem" aria-label="Mastercard">
+<span class="hb-mc-circle red" aria-hidden="true"></span>
+<span class="hb-mc-circle orange" aria-hidden="true"></span>
+</div>
+</div>
+</div>
+<div class="toolbar" style="margin-top:12px">
+<button class="secondary" id="toggleVirtualCardMaskBtn" type="button" style="padding:7px 12px;font-size:12px">Show card details</button>
+<button class="secondary" id="toggleVirtualCardFreezeBtn" type="button" style="padding:7px 12px;font-size:12px">Freeze card</button>
+</div>
+<p class="fineprint" id="virtualCardHelper">Linked to your primary account. Toggle card details or freeze status anytime.</p>
+</section>
 
- <section class="hb-cib-card hidden" id="cibMorePanel" aria-label="Security and Privacy">
- <div class="hb-cib-tx-head">
- <h2 class="hb-cib-tx-title">Security and Privacy</h2>
- <button class="hb-cib-view-all" id="backToOverviewFromMoreBtn" type="button">Overview</button>
- </div>
- <div class="details-grid" style="grid-template-columns:1fr;gap:8px;margin-bottom:12px">
- <div class="detail-cell">
- <div class="muted">Account holder</div>
- <div class="detail-value" id="moreProfileName">—</div>
- </div>
- <div class="detail-cell">
- <div class="muted">Email address</div>
- <div class="detail-value" id="moreProfileEmail">—</div>
- </div>
- <div class="detail-cell">
- <div class="muted">Phone number</div>
- <div class="detail-value" id="moreProfilePhone">—</div>
- </div>
- <div class="detail-cell">
- <div class="muted">Account status</div>
- <div class="detail-value" id="moreAccountStatus">Approved · Active</div>
- </div>
- </div>
- <p class="fineprint" style="margin-top:0">Your session automatically signs out after 3 minutes of inactivity. Continuous monitoring helps protect your account information.</p>
- <div class="toolbar" style="margin-top:12px">
- <button class="secondary" id="moreSignOutBtn" type="button" style="padding:8px 14px;font-size:12px">Sign out</button>
- </div>
- </section>
+<section class="hb-cib-card hidden" id="cibMorePanel" aria-label="Security and Privacy">
+<div class="hb-cib-tx-head">
+<h2 class="hb-cib-tx-title">Security and Privacy</h2>
+<button class="hb-cib-view-all" id="backToOverviewFromMoreBtn" type="button">Overview</button>
+</div>
+<div class="details-grid" style="grid-template-columns:1fr;gap:8px;margin-bottom:12px">
+<div class="detail-cell">
+<div class="muted">Account holder</div>
+<div class="detail-value" id="moreProfileName">—</div>
+</div>
+<div class="detail-cell">
+<div class="muted">Email address</div>
+<div class="detail-value" id="moreProfileEmail">—</div>
+</div>
+<div class="detail-cell">
+<div class="muted">Phone number</div>
+<div class="detail-value" id="moreProfilePhone">—</div>
+</div>
+<div class="detail-cell">
+<div class="muted">Account status</div>
+<div class="detail-value" id="moreAccountStatus">Approved · Active</div>
+</div>
+</div>
+<p class="fineprint" style="margin-top:0">Your session automatically signs out after 3 minutes of inactivity. Continuous monitoring helps protect your account information.</p>
+<div class="toolbar" style="margin-top:12px">
+<button class="secondary" id="moreSignOutBtn" type="button" style="padding:8px 14px;font-size:12px">Sign out</button>
+</div>
+</section>
 
- <div id="customerMessage" aria-live="polite"></div>
- </div>
+<div id="customerMessage" aria-live="polite"></div>
+</div>
 
- <nav class="hb-cib-bottom-nav" aria-label="Customer navigation">
- <button class="hb-cib-nav-btn active" data-cib-tab="home" type="button">
- <span class="hb-cib-nav-ico" aria-hidden="true"> </span>
- <span>Home</span>
- </button>
- <button class="hb-cib-nav-btn" data-cib-tab="cards" type="button">
- <span class="hb-cib-nav-ico" aria-hidden="true"> </span>
- <span>Cards</span>
- </button>
- <button class="hb-cib-nav-btn" data-cib-tab="payments" type="button">
- <span class="hb-cib-nav-ico" aria-hidden="true"> </span>
- <span>Payments</span>
- </button>
- <button class="hb-cib-nav-btn" data-cib-tab="more" type="button">
- <span class="hb-cib-nav-ico" aria-hidden="true">•••</span>
- <span>More</span>
- </button>
- </nav>
- </div>
- </div>
- </section>
+<nav class="hb-cib-bottom-nav" aria-label="Customer navigation">
+<button class="hb-cib-nav-btn active" data-cib-tab="home" type="button">
+<span class="hb-cib-nav-ico" aria-hidden="true">🏠</span>
+<span>Home</span>
+</button>
+<button class="hb-cib-nav-btn" data-cib-tab="cards" type="button">
+<span class="hb-cib-nav-ico" aria-hidden="true">💳</span>
+<span>Cards</span>
+</button>
+<button class="hb-cib-nav-btn" data-cib-tab="payments" type="button">
+<span class="hb-cib-nav-ico" aria-hidden="true">💲</span>
+<span>Payments</span>
+</button>
+<button class="hb-cib-nav-btn" data-cib-tab="more" type="button">
+<span class="hb-cib-nav-ico" aria-hidden="true">•••</span>
+<span>More</span>
+</button>
+</nav>
+</div>
+</div>
+</section>
 
- <section id="adminView" class="hidden">
- <div class="app-head">
- <div>
- <div class="eyebrow">Administration · prototype</div>
- <h1>Administrator overview</h1>
- <div class="muted">Review demo registrations and illustrative customer records.</div>
- </div>
- <div class="toolbar"><button class="secondary" id="adminRefresh" type="button">Refresh records</button></div>
- </div>
+<section id="adminView" class="hidden">
+<div class="app-head">
+<div>
+<div class="eyebrow">Administration · prototype</div>
+<h1>Administrator overview</h1>
+<div class="muted">Review demo registrations and illustrative customer records.</div>
+</div>
+<div class="toolbar"><button class="secondary" id="adminRefresh" type="button">Refresh records</button></div>
+</div>
 
- <div class="grid">
- <div class="card"><div class="muted">Total customers</div><div class="metric" id="adminCustomerCount">—</div></div>
- <div class="card"><div class="muted">Pending registrations</div><div class="metric" id="adminPendingCount">—</div></div>
- <div class="card"><div class="muted">Approved customers</div><div class="metric" id="adminApprovedCount">—</div></div>
- <div class="card"><div class="muted">Pending transaction requests</div><div class="metric" id="adminPendingTransactions">—</div></div>
- </div>
+<div class="grid">
+<div class="card"><div class="muted">Total customers</div><div class="metric" id="adminCustomerCount">—</div></div>
+<div class="card"><div class="muted">Pending registrations</div><div class="metric" id="adminPendingCount">—</div></div>
+<div class="card"><div class="muted">Approved customers</div><div class="metric" id="adminApprovedCount">—</div></div>
+<div class="card"><div class="muted">Pending transaction requests</div><div class="metric" id="adminPendingTransactions">—</div></div>
+</div>
 
- <div class="card section">
- <div class="section-title"><h2>Customer registrations</h2><span class="muted small">Review and update status</span></div>
- <input class="admin-search" id="adminCustomerSearch" type="search" placeholder="Search name, email, or account number" aria-label="Search customers">
- <div id="adminCustomers"><div class="empty">Loading customer profiles…</div></div>
- </div>
+<div class="card section">
+<div class="section-title"><h2>Customer registrations</h2><span class="muted small">Review and update status</span></div>
+<input class="admin-search" id="adminCustomerSearch" type="search" placeholder="Search name, email, or account number" aria-label="Search customers">
+<div id="adminCustomers"><div class="empty">Loading customer profiles…</div></div>
+</div>
 
- <div class="card section">
- <div class="section-title"><h2>Account records</h2></div>
- <div class="table-wrap">
- <table>
- <thead><tr><th>Customer</th><th>Account name</th><th>Account number</th><th>Type</th><th>Illustrative balance</th></tr></thead>
- <tbody id="adminAccounts"><tr><td colspan="5" class="empty">Loading account records…</td></tr></tbody>
- </table>
- </div>
- </div>
+<div class="card section">
+<div class="section-title"><h2>Account records</h2></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Customer</th><th>Account name</th><th>Account number</th><th>Routing number</th><th>Type</th><th>Illustrative balance</th></tr></thead>
+<tbody id="adminAccounts"><tr><td colspan="6" class="empty">Loading account records…</td></tr></tbody>
+</table>
+</div>
+</div>
 
- <div class="card section">
- <div class="section-title">
- <h2 id="adjustmentHeading">Add illustrative credit</h2>
- <span class="muted small">Administrator only · Demo balances</span>
- </div>
- <div class="mode-toggle" role="group" aria-label="Adjustment type">
- <button id="toggleCreditMode" class="active" type="button">Credit (+)</button>
- <button id="toggleDebitMode" class="debit-active" type="button">Debit (−)</button>
- </div>
- <form id="adminCreditForm">
- <div class="field">
- <label for="creditAccount">Select customer account</label>
- <select id="creditAccount" required>
- <option value="">Choose an approved customer account</option>
- </select>
- </div>
- <div class="field">
- <label for="creditDateTime">Date &amp; Time</label>
- <input id="creditDateTime" type="datetime-local" required>
- </div>
- <div class="field">
- <label id="creditAmountLabel" for="creditAmount">Credit Amount USD</label>
- <input id="creditAmount" type="number" min="0.01" step="0.01" required>
- </div>
- <div class="field">
- <label for="creditDescription">Description</label>
- <input id="creditDescription" type="text" maxlength="200" value="Administrator demo credit" required>
- </div>
- <button class="primary" id="creditSubmit" type="submit">Add illustrative credit</button>
- <p class="fineprint" id="adjustmentFineprint">This updates demo data only. No real money is deposited or transferred.</p>
- </form>
- <div id="creditMessage" aria-live="polite"></div>
- </div>
+<div class="card section">
+<div class="section-title">
+<h2 id="adjustmentHeading">Add illustrative credit</h2>
+<span class="muted small">Administrator only · Demo balances</span>
+</div>
+<div class="mode-toggle" role="group" aria-label="Adjustment type">
+<button id="toggleCreditMode" class="active" type="button">Credit (+)</button>
+<button id="toggleDebitMode" class="debit-active" type="button">Debit (−)</button>
+</div>
+<form id="adminCreditForm">
+<div class="field">
+<label for="creditAccount">Select customer account</label>
+<select id="creditAccount" required>
+<option value="">Choose an approved customer account</option>
+</select>
+</div>
+<div class="field">
+<label for="creditDateTime">Date &amp; Time</label>
+<input id="creditDateTime" type="datetime-local" required>
+</div>
+<div class="field">
+<label id="creditAmountLabel" for="creditAmount">Credit Amount USD</label>
+<input id="creditAmount" type="number" min="0.01" step="0.01" required>
+</div>
+<div class="field">
+<label for="creditDescription">Description</label>
+<input id="creditDescription" type="text" maxlength="200" value="Administrator demo credit" required>
+</div>
+<button class="primary" id="creditSubmit" type="submit">Add illustrative credit</button>
+<p class="fineprint" id="adjustmentFineprint">This updates demo data only. No real money is deposited or transferred.</p>
+</form>
+<div id="creditMessage" aria-live="polite"></div>
+</div>
 
- <div class="card section">
- <div class="section-title"><h2>Recent illustrative transactions</h2></div>
- <div class="table-wrap">
- <table>
- <thead><tr><th>Date &amp; time</th><th>Customer ID</th><th>Description</th><th>Recipient account name</th><th>Recipient account number</th><th>Type</th><th>Amount</th><th>Status</th><th>Review</th></tr></thead>
- <tbody id="adminTransactions"><tr><td colspan="9" class="empty">Loading transactions…</td></tr></tbody>
- </table>
- </div>
- </div>
- <div id="adminMessage" aria-live="polite"></div>
- </section>
+<div class="card section">
+<div class="section-title"><h2>Recent illustrative transactions</h2></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Date &amp; time</th><th>Customer ID</th><th>Description</th><th>Recipient account name</th><th>Recipient account number</th><th>Type</th><th>Amount</th><th>Status</th><th>Review</th></tr></thead>
+<tbody id="adminTransactions"><tr><td colspan="9" class="empty">Loading transactions…</td></tr></tbody>
+</table>
+</div>
+</div>
+<div id="adminMessage" aria-live="polite"></div>
+</section>
 
- <div id="balanceInfoModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="balanceInfoTitle">
- <div class="details-panel" style="max-width:500px">
- <div class="section-title">
- <div>
- <div class="eyebrow">BALANCE BREAKDOWN</div>
- <h2 id="balanceInfoTitle">Current vs. Available Balance</h2>
- </div>
- <button class="secondary" id="closeBalanceInfoModal" type="button">Close</button>
- </div>
- <div class="details-grid" style="grid-template-columns:1fr">
- <div class="detail-cell">
- <div class="muted">Current balance</div>
- <div class="detail-value">Total ledger balance on your account, including amounts tied to pending items before final settlement.</div>
- </div>
- <div class="detail-cell">
- <div class="muted">Pending transactions</div>
- <div class="detail-value">Requests or activity currently awaiting review or clearing (such as pending transfers, bill payments, or check deposits).</div>
- </div>
- <div class="detail-cell">
- <div class="muted">Available balance</div>
- <div class="detail-value">Funds currently available on your account after subtracting pending debit requests from your ledger balance.</div>
- </div>
- </div>
- </div>
- </div>
+<div id="balanceInfoModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="balanceInfoTitle">
+<div class="details-panel" style="max-width:500px">
+<div class="section-title">
+<div>
+<div class="eyebrow">BALANCE BREAKDOWN</div>
+<h2 id="balanceInfoTitle">Current vs. Available Balance</h2>
+</div>
+<button class="secondary" id="closeBalanceInfoModal" type="button">Close</button>
+</div>
+<div class="details-grid" style="grid-template-columns:1fr">
+<div class="detail-cell">
+<div class="muted">Current balance</div>
+<div class="detail-value">Total ledger balance on your account, including amounts tied to pending items before final settlement.</div>
+</div>
+<div class="detail-cell">
+<div class="muted">Pending transactions</div>
+<div class="detail-value">Requests or activity currently awaiting review or clearing (such as pending transfers, bill payments, or check deposits).</div>
+</div>
+<div class="detail-cell">
+<div class="muted">Available balance</div>
+<div class="detail-value">Funds currently available on your account after subtracting pending debit requests from your ledger balance.</div>
+</div>
+</div>
+</div>
+</div>
 
- <div id="apyInfoModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="apyInfoTitle">
- <div class="details-panel" style="max-width:480px">
- <div class="section-title">
- <div>
- <div class="eyebrow">ANNUAL PERCENTAGE YIELD</div>
- <h2 id="apyInfoTitle">About APY</h2>
- </div>
- <button class="secondary" id="closeApyInfoModal" type="button">Close</button>
- </div>
- <div class="details-grid" style="grid-template-columns:1fr">
- <div class="detail-cell">
- <div class="muted" id="apyModalRateLabel">Current rate</div>
- <div class="detail-value">Annual Percentage Yield (APY) reflects the annualized rate of return on an account, taking compounding into account. Rates shown on this portal are for demonstration purposes.</div>
- </div>
- </div>
- </div>
- </div>
+<div id="apyInfoModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="apyInfoTitle">
+<div class="details-panel" style="max-width:480px">
+<div class="section-title">
+<div>
+<div class="eyebrow">ANNUAL PERCENTAGE YIELD</div>
+<h2 id="apyInfoTitle">About APY</h2>
+</div>
+<button class="secondary" id="closeApyInfoModal" type="button">Close</button>
+</div>
+<div class="details-grid" style="grid-template-columns:1fr">
+<div class="detail-cell">
+<div class="muted" id="apyModalRateLabel">Current rate</div>
+<div class="detail-value">Annual Percentage Yield (APY) reflects the annualized rate of return on an account, taking compounding into account. Rates shown on this portal are for demonstration purposes.</div>
+</div>
+</div>
+</div>
+</div>
 
- <div id="customerDetailsModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customerDetailsTitle">
- <div class="details-panel">
- <div class="section-title">
- <div>
- <div class="eyebrow">Customer record · prototype</div>
- <h2 id="customerDetailsTitle">Customer details</h2>
- </div>
- <button class="secondary" id="closeCustomerDetails" type="button">Close</button>
- </div>
- <div id="customerDetailsContent"><div class="empty">Loading customer details…</div></div>
- </div>
- </div>
+<div id="customerDetailsModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customerDetailsTitle">
+<div class="details-panel">
+<div class="section-title">
+<div>
+<div class="eyebrow">Customer record · prototype</div>
+<h2 id="customerDetailsTitle">Customer details</h2>
+</div>
+<button class="secondary" id="closeCustomerDetails" type="button">Close</button>
+</div>
+<div id="customerDetailsContent"><div class="empty">Loading customer details…</div></div>
+</div>
+</div>
 
- <div id="txDetailsModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="txDetailsTitle">
- <div class="details-panel" style="max-width:560px">
- <div class="section-title">
- <div>
- <div class="eyebrow">TRANSACTION RECEIPT</div>
- <h2 id="txDetailsTitle">Transaction details</h2>
- </div>
- <button class="secondary" id="closeTxDetails" type="button">Close</button>
- </div>
- <div id="txDetailsContent"></div>
- </div>
- </div>
+<div id="txDetailsModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="txDetailsTitle">
+<div class="details-panel" style="max-width:560px">
+<div class="section-title">
+<div>
+<div class="eyebrow">TRANSACTION RECEIPT</div>
+<h2 id="txDetailsTitle">Transaction details</h2>
+</div>
+<button class="secondary" id="closeTxDetails" type="button">Close</button>
+</div>
+<div id="txDetailsContent"></div>
+</div>
+</div>
 
- <div id="billPayModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="billPayTitle">
- <div class="details-panel" style="max-width:480px">
- <div class="section-title">
- <div>
- <div class="eyebrow">BILL PAYMENT</div>
- <h2 id="billPayTitle">Pay Bills</h2>
- </div>
- <button class="secondary" id="closeBillPayModal" type="button">Close</button>
- </div>
- <form id="billPayForm">
- <div class="field">
- <label for="billerName">Biller / Payee Name</label>
- <input id="billerName" type="text" maxlength="120" placeholder="e.g., City Electric Utility" required>
- </div>
- <div class="field">
- <label for="billerAccount">Biller Account / Reference Number</label>
- <input id="billerAccount" type="text" maxlength="80" placeholder="e.g., BILL-884920" required>
- </div>
- <div class="field">
- <label for="billAmount">Amount USD</label>
- <input id="billAmount" type="number" min="0.01" step="0.01" required>
- </div>
- <button class="primary wide" id="billPaySubmit" type="submit">Submit bill payment</button>
- <p class="fineprint">Creates a pending debit request for administrator review.</p>
- </form>
- <div id="billPayMessage" aria-live="polite"></div>
- </div>
- </div>
+<div id="billPayModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="billPayTitle">
+<div class="details-panel" style="max-width:480px">
+<div class="section-title">
+<div>
+<div class="eyebrow">BILL PAYMENT</div>
+<h2 id="billPayTitle">Pay Bills</h2>
+</div>
+<button class="secondary" id="closeBillPayModal" type="button">Close</button>
+</div>
+<form id="billPayForm">
+<div class="field">
+<label for="billerName">Biller / Payee Name</label>
+<input id="billerName" type="text" maxlength="120" placeholder="e.g., City Electric Utility" required>
+</div>
+<div class="field">
+<label for="billerAccount">Biller Account / Reference Number</label>
+<input id="billerAccount" type="text" maxlength="80" placeholder="e.g., BILL-884920" required>
+</div>
+<div class="field">
+<label for="billAmount">Amount USD</label>
+<input id="billAmount" type="number" min="0.01" step="0.01" required>
+</div>
+<button class="primary wide" id="billPaySubmit" type="submit">Submit bill payment</button>
+<p class="fineprint">Creates a pending debit request for administrator review.</p>
+</form>
+<div id="billPayMessage" aria-live="polite"></div>
+</div>
+</div>
 
- <div id="checkDepositModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkDepositTitle">
- <div class="details-panel" style="max-width:480px">
- <div class="section-title">
- <div>
- <div class="eyebrow">MOBILE CHECK DEPOSIT</div>
- <h2 id="checkDepositTitle">Deposit Check</h2>
- </div>
- <button class="secondary" id="closeCheckDepositModal" type="button">Close</button>
- </div>
- <form id="checkDepositForm">
- <div class="field">
- <label for="checkNumber">Check Number</label>
- <input id="checkNumber" type="text" maxlength="60" placeholder="e.g., 1042" required>
- </div>
- <div class="field">
- <label for="checkAmount">Amount USD</label>
- <input id="checkAmount" type="number" min="0.01" step="0.01" required>
- </div>
- <button class="primary wide" id="checkDepositSubmit" type="submit">Submit check deposit</button>
- <p class="fineprint">Creates a pending credit request for administrator review.</p>
- </form>
- <div id="checkDepositMessage" aria-live="polite"></div>
- </div>
- </div>
+<div id="checkDepositModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkDepositTitle">
+<div class="details-panel" style="max-width:480px">
+<div class="section-title">
+<div>
+<div class="eyebrow">MOBILE CHECK DEPOSIT</div>
+<h2 id="checkDepositTitle">Deposit Check</h2>
+</div>
+<button class="secondary" id="closeCheckDepositModal" type="button">Close</button>
+</div>
+<form id="checkDepositForm">
+<div class="field">
+<label for="checkNumber">Check Number</label>
+<input id="checkNumber" type="text" maxlength="60" placeholder="e.g., 1042" required>
+</div>
+<div class="field">
+<label for="checkAmount">Amount USD</label>
+<input id="checkAmount" type="number" min="0.01" step="0.01" required>
+</div>
+<button class="primary wide" id="checkDepositSubmit" type="submit">Submit check deposit</button>
+<p class="fineprint">Creates a pending credit request for administrator review.</p>
+</form>
+<div id="checkDepositMessage" aria-live="polite"></div>
+</div>
+</div>
 </main>
 
 <footer class="footer">Advanced security features and 24/7 monitoring to protect your accounts and personal information..</footer>
@@ -671,6 +679,7 @@ const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
 
 const TRANSFER_HIDDEN_KEY = "hb_transfer_form_hidden";
 const LOGIN_HISTORY_PREFIX = "hb_login_history_";
+const DEFAULT_ROUTING_NUMBER = "021000021";
 let currentProfile = null;
 let currentIsAdmin = false;
 let adjustmentMode = "credit";
@@ -692,660 +701,663 @@ const money = (value) => new Intl.NumberFormat("en-US", { style: "currency", cur
 const safe = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const formatTxDateTime = (value) => {
- if (!value) return "";
- const parsed = new Date(value);
- if (Number.isNaN(parsed.getTime())) return String(value);
- const datePart = parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
- const timePart = parsed.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
- return `${datePart} • ${timePart}`;
+if (!value) return "";
+const parsed = new Date(value);
+if (Number.isNaN(parsed.getTime())) return String(value);
+const datePart = parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const timePart = parsed.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+return `${datePart} • ${timePart}`;
 };
 
 const getTimeOfDayGreeting = (value = new Date()) => {
- const parsed = value instanceof Date ? value : new Date(value);
- const safeDate = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
- const hour = safeDate.getHours();
- if (hour < 12) return "Good morning";
- if (hour < 17) return "Good afternoon";
- return "Good evening";
+const parsed = value instanceof Date ? value : new Date(value);
+const safeDate = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+const hour = safeDate.getHours();
+if (hour < 12) return "Good morning";
+if (hour < 17) return "Good afternoon";
+return "Good evening";
 };
 
 const syncSupabaseLastLogin = async (userId, isNewSignIn = false) => {
- const nowIso = new Date().toISOString();
- const key = userId ? `${LOGIN_HISTORY_PREFIX}${userId}` : null;
- let localSaved = null;
- if (key) {
- try { localSaved = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { localSaved = null; }
- }
+const nowIso = new Date().toISOString();
+const key = userId ? `${LOGIN_HISTORY_PREFIX}${userId}` : null;
+let localSaved = null;
+if (key) {
+try { localSaved = JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { localSaved = null; }
+}
 
- let dbPreviousIso = null;
- if (userId) {
- try {
- const { data, error } = await supabaseClient
- .from("profiles")
- .select("last_login_at")
- .eq("id", userId)
- .maybeSingle();
- if (!error && data?.last_login_at) {
- dbPreviousIso = data.last_login_at;
- }
- if (isNewSignIn && !error) {
- await supabaseClient
- .from("profiles")
- .update({ last_login_at: nowIso })
- .eq("id", userId);
- }
- } catch (_) {
- // Fallback to local history if last_login_at column is not yet present
- }
- }
+let dbPreviousIso = null;
+if (userId) {
+try {
+const { data, error } = await supabaseClient
+.from("profiles")
+.select("last_login_at")
+.eq("id", userId)
+.maybeSingle();
+if (!error && data?.last_login_at) {
+dbPreviousIso = data.last_login_at;
+}
+if (isNewSignIn && !error) {
+await supabaseClient
+.from("profiles")
+.update({ last_login_at: nowIso })
+.eq("id", userId);
+}
+} catch (_) {
+// Fallback to local history if last_login_at column is not yet present
+}
+}
 
- if (key) {
- if (!localSaved || !localSaved.current) {
- try { localStorage.setItem(key, JSON.stringify({ previous: dbPreviousIso, current: nowIso })); } catch (_) {}
- return { previousLoginIso: dbPreviousIso };
- }
- if (isNewSignIn) {
- const prev = dbPreviousIso || localSaved.current;
- try { localStorage.setItem(key, JSON.stringify({ previous: prev, current: nowIso })); } catch (_) {}
- return { previousLoginIso: prev };
- }
- return { previousLoginIso: dbPreviousIso || localSaved.previous || null };
- }
+if (key) {
+if (!localSaved || !localSaved.current) {
+try { localStorage.setItem(key, JSON.stringify({ previous: dbPreviousIso, current: nowIso })); } catch (_) {}
+return { previousLoginIso: dbPreviousIso };
+}
+if (isNewSignIn) {
+const prev = dbPreviousIso || localSaved.current;
+try { localStorage.setItem(key, JSON.stringify({ previous: prev, current: nowIso })); } catch (_) {}
+return { previousLoginIso: prev };
+}
+return { previousLoginIso: dbPreviousIso || localSaved.previous || null };
+}
 
- return { previousLoginIso: dbPreviousIso };
+return { previousLoginIso: dbPreviousIso };
 };
 
 const renderCustomerHeader = async (profile, userId = null, isNewSignIn = false) => {
- const rawName = String(profile?.full_name || "Customer").trim();
- const firstName = rawName.split(/\s+/)[0] || "Customer";
- const greeting = getTimeOfDayGreeting(new Date());
- if ($("customerGreeting")) {
- $("customerGreeting").textContent = `${greeting}, ${firstName}`;
- }
- const sessionInfo = await syncSupabaseLastLogin(userId || profile?.id || "", isNewSignIn);
- if ($("customerLastLogin")) {
- if (sessionInfo.previousLoginIso) {
- $("customerLastLogin").textContent = `Last login: ${formatTxDateTime(sessionInfo.previousLoginIso)}`;
- } else {
- $("customerLastLogin").textContent = "Last login: First session on this device";
- }
- $("customerLastLogin").classList.remove("hidden");
- }
+const rawName = String(profile?.full_name || "Customer").trim();
+const firstName = rawName.split(/\s+/)[0] || "Customer";
+const greeting = getTimeOfDayGreeting(new Date());
+if ($("customerGreeting")) {
+$("customerGreeting").textContent = `${greeting}, ${firstName}`;
+}
+const sessionInfo = await syncSupabaseLastLogin(userId || profile?.id || "", isNewSignIn);
+if ($("customerLastLogin")) {
+if (sessionInfo.previousLoginIso) {
+$("customerLastLogin").textContent = `Last login: ${formatTxDateTime(sessionInfo.previousLoginIso)}`;
+} else {
+$("customerLastLogin").textContent = "Last login: First session on this device";
+}
+$("customerLastLogin").classList.remove("hidden");
+}
 };
 
 const renderMoreProfileView = () => {
- $("moreProfileName").textContent = currentProfile?.full_name || "—";
- $("moreProfileEmail").textContent = currentProfile?.email || "—";
- $("moreProfilePhone").textContent = currentProfile?.phone_number || "—";
- const approval = currentProfile?.approval_status || "approved";
- const access = currentProfile?.account_status || "active";
- $("moreAccountStatus").textContent = `${approval.charAt(0).toUpperCase() + approval.slice(1)} · ${access.charAt(0).toUpperCase() + access.slice(1)}`;
+$("moreProfileName").textContent = currentProfile?.full_name || "—";
+$("moreProfileEmail").textContent = currentProfile?.email || "—";
+$("moreProfilePhone").textContent = currentProfile?.phone_number || "—";
+const approval = currentProfile?.approval_status || "approved";
+const access = currentProfile?.account_status || "active";
+$("moreAccountStatus").textContent = `${approval.charAt(0).toUpperCase() + approval.slice(1)} · ${access.charAt(0).toUpperCase() + access.slice(1)}`;
 };
 
 const formatTxLabel = (value, status = "") => {
- const raw = String(value ?? "").trim();
- const normalizedStatus = String(status ?? "").trim().toLowerCase();
- let label = raw || "Account activity";
- if (/^(illustrative )?transfer request$/i.test(raw)) label = "Transfer request";
- else if (/^reversal( of illustrative( demo)? transfer)?$/i.test(raw)) label = "Reversal";
- else if (!raw && normalizedStatus === "reversed") label = "Reversal";
- if (normalizedStatus === "declined" && !/declined/i.test(label)) {
- return `${label} · Declined`;
- }
- return label;
+const raw = String(value ?? "").trim();
+const normalizedStatus = String(status ?? "").trim().toLowerCase();
+let label = raw || "Account activity";
+if (/^(illustrative )?transfer request$/i.test(raw)) label = "Transfer request";
+else if (/^reversal( of illustrative( demo)? transfer)?$/i.test(raw)) label = "Reversal";
+else if (!raw && normalizedStatus === "reversed") label = "Reversal";
+if (normalizedStatus === "declined" && !/declined/i.test(label)) {
+return `${label} · Declined`;
+}
+return label;
 };
 
 const getTxReference = (tx) => {
- const explicit = String(tx?.reference ?? "").trim();
- if (explicit) return explicit.replace(/\bHB-DEMO\b/gi, "HB-BEVO").replace(/-DEMO$/i, "");
- return tx?.id !== undefined && tx?.id !== null ? `HB-BEVO-${tx.id}` : "HB-BEVO";
+const explicit = String(tx?.reference ?? "").trim();
+if (explicit) return explicit.replace(/\bHB-DEMO\b/gi, "HB-BEVO").replace(/-DEMO$/i, "");
+return tx?.id !== undefined && tx?.id !== null ? `HB-BEVO-${tx.id}` : "HB-BEVO";
 };
 
 const getTxRecipientName = (tx) => {
- const explicit = String(tx?.recipient_account_name ?? "").trim();
- if (explicit) return explicit;
- const cleanedDesc = formatTxLabel(tx?.description || "", tx?.status || "").trim();
- if (cleanedDesc && cleanedDesc !== "Account activity") return cleanedDesc;
- return String(tx?.transaction_type || "").toLowerCase() === "credit" ? "Horizon Bank" : "Account Holder";
+const explicit = String(tx?.recipient_account_name ?? "").trim();
+if (explicit) return explicit;
+const cleanedDesc = formatTxLabel(tx?.description || "", tx?.status || "").trim();
+if (cleanedDesc && cleanedDesc !== "Account activity") return cleanedDesc;
+return String(tx?.transaction_type || "").toLowerCase() === "credit" ? "Horizon Bank" : "Account Holder";
 };
 
 const getTxRecipientAccount = (tx) => {
- const explicit = String(tx?.recipient_account_number ?? "").trim();
- if (explicit) return explicit;
- return tx?.id !== undefined && tx?.id !== null ? `ACCT-${tx.id}` : "Primary Account";
+const explicit = String(tx?.recipient_account_number ?? "").trim();
+if (explicit) return explicit;
+return tx?.id !== undefined && tx?.id !== null ? `ACCT-${tx.id}` : "Primary Account";
 };
 
 function openCustomerTransactionDetails(txId) {
- const tx = allCustomerTransactions.find(item => String(item.id) === String(txId));
- if (!tx) return;
- const type = String(tx.transaction_type || "").toLowerCase();
- const status = String(tx.status || "—");
- const isCredit = type === "credit" && status.toLowerCase() !== "declined";
- const isDebit = type === "debit" && status.toLowerCase() !== "declined";
- const amountText = `${isCredit ? "+ " : isDebit ? "- " : ""}${money(tx.amount)}`;
+const tx = allCustomerTransactions.find(item => String(item.id) === String(txId));
+if (!tx) return;
+const type = String(tx.transaction_type || "").toLowerCase();
+const status = String(tx.status || "—");
+const isCredit = type === "credit" && status.toLowerCase() !== "declined";
+const isDebit = type === "debit" && status.toLowerCase() !== "declined";
+const amountText = `${isCredit ? "+ " : isDebit ? "- " : ""}${money(tx.amount)}`;
 
- $("txDetailsTitle").textContent = formatTxLabel(tx.description || tx.reference, tx.status);
- const cells = [
- ["Amount", amountText],
- ["Status", status],
- ["Transaction type", tx.transaction_type || "—"],
- ["Date & time", tx.created_at ? (formatTxDateTime(tx.created_at) || new Date(tx.created_at).toLocaleString()) : "—"],
- ["Description", formatTxLabel(tx.description, tx.status)],
- ["Reference", getTxReference(tx)],
- ["Recipient name", getTxRecipientName(tx)],
- ["Recipient account", getTxRecipientAccount(tx)],
- ["Transaction ID", `#${tx.id ?? "—"}`]
- ];
- $("txDetailsContent").innerHTML = `
- <div class="details-grid">
- ${cells.map(([label, val]) => `<div class="detail-cell"><div class="muted">${safe(label)}</div><div class="detail-value">${safe(val)}</div></div>`).join("")}
- </div>
- <p class="fineprint">Transaction record.</p>
- `;
- $("txDetailsModal").classList.remove("hidden");
+$("txDetailsTitle").textContent = formatTxLabel(tx.description || tx.reference, tx.status);
+const cells = [
+["Amount", amountText],
+["Status", status],
+["Transaction type", tx.transaction_type || "—"],
+["Date & time", tx.created_at ? (formatTxDateTime(tx.created_at) || new Date(tx.created_at).toLocaleString()) : "—"],
+["Description", formatTxLabel(tx.description, tx.status)],
+["Reference", getTxReference(tx)],
+["Recipient name", getTxRecipientName(tx)],
+["Recipient account", getTxRecipientAccount(tx)],
+["Transaction ID", `#${tx.id ?? "—"}`]
+];
+$("txDetailsContent").innerHTML = `
+<div class="details-grid">
+${cells.map(([label, val]) => `<div class="detail-cell"><div class="muted">${safe(label)}</div><div class="detail-value">${safe(val)}</div></div>`).join("")}
+</div>
+<p class="fineprint">Transaction record.</p>
+`;
+$("txDetailsModal").classList.remove("hidden");
 }
 
 function showMessage(target, text, type = "") {
- const el = $(target);
- if (!el) return;
- el.className = text ? `message ${type}` : "";
- el.textContent = text || "";
+const el = $(target);
+if (!el) return;
+el.className = text ? `message ${type}` : "";
+el.textContent = text || "";
 }
 
 function setCustomerSubView(tabName) {
- const isCards = tabName === "cards";
- const isMore = tabName === "more";
- $("cibOverviewSection")?.classList.toggle("hidden", isCards || isMore);
- $("cibCardsPanel")?.classList.toggle("hidden", !isCards);
- $("cibMorePanel")?.classList.toggle("hidden", !isMore);
- if (isCards) {
- renderVirtualCardView();
- showMessage("customerMessage", "");
- } else if (isMore) {
- renderMoreProfileView();
- showMessage("customerMessage", "");
- }
+const isCards = tabName === "cards";
+const isMore = tabName === "more";
+$("cibOverviewSection")?.classList.toggle("hidden", isCards || isMore);
+$("cibCardsPanel")?.classList.toggle("hidden", !isCards);
+$("cibMorePanel")?.classList.toggle("hidden", !isMore);
+if (isCards) {
+renderVirtualCardView();
+showMessage("customerMessage", "");
+} else if (isMore) {
+renderMoreProfileView();
+showMessage("customerMessage", "");
+}
 }
 
 function renderAccountHolderLine() {
- const holderName = currentProfile?.full_name || "Customer";
- const rawAcct = String(activeCustomerAccount?.account_number || "").trim();
- const last4 = rawAcct.replace(/\s+/g, "").slice(-4) || "4209";
- if (!rawAcct) {
- $("accountLabel").textContent = `${holderName} · No account assigned`;
- $("toggleAccountNumberBtn").classList.add("hidden");
- $("copyAccountNumberBtn").classList.add("hidden");
- return;
- }
- $("toggleAccountNumberBtn").classList.remove("hidden");
- $("copyAccountNumberBtn").classList.remove("hidden");
- const displayAcct = accountNumberRevealed ? rawAcct : `•••••• ${last4}`;
- $("accountLabel").textContent = `${holderName} ${displayAcct}`;
- $("toggleAccountNumberBtn").textContent = accountNumberRevealed ? "Hide" : "Show";
- $("toggleAccountNumberBtn").setAttribute("aria-pressed", String(accountNumberRevealed));
+const holderName = currentProfile?.full_name || "Customer";
+const rawAcct = String(activeCustomerAccount?.account_number || "").trim();
+const routingNum = String(activeCustomerAccount?.routing_number || DEFAULT_ROUTING_NUMBER).trim();
+const last4 = rawAcct.replace(/\s+/g, "").slice(-4) || "4209";
+if (!rawAcct) {
+$("accountLabel").textContent = `${holderName} · No account assigned`;
+$("toggleAccountNumberBtn").classList.add("hidden");
+$("copyAccountNumberBtn").classList.add("hidden");
+return;
+}
+$("toggleAccountNumberBtn").classList.remove("hidden");
+$("copyAccountNumberBtn").classList.remove("hidden");
+const displayAcct = accountNumberRevealed ? rawAcct : `•••••• ${last4}`;
+$("accountLabel").textContent = `${holderName} · Acct ${displayAcct} · Routing ${routingNum}`;
+$("toggleAccountNumberBtn").textContent = accountNumberRevealed ? "Hide" : "Show";
+$("toggleAccountNumberBtn").setAttribute("aria-pressed", String(accountNumberRevealed));
 }
 
 function renderVirtualCardView() {
- const holderName = currentProfile?.full_name || "Account Holder";
- const rawAcct = String(activeCustomerAccount?.account_number || "").replace(/\D+/g, "");
- const last4 = rawAcct.slice(-4) || "4209";
- const fullNumber = `4532 8910 ${last4.padStart(4, "0")} ${last4}`;
- $("virtualCardHolder").textContent = holderName;
- $("virtualCardNumber").textContent = virtualCardDetailsRevealed ? fullNumber : `4532 •••• •••• ${last4}`;
- $("virtualCardCvv").textContent = virtualCardDetailsRevealed ? "842" : "•••";
- $("toggleVirtualCardMaskBtn").textContent = virtualCardDetailsRevealed ? "Hide card details" : "Show card details";
- $("virtualCardVisual")?.classList.toggle("frozen", virtualCardFrozen);
- $("virtualCardStatusBadge").textContent = virtualCardFrozen ? "Frozen" : "Active";
- $("toggleVirtualCardFreezeBtn").textContent = virtualCardFrozen ? "Unfreeze card" : "Freeze card";
- $("virtualCardHelper").textContent = virtualCardFrozen
- ? "This virtual card is currently frozen. Unfreeze it anytime to resume use."
- : `Linked to ${activeCustomerAccount?.account_name || "your primary account"}. Toggle card details or freeze status anytime.`;
+const holderName = currentProfile?.full_name || "Account Holder";
+const rawAcct = String(activeCustomerAccount?.account_number || "").replace(/\D+/g, "");
+const last4 = rawAcct.slice(-4) || "4209";
+const fullNumber = `5412 8910 ${last4.padStart(4, "0")} ${last4}`;
+$("virtualCardHolder").textContent = holderName;
+$("virtualCardNumber").textContent = virtualCardDetailsRevealed ? fullNumber : `5412 •••• •••• ${last4}`;
+$("virtualCardCvv").textContent = virtualCardDetailsRevealed ? "842" : "•••";
+$("toggleVirtualCardMaskBtn").textContent = virtualCardDetailsRevealed ? "Hide card details" : "Show card details";
+$("virtualCardVisual")?.classList.toggle("frozen", virtualCardFrozen);
+$("virtualCardStatusBadge").textContent = virtualCardFrozen ? "Frozen" : "Active";
+$("toggleVirtualCardFreezeBtn").textContent = virtualCardFrozen ? "Unfreeze card" : "Freeze card";
+$("virtualCardHelper").textContent = virtualCardFrozen
+? "This virtual Mastercard is currently frozen. Unfreeze it anytime to resume use."
+: `Linked to ${activeCustomerAccount?.account_name || "your primary account"}. Toggle card details or freeze status anytime.`;
 }
 
 function applyTransferSectionVisibility(hidden) {
- const body = $("transferSectionBody");
- const btn = $("toggleTransferSectionBtn");
- if (!body || !btn) return;
- body.classList.toggle("hidden", hidden);
- btn.textContent = hidden ? "Show form" : "Hide form";
- btn.setAttribute("aria-expanded", String(!hidden));
+const body = $("transferSectionBody");
+const btn = $("toggleTransferSectionBtn");
+if (!body || !btn) return;
+body.classList.toggle("hidden", hidden);
+btn.textContent = hidden ? "Show form" : "Hide form";
+btn.setAttribute("aria-expanded", String(!hidden));
 }
 
 function showOnly(id) {
- ["authView", "pendingView", "rejectedView", "customerView", "adminView"].forEach(v => $(v).classList.toggle("hidden", v !== id));
- $("signOutBtn").classList.toggle("hidden", id === "authView");
- $("topStatus").textContent = id === "adminView" ? "Administrator access" : id === "customerView" ? "Customer preview access" : "Secure customer access";
+["authView", "pendingView", "rejectedView", "customerView", "adminView"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+$("signOutBtn").classList.toggle("hidden", id === "authView");
+$("topStatus").textContent = id === "adminView" ? "Administrator access" : id === "customerView" ? "Customer preview access" : "Secure customer access";
 }
 
 function setAuthMode(mode) {
- const login = mode === "login";
- $("loginForm").classList.toggle("hidden", !login);
- $("registerForm").classList.toggle("hidden", login);
- $("loginTab").classList.toggle("active", login);
- $("registerTab").classList.toggle("active", !login);
- $("authTitle").textContent = login ? "Sign in to your account" : "Open an account";
- $("authSubtitle").textContent = login ? "Enter your details to continue." : "Complete the details below to submit your registration.";
- showMessage("authMessage", "");
+const login = mode === "login";
+$("loginForm").classList.toggle("hidden", !login);
+$("registerForm").classList.toggle("hidden", login);
+$("loginTab").classList.toggle("active", login);
+$("registerTab").classList.toggle("active", !login);
+$("authTitle").textContent = login ? "Sign in to your account" : "Open an account";
+$("authSubtitle").textContent = login ? "Enter your details to continue." : "Complete the details below to submit your registration.";
+showMessage("authMessage", "");
 }
 
 function toLocalDateTimeInputValue(date = new Date()) {
- const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
- return local.toISOString().slice(0, 16);
+const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+return local.toISOString().slice(0, 16);
 }
 
 function resetCreditDateTime() {
- if ($("creditDateTime")) $("creditDateTime").value = toLocalDateTimeInputValue();
+if ($("creditDateTime")) $("creditDateTime").value = toLocalDateTimeInputValue();
 }
 
 function setAdjustmentMode(mode) {
- adjustmentMode = mode === "debit" ? "debit" : "credit";
- const isDebit = adjustmentMode === "debit";
- $("toggleCreditMode").classList.toggle("active", !isDebit);
- $("toggleDebitMode").classList.toggle("active", isDebit);
- $("adjustmentHeading").textContent = isDebit ? "Add illustrative debit" : "Add illustrative credit";
- $("creditAmountLabel").textContent = isDebit ? "Debit Amount USD" : "Credit Amount USD";
- $("creditSubmit").textContent = isDebit ? "Add illustrative debit" : "Add illustrative credit";
- $("adjustmentFineprint").textContent = isDebit ? "This updates demo data only. Debits are blocked if the customer's balance is insufficient." : "This updates demo data only. No real money is deposited or transferred.";
- const currentDesc = $("creditDescription").value.trim();
- if (!currentDesc || currentDesc === "Administrator demo credit" || currentDesc === "Administrator demo debit") {
- $("creditDescription").value = isDebit ? "Administrator demo debit" : "Administrator demo credit";
- }
- showMessage("creditMessage", "");
+adjustmentMode = mode === "debit" ? "debit" : "credit";
+const isDebit = adjustmentMode === "debit";
+$("toggleCreditMode").classList.toggle("active", !isDebit);
+$("toggleDebitMode").classList.toggle("active", isDebit);
+$("adjustmentHeading").textContent = isDebit ? "Add illustrative debit" : "Add illustrative credit";
+$("creditAmountLabel").textContent = isDebit ? "Debit Amount USD" : "Credit Amount USD";
+$("creditSubmit").textContent = isDebit ? "Add illustrative debit" : "Add illustrative credit";
+$("adjustmentFineprint").textContent = isDebit ? "This updates demo data only. Debits are blocked if the customer's balance is insufficient." : "This updates demo data only. No real money is deposited or transferred.";
+const currentDesc = $("creditDescription").value.trim();
+if (!currentDesc || currentDesc === "Administrator demo credit" || currentDesc === "Administrator demo debit") {
+$("creditDescription").value = isDebit ? "Administrator demo debit" : "Administrator demo credit";
+}
+showMessage("creditMessage", "");
 }
 
 resetCreditDateTime();
 applyTransferSectionVisibility(localStorage.getItem(TRANSFER_HIDDEN_KEY) === "true");
 
 function stopInactivityTimer() {
- if (inactivityTimer) clearTimeout(inactivityTimer);
- inactivityTimer = null;
+if (inactivityTimer) clearTimeout(inactivityTimer);
+inactivityTimer = null;
 }
 
 async function autoSignOut() {
- stopInactivityTimer();
- await supabaseClient.auth.signOut({ scope: "local" });
- currentProfile = null;
- currentIsAdmin = false;
- showOnly("authView");
- setAuthMode("login");
- showMessage("authMessage", "You were signed out after 3 minutes of inactivity.", "error");
+stopInactivityTimer();
+await supabaseClient.auth.signOut({ scope: "local" });
+currentProfile = null;
+currentIsAdmin = false;
+showOnly("authView");
+setAuthMode("login");
+showMessage("authMessage", "You were signed out after 3 minutes of inactivity.", "error");
 }
 
 function startInactivityTimer() {
- stopInactivityTimer();
- lastActivityAt = Date.now();
- inactivityTimer = setTimeout(() => {
- autoSignOut().catch(() => {});
- }, INACTIVITY_LIMIT);
+stopInactivityTimer();
+lastActivityAt = Date.now();
+inactivityTimer = setTimeout(() => {
+autoSignOut().catch(() => {});
+}, INACTIVITY_LIMIT);
 }
 
 function resetInactivityTimer() {
- if (currentProfile || currentIsAdmin) startInactivityTimer();
+if (currentProfile || currentIsAdmin) startInactivityTimer();
 }
 
 ["pointerdown", "keydown", "touchstart", "scroll"].forEach(eventName => {
- document.addEventListener(eventName, () => {
- if (currentProfile || currentIsAdmin) resetInactivityTimer();
- }, { passive: true });
+document.addEventListener(eventName, () => {
+if (currentProfile || currentIsAdmin) resetInactivityTimer();
+}, { passive: true });
 });
 
 document.addEventListener("visibilitychange", () => {
- if (document.visibilityState === "visible" && (currentProfile || currentIsAdmin)) {
- if (Date.now() - lastActivityAt >= INACTIVITY_LIMIT) autoSignOut().catch(() => {});
- else resetInactivityTimer();
- }
+if (document.visibilityState === "visible" && (currentProfile || currentIsAdmin)) {
+if (Date.now() - lastActivityAt >= INACTIVITY_LIMIT) autoSignOut().catch(() => {});
+else resetInactivityTimer();
+}
 });
 
 async function signOut() {
- stopInactivityTimer();
- await supabaseClient.auth.signOut();
- currentProfile = null;
- currentIsAdmin = false;
- activeCustomerAccount = null;
- accountNumberRevealed = false;
- virtualCardDetailsRevealed = false;
- virtualCardFrozen = false;
- editingCustomerId = null;
- showOnly("authView");
- setAuthMode("login");
+stopInactivityTimer();
+await supabaseClient.auth.signOut();
+currentProfile = null;
+currentIsAdmin = false;
+activeCustomerAccount = null;
+accountNumberRevealed = false;
+virtualCardDetailsRevealed = false;
+virtualCardFrozen = false;
+editingCustomerId = null;
+showOnly("authView");
+setAuthMode("login");
 }
 
 async function denyDeletedCustomerAccess(reason = "This customer account has been deleted and can no longer sign in.") {
- stopInactivityTimer();
- currentProfile = null;
- currentIsAdmin = false;
- await supabaseClient.auth.signOut();
- showOnly("authView");
- setAuthMode("login");
- showMessage("authMessage", reason, "error");
+stopInactivityTimer();
+currentProfile = null;
+currentIsAdmin = false;
+await supabaseClient.auth.signOut();
+showOnly("authView");
+setAuthMode("login");
+showMessage("authMessage", reason, "error");
 }
 
 async function loadProfile(user) {
- const { data, error } = await supabaseClient
- .from("profiles")
- .select("id,full_name,email,phone_number,approval_status,account_status")
- .eq("id", user.id)
- .maybeSingle();
- if (error) throw error;
- currentProfile = data;
- return data;
+const { data, error } = await supabaseClient
+.from("profiles")
+.select("id,full_name,email,phone_number,approval_status,account_status")
+.eq("id", user.id)
+.maybeSingle();
+if (error) throw error;
+currentProfile = data;
+return data;
 }
 
 async function routeUser(user, isNewSignIn = false) {
- if (!user || isRoutingUser) return;
- isRoutingUser = true;
- try {
- showOnly("authView");
- const { data: adminFlag, error: adminError } = await supabaseClient.rpc("is_admin");
- if (!adminError && adminFlag === true) {
- currentIsAdmin = true;
- await loadAdminData();
- showOnly("adminView");
- startInactivityTimer();
- return;
- }
- currentIsAdmin = false;
- let profile = null;
- try {
- profile = await loadProfile(user);
- } catch (err) {
- await denyDeletedCustomerAccess("This customer account has been deleted and can no longer sign in.");
- return;
- }
- if (!profile) {
- await denyDeletedCustomerAccess("This customer account has been deleted and can no longer sign in.");
- return;
- }
- if (profile.account_status === "suspended" || profile.account_status === "deactivated" || profile.account_status === "deleted") {
- await denyDeletedCustomerAccess(`Customer access is ${profile.account_status}. Please contact the prototype administrator.`);
- return;
- }
- if (profile.approval_status === "pending") {
- showOnly("pendingView");
- return;
- }
- if (profile.approval_status === "rejected") {
- showOnly("rejectedView");
- return;
- }
- if (profile.approval_status !== "approved") {
- showMessage("authMessage", "Your profile status could not be verified. Please contact the prototype administrator.", "error");
- return;
- }
- await loadCustomerData(user, isNewSignIn);
- showOnly("customerView");
- startInactivityTimer();
- } finally {
- isRoutingUser = false;
- }
+if (!user || isRoutingUser) return;
+isRoutingUser = true;
+try {
+showOnly("authView");
+const { data: adminFlag, error: adminError } = await supabaseClient.rpc("is_admin");
+if (!adminError && adminFlag === true) {
+currentIsAdmin = true;
+await loadAdminData();
+showOnly("adminView");
+startInactivityTimer();
+return;
+}
+currentIsAdmin = false;
+let profile = null;
+try {
+profile = await loadProfile(user);
+} catch (err) {
+await denyDeletedCustomerAccess("This customer account has been deleted and can no longer sign in.");
+return;
+}
+if (!profile) {
+await denyDeletedCustomerAccess("This customer account has been deleted and can no longer sign in.");
+return;
+}
+if (profile.account_status === "suspended" || profile.account_status === "deactivated" || profile.account_status === "deleted") {
+await denyDeletedCustomerAccess(`Customer access is ${profile.account_status}. Please contact the prototype administrator.`);
+return;
+}
+if (profile.approval_status === "pending") {
+showOnly("pendingView");
+return;
+}
+if (profile.approval_status === "rejected") {
+showOnly("rejectedView");
+return;
+}
+if (profile.approval_status !== "approved") {
+showMessage("authMessage", "Your profile status could not be verified. Please contact the prototype administrator.", "error");
+return;
+}
+await loadCustomerData(user, isNewSignIn);
+showOnly("customerView");
+startInactivityTimer();
+} finally {
+isRoutingUser = false;
+}
 }
 
 function renderCustomerBalanceCard(account, transactions = [], profile = null) {
- activeCustomerAccount = account || null;
- if (profile) currentProfile = profile;
- if (!account) {
- $("availableBalanceView").textContent = "—";
- $("customerBalance").textContent = "—";
- $("pendingTransactionsView").textContent = "$0.00";
- $("currentBalancePendingNote").textContent = "(includes $0.00 pending)";
- $("accountLabel").textContent = "No demo account has been assigned yet";
- $("toggleAccountNumberBtn").classList.add("hidden");
- $("copyAccountNumberBtn").classList.add("hidden");
- $("accountCardBalance").textContent = "—";
- $("accountDisplayName").textContent = "Primary Savings Account";
- $("accountApyLabel").textContent = "APY: 2.15%";
- $("apyModalRateLabel").textContent = "Current rate: APY 2.15%";
- return;
- }
- const ledgerBalance = Number(account.balance ?? 0);
- let pendingDebitTotal = 0;
- let pendingCreditTotal = 0;
- for (const tx of transactions) {
- const amount = Math.abs(Number(tx.amount) || 0);
- const type = String(tx.transaction_type || "").trim().toLowerCase();
- const status = String(tx.status || "").trim().toLowerCase();
- if (status === "declined" || status === "reversed") continue;
- if (status === "pending") {
- if (type === "debit") pendingDebitTotal += amount;
- else if (type === "credit") pendingCreditTotal += amount;
- }
- }
- const totalPending = pendingDebitTotal + pendingCreditTotal;
- const availableBalance = Math.max(0, ledgerBalance - pendingDebitTotal);
- const currentBalance = ledgerBalance;
- $("availableBalanceView").textContent = money(availableBalance);
- $("customerBalance").textContent = money(currentBalance);
- $("pendingTransactionsView").textContent = money(totalPending);
- $("currentBalancePendingNote").textContent = `(includes ${money(totalPending)} pending)`;
- $("accountCardBalance").textContent = money(availableBalance);
- $("accountDisplayName").textContent = account.account_name || "Primary Savings Account";
- const apyVal = Number(account.apy ?? 2.15);
- const formattedApy = `${Number.isFinite(apyVal) ? apyVal.toFixed(2) : "2.15"}%`;
- $("accountApyLabel").textContent = `APY: ${formattedApy}`;
- $("apyModalRateLabel").textContent = `Current rate: APY ${formattedApy}`;
- renderAccountHolderLine();
- renderVirtualCardView();
- renderMoreProfileView();
+activeCustomerAccount = account || null;
+if (profile) currentProfile = profile;
+if (!account) {
+$("availableBalanceView").textContent = "—";
+$("customerBalance").textContent = "—";
+$("pendingTransactionsView").textContent = "$0.00";
+$("currentBalancePendingNote").textContent = "(includes $0.00 pending)";
+$("accountLabel").textContent = "No demo account has been assigned yet";
+$("toggleAccountNumberBtn").classList.add("hidden");
+$("copyAccountNumberBtn").classList.add("hidden");
+$("accountCardBalance").textContent = "—";
+$("accountDisplayName").textContent = "Primary Savings Account";
+$("accountApyLabel").textContent = "APY: 2.15%";
+$("apyModalRateLabel").textContent = "Current rate: APY 2.15%";
+return;
+}
+const ledgerBalance = Number(account.balance ?? 0);
+let pendingDebitTotal = 0;
+let pendingCreditTotal = 0;
+for (const tx of transactions) {
+const amount = Math.abs(Number(tx.amount) || 0);
+const type = String(tx.transaction_type || "").trim().toLowerCase();
+const status = String(tx.status || "").trim().toLowerCase();
+if (status === "declined" || status === "reversed") continue;
+if (status === "pending") {
+if (type === "debit") pendingDebitTotal += amount;
+else if (type === "credit") pendingCreditTotal += amount;
+}
+}
+const totalPending = pendingDebitTotal + pendingCreditTotal;
+const availableBalance = Math.max(0, ledgerBalance - pendingDebitTotal);
+const currentBalance = ledgerBalance;
+$("availableBalanceView").textContent = money(availableBalance);
+$("customerBalance").textContent = money(currentBalance);
+$("pendingTransactionsView").textContent = money(totalPending);
+$("currentBalancePendingNote").textContent = `(includes ${money(totalPending)} pending)`;
+$("accountCardBalance").textContent = money(availableBalance);
+$("accountDisplayName").textContent = account.account_name || "Primary Savings Account";
+const apyVal = Number(account.apy ?? 2.15);
+const formattedApy = `${Number.isFinite(apyVal) ? apyVal.toFixed(2) : "2.15"}%`;
+$("accountApyLabel").textContent = `APY: ${formattedApy}`;
+$("apyModalRateLabel").textContent = `Current rate: APY ${formattedApy}`;
+renderAccountHolderLine();
+renderVirtualCardView();
+renderMoreProfileView();
 }
 
 function renderCustomerTransactionsList() {
- const visibleTx = showingAllTransactions ? allCustomerTransactions : allCustomerTransactions.slice(0, 3);
- $("viewAllTransactionsBtn").textContent = allCustomerTransactions.length > 3 ? (showingAllTransactions ? "Show Less" : "View All") : "View All";
- $("customerTransactions").innerHTML = visibleTx.length ? visibleTx.map(t => {
- const type = String(t.transaction_type || "").toLowerCase();
- const status = String(t.status || "").trim().toLowerCase();
- const isDeclined = status === "declined";
- const isCredit = type === "credit" && !isDeclined;
- const isDebit = type === "debit" && !isDeclined;
- const badgeSymbol = isDeclined ? "✕" : isCredit ? "+" : isDebit ? "−" : "•";
- const badgeClass = isCredit ? "credit" : (isDebit || isDeclined) ? "debit" : "";
- const prefix = isDeclined ? "" : isCredit ? "+ " : isDebit ? "- " : "";
- const desc = formatTxLabel(t.description || t.reference, t.status);
- const dateTime = formatTxDateTime(t.created_at);
- const showStatusPill = isDeclined || status === "pending";
- const statusPill = showStatusPill ? `<span class="pill ${safe(status)}" style="padding:2px 7px;font-size:10px">${safe(t.status)}</span>` : "";
- return `
- <div class="hb-cib-tx-row" data-tx-id="${safe(t.id)}" tabindex="0" role="button" aria-label="View transaction details for ${safe(desc)}">
- <span class="hb-cib-tx-badge ${badgeClass}" aria-hidden="true">${badgeSymbol}</span>
- <div>
- <div class="hb-cib-tx-amt">${prefix}${money(t.amount)}${statusPill}</div>
- <div class="hb-cib-tx-desc">${safe(desc)}</div>
- ${dateTime ? `<div class="hb-cib-tx-time">${safe(dateTime)}</div>` : ""}
- </div>
- </div>
- `;
- }).join("") : '<div class="empty">No illustrative account activity is available yet.</div>';
+const visibleTx = showingAllTransactions ? allCustomerTransactions : allCustomerTransactions.slice(0, 3);
+$("viewAllTransactionsBtn").textContent = allCustomerTransactions.length > 3 ? (showingAllTransactions ? "Show Less" : "View All") : "View All";
+$("customerTransactions").innerHTML = visibleTx.length ? visibleTx.map(t => {
+const type = String(t.transaction_type || "").toLowerCase();
+const status = String(t.status || "").trim().toLowerCase();
+const isDeclined = status === "declined";
+const isCredit = type === "credit" && !isDeclined;
+const isDebit = type === "debit" && !isDeclined;
+const badgeSymbol = isDeclined ? "✕" : isCredit ? "+" : isDebit ? "−" : "•";
+const badgeClass = isCredit ? "credit" : (isDebit || isDeclined) ? "debit" : "";
+const prefix = isDeclined ? "" : isCredit ? "+ " : isDebit ? "- " : "";
+const desc = formatTxLabel(t.description || t.reference, t.status);
+const dateTime = formatTxDateTime(t.created_at);
+const showStatusPill = isDeclined || status === "pending";
+const statusPill = showStatusPill ? `<span class="pill ${safe(status)}" style="padding:2px 7px;font-size:10px">${safe(t.status)}</span>` : "";
+return `
+<div class="hb-cib-tx-row" data-tx-id="${safe(t.id)}" tabindex="0" role="button" aria-label="View transaction details for ${safe(desc)}">
+<span class="hb-cib-tx-badge ${badgeClass}" aria-hidden="true">${badgeSymbol}</span>
+<div>
+<div class="hb-cib-tx-amt">${prefix}${money(t.amount)}${statusPill}</div>
+<div class="hb-cib-tx-desc">${safe(desc)}</div>
+${dateTime ? `<div class="hb-cib-tx-time">${safe(dateTime)}</div>` : ""}
+</div>
+</div>
+`;
+}).join("") : '<div class="empty">No illustrative account activity is available yet.</div>';
 }
 
 async function loadCustomerData(user, isNewSignIn = false) {
- if (!currentProfile) await loadProfile(user);
- applyTransferSectionVisibility(localStorage.getItem(TRANSFER_HIDDEN_KEY) === "true");
- await renderCustomerHeader(currentProfile, user?.id, isNewSignIn);
- const { data: accounts, error: accountError } = await supabaseClient
- .from("accounts")
- .select("id,account_name,account_number,balance,account_type,apy")
- .eq("user_id", user.id)
- .order("created_at", { ascending: false });
- if (accountError) throw accountError;
- const account = accounts?.[0];
- $("accountType").textContent = account?.account_type || "Savings";
- $("customerStatus").textContent = "Approved";
- const { data: tx, error: txError } = await supabaseClient
- .from("transactions")
- .select("id,created_at,transaction_type,amount,description,status,reference,recipient_account_name,recipient_account_number")
- .eq("user_id", user.id)
- .order("created_at", { ascending: false })
- .order("id", { ascending: false })
- .limit(50);
- if (txError) throw txError;
- renderCustomerBalanceCard(account, tx || [], currentProfile);
- allCustomerTransactions = tx || [];
- showingAllTransactions = false;
- renderCustomerTransactionsList();
+if (!currentProfile) await loadProfile(user);
+applyTransferSectionVisibility(localStorage.getItem(TRANSFER_HIDDEN_KEY) === "true");
+await renderCustomerHeader(currentProfile, user?.id, isNewSignIn);
+const { data: accounts, error: accountError } = await supabaseClient
+.from("accounts")
+.select("id,account_name,account_number,routing_number,balance,account_type,apy")
+.eq("user_id", user.id)
+.order("created_at", { ascending: false });
+if (accountError) throw accountError;
+const account = accounts?.[0];
+$("accountType").textContent = account?.account_type || "Savings";
+$("customerStatus").textContent = "Approved";
+const { data: tx, error: txError } = await supabaseClient
+.from("transactions")
+.select("id,created_at,transaction_type,amount,description,status,reference,recipient_account_name,recipient_account_number")
+.eq("user_id", user.id)
+.order("created_at", { ascending: false })
+.order("id", { ascending: false })
+.limit(50);
+if (txError) throw txError;
+renderCustomerBalanceCard(account, tx || [], currentProfile);
+allCustomerTransactions = tx || [];
+showingAllTransactions = false;
+renderCustomerTransactionsList();
 }
 
 let adminCustomerProfiles = [];
 let adminCustomerAccounts = [];
 
 async function saveCustomerName(userId, newName) {
- const trimmed = String(newName || "").trim();
- if (!trimmed) {
- showMessage("adminMessage", "Customer name cannot be empty.", "error");
- return false;
- }
- const { error } = await supabaseClient.from("profiles").update({ full_name: trimmed }).eq("id", userId);
- if (error) throw error;
- editingCustomerId = null;
- await loadAdminData();
- showMessage("adminMessage", `Updated customer name to "${trimmed}".`, "success");
- return true;
+const trimmed = String(newName || "").trim();
+if (!trimmed) {
+showMessage("adminMessage", "Customer name cannot be empty.", "error");
+return false;
+}
+const { error } = await supabaseClient.from("profiles").update({ full_name: trimmed }).eq("id", userId);
+if (error) throw error;
+editingCustomerId = null;
+await loadAdminData();
+showMessage("adminMessage", `Updated customer name to "${trimmed}".`, "success");
+return true;
 }
 
 function renderAdminCustomers() {
- const query = String($("adminCustomerSearch").value || "").trim().toLowerCase();
- const matches = adminCustomerProfiles.filter(p => {
- const account = adminCustomerAccounts.find(a => a.user_id === p.id);
- return [p.full_name, p.email, p.phone_number, account?.account_number].some(v => String(v || "").toLowerCase().includes(query));
- });
- $("adminCustomers").innerHTML = matches.length ? matches.map(p => {
- const accessStatus = p.account_status || "active";
- const customerAccount = adminCustomerAccounts.find(a => a.user_id === p.id);
- const accountNumber = customerAccount?.account_number || "Not assigned";
- const isEditing = editingCustomerId === p.id;
- const nameBlock = isEditing
- ? `<div class="inline-edit-box"><input type="text" id="editNameInput-${safe(p.id)}" value="${safe(p.full_name || "")}" maxlength="100" aria-label="Edit customer name"><button class="primary" type="button" data-save-name="${safe(p.id)}">Save name</button><button class="secondary" type="button" data-cancel-edit-name="true">Cancel</button></div>`
- : `<div class="customer-name">${safe(p.full_name)}</div>`;
- return `<div class="customer-item"><div>${nameBlock}<div class="customer-meta">${safe(p.email)} · ${safe(p.phone_number)}</div><div class="customer-meta">Account number: <strong>${safe(accountNumber)}</strong></div><div class="customer-meta">Registered ${safe(p.created_at ? new Date(p.created_at).toLocaleDateString() : "—")} · Approval: <span class="pill ${safe(p.approval_status)}">${safe(p.approval_status)}</span> · Access: <span class="pill ${safe(accessStatus)}">${safe(accessStatus)}</span></div></div><div class="toolbar"><button class="secondary" type="button" data-edit-name="${safe(p.id)}">Edit name</button><button class="secondary" type="button" data-customer-details="${safe(p.id)}">View details</button>${p.approval_status !== "approved" ? `<button class="primary" type="button" data-profile="${safe(p.id)}" data-status="approved">Approve</button>` : ""}${p.approval_status !== "rejected" ? `<button class="danger" type="button" data-profile="${safe(p.id)}" data-status="rejected">Reject</button>` : ""}${accessStatus !== "suspended" ? `<button class="secondary" type="button" data-access-profile="${safe(p.id)}" data-access-status="suspended">Suspend</button>` : ""}${accessStatus !== "deactivated" ? `<button class="danger" type="button" data-access-profile="${safe(p.id)}" data-access-status="deactivated">Deactivate</button>` : ""}${accessStatus !== "active" ? `<button class="primary" type="button" data-access-profile="${safe(p.id)}" data-access-status="active">Reactivate</button>` : ""}<button class="danger" type="button" data-delete-customer="${safe(p.id)}" data-customer-name="${safe(p.full_name || p.email || "this customer")}">Delete account</button></div></div>`;
- }).join("") : '<div class="empty">No matching customer records found.</div>';
+const query = String($("adminCustomerSearch").value || "").trim().toLowerCase();
+const matches = adminCustomerProfiles.filter(p => {
+const account = adminCustomerAccounts.find(a => a.user_id === p.id);
+return [p.full_name, p.email, p.phone_number, account?.account_number, account?.routing_number].some(v => String(v || "").toLowerCase().includes(query));
+});
+$("adminCustomers").innerHTML = matches.length ? matches.map(p => {
+const accessStatus = p.account_status || "active";
+const customerAccount = adminCustomerAccounts.find(a => a.user_id === p.id);
+const accountNumber = customerAccount?.account_number || "Not assigned";
+const routingNumber = customerAccount?.routing_number || (customerAccount ? DEFAULT_ROUTING_NUMBER : "Not assigned");
+const isEditing = editingCustomerId === p.id;
+const nameBlock = isEditing
+? `<div class="inline-edit-box"><input type="text" id="editNameInput-${safe(p.id)}" value="${safe(p.full_name || "")}" maxlength="100" aria-label="Edit customer name"><button class="primary" type="button" data-save-name="${safe(p.id)}">Save name</button><button class="secondary" type="button" data-cancel-edit-name="true">Cancel</button></div>`
+: `<div class="customer-name">${safe(p.full_name)}</div>`;
+return `<div class="customer-item"><div>${nameBlock}<div class="customer-meta">${safe(p.email)} · ${safe(p.phone_number)}</div><div class="customer-meta">Account number: <strong>${safe(accountNumber)}</strong> · Routing: <strong>${safe(routingNumber)}</strong></div><div class="customer-meta">Registered ${safe(p.created_at ? new Date(p.created_at).toLocaleDateString() : "—")} · Approval: <span class="pill ${safe(p.approval_status)}">${safe(p.approval_status)}</span> · Access: <span class="pill ${safe(accessStatus)}">${safe(accessStatus)}</span></div></div><div class="toolbar"><button class="secondary" type="button" data-edit-name="${safe(p.id)}">Edit name</button><button class="secondary" type="button" data-customer-details="${safe(p.id)}">View details</button>${p.approval_status !== "approved" ? `<button class="primary" type="button" data-profile="${safe(p.id)}" data-status="approved">Approve</button>` : ""}${p.approval_status !== "rejected" ? `<button class="danger" type="button" data-profile="${safe(p.id)}" data-status="rejected">Reject</button>` : ""}${accessStatus !== "suspended" ? `<button class="secondary" type="button" data-access-profile="${safe(p.id)}" data-access-status="suspended">Suspend</button>` : ""}${accessStatus !== "deactivated" ? `<button class="danger" type="button" data-access-profile="${safe(p.id)}" data-access-status="deactivated">Deactivate</button>` : ""}${accessStatus !== "active" ? `<button class="primary" type="button" data-access-profile="${safe(p.id)}" data-access-status="active">Reactivate</button>` : ""}<button class="danger" type="button" data-delete-customer="${safe(p.id)}" data-customer-name="${safe(p.full_name || p.email || "this customer")}">Delete account</button></div></div>`;
+}).join("") : '<div class="empty">No matching customer records found.</div>';
 }
 
 async function deleteAdminCustomer(userId, customerLabel = "this customer") {
- if (!confirm(`Are you sure you want to permanently delete ${customerLabel}'s account and immediately block their login access? This will remove their profile, account record, and transaction history.`)) return false;
- const { error } = await supabaseClient.rpc("admin_delete_demo_customer", { p_user_id: userId });
- if (error) throw error;
- $("customerDetailsModal").classList.add("hidden");
- await loadAdminData();
- showMessage("adminMessage", "Customer account deleted and login access blocked.", "success");
- return true;
+if (!confirm(`Are you sure you want to permanently delete ${customerLabel}'s account and immediately block their login access? This will remove their profile, account record, and transaction history.`)) return false;
+const { error } = await supabaseClient.rpc("admin_delete_demo_customer", { p_user_id: userId });
+if (error) throw error;
+$("customerDetailsModal").classList.add("hidden");
+await loadAdminData();
+showMessage("adminMessage", "Customer account deleted and login access blocked.", "success");
+return true;
 }
 
 async function showCustomerDetails(userId) {
- const p = adminCustomerProfiles.find(x => x.id === userId);
- if (!p) return;
- const account = adminCustomerAccounts.find(a => a.user_id === userId);
- $("customerDetailsTitle").textContent = p.full_name || "Customer details";
- $("customerDetailsContent").innerHTML = '<div class="empty">Loading customer details…</div>';
- $("customerDetailsModal").classList.remove("hidden");
- try {
- const { data: history, error } = await supabaseClient
- .from("transactions")
- .select("id,created_at,transaction_type,amount,description,status,reference")
- .eq("user_id", userId)
- .order("created_at", { ascending: false })
- .order("id", { ascending: false })
- .limit(50);
- if (error) throw error;
- const cells = [
- ["Full name", p.full_name || "—"], ["Email", p.email || "—"], ["Phone", p.phone_number || "—"],
- ["Account number", account?.account_number || "Not assigned"], ["Account type", account?.account_type || "—"],
- ["Illustrative balance", account ? money(account.balance) : "—"], ["Registration approval", p.approval_status || "—"],
- ["Account access", p.account_status || "active"], ["Registered", p.created_at ? new Date(p.created_at).toLocaleString() : "—"]
- ];
- const summary = `<div class="details-grid">${cells.map(([label, value]) => `<div class="detail-cell"><div class="muted">${safe(label)}</div><div class="detail-value">${safe(value)}</div></div>`).join("")}</div>`;
- const editNameSection = currentIsAdmin ? `<div class="section" style="padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label for="modalCustomerNameInput" style="font-size:12px;font-weight:750">Edit customer name:</label><input id="modalCustomerNameInput" type="text" value="${safe(p.full_name || "")}" maxlength="100" style="border:1px solid #dce3ec;border-radius:8px;padding:7px 10px;min-width:220px"><button class="primary" type="button" data-modal-save-name="${safe(userId)}">Save name</button></div>` : "";
- const rows = history?.length ? history.map(t => `<tr><td>${safe(t.created_at ? new Date(t.created_at).toLocaleString() : "—")}</td><td>${safe(formatTxLabel(t.description || t.reference, t.status))}</td><td>${safe(t.transaction_type || "—")}</td><td>${money(t.amount)}</td><td><span class="pill ${safe(String(t.status || "").toLowerCase())}">${safe(t.status || "—")}</span></td><td>${currentIsAdmin ? `<button class="danger" type="button" data-delete-tx="${safe(t.id)}" data-detail-user="${safe(userId)}">Delete</button>` : ""}</td></tr>`).join("") : '<tr><td colspan="6" class="empty">No illustrative transaction history found.</td></tr>';
- const dangerZone = currentIsAdmin ? `<div class="section" style="padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><strong>Delete customer account</strong><div class="muted small">Removes profile, account record, and transactions and immediately denies login.</div></div><button class="danger" type="button" data-delete-customer="${safe(userId)}" data-customer-name="${safe(p.full_name || p.email || "this customer")}">Delete account</button></div>` : "";
- $("customerDetailsContent").innerHTML = summary + editNameSection + `<div class="section"><h3>Illustrative transaction history</h3><div class="table-wrap"><table><thead><tr><th>Date &amp; time</th><th>Description</th><th>Type</th><th>Amount</th><th>Status</th>${currentIsAdmin ? "<th>Action</th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div><p class="fineprint">All balances and transactions shown here are illustrative demo data only. No real money is held, deposited, or transferred.</p></div>` + dangerZone;
- } catch (err) {
- $("customerDetailsContent").innerHTML = `<div class="message error">${safe(err.message || "Unable to load transaction history.")}</div>`;
- }
+const p = adminCustomerProfiles.find(x => x.id === userId);
+if (!p) return;
+const account = adminCustomerAccounts.find(a => a.user_id === userId);
+$("customerDetailsTitle").textContent = p.full_name || "Customer details";
+$("customerDetailsContent").innerHTML = '<div class="empty">Loading customer details…</div>';
+$("customerDetailsModal").classList.remove("hidden");
+try {
+const { data: history, error } = await supabaseClient
+.from("transactions")
+.select("id,created_at,transaction_type,amount,description,status,reference")
+.eq("user_id", userId)
+.order("created_at", { ascending: false })
+.order("id", { ascending: false })
+.limit(50);
+if (error) throw error;
+const cells = [
+["Full name", p.full_name || "—"], ["Email", p.email || "—"], ["Phone", p.phone_number || "—"],
+["Account number", account?.account_number || "Not assigned"], ["Routing number", account?.routing_number || (account ? DEFAULT_ROUTING_NUMBER : "Not assigned")],
+["Account type", account?.account_type || "—"],
+["Illustrative balance", account ? money(account.balance) : "—"], ["Registration approval", p.approval_status || "—"],
+["Account access", p.account_status || "active"], ["Registered", p.created_at ? new Date(p.created_at).toLocaleString() : "—"]
+];
+const summary = `<div class="details-grid">${cells.map(([label, value]) => `<div class="detail-cell"><div class="muted">${safe(label)}</div><div class="detail-value">${safe(value)}</div></div>`).join("")}</div>`;
+const editNameSection = currentIsAdmin ? `<div class="section" style="padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label for="modalCustomerNameInput" style="font-size:12px;font-weight:750">Edit customer name:</label><input id="modalCustomerNameInput" type="text" value="${safe(p.full_name || "")}" maxlength="100" style="border:1px solid #dce3ec;border-radius:8px;padding:7px 10px;min-width:220px"><button class="primary" type="button" data-modal-save-name="${safe(userId)}">Save name</button></div>` : "";
+const rows = history?.length ? history.map(t => `<tr><td>${safe(t.created_at ? new Date(t.created_at).toLocaleString() : "—")}</td><td>${safe(formatTxLabel(t.description || t.reference, t.status))}</td><td>${safe(t.transaction_type || "—")}</td><td>${money(t.amount)}</td><td><span class="pill ${safe(String(t.status || "").toLowerCase())}">${safe(t.status || "—")}</span></td><td>${currentIsAdmin ? `<button class="danger" type="button" data-delete-tx="${safe(t.id)}" data-detail-user="${safe(userId)}">Delete</button>` : ""}</td></tr>`).join("") : '<tr><td colspan="6" class="empty">No illustrative transaction history found.</td></tr>';
+const dangerZone = currentIsAdmin ? `<div class="section" style="padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><strong>Delete customer account</strong><div class="muted small">Removes profile, account record, and transactions and immediately denies login.</div></div><button class="danger" type="button" data-delete-customer="${safe(userId)}" data-customer-name="${safe(p.full_name || p.email || "this customer")}">Delete account</button></div>` : "";
+$("customerDetailsContent").innerHTML = summary + editNameSection + `<div class="section"><h3>Illustrative transaction history</h3><div class="table-wrap"><table><thead><tr><th>Date &amp; time</th><th>Description</th><th>Type</th><th>Amount</th><th>Status</th>${currentIsAdmin ? "<th>Action</th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div><p class="fineprint">All balances and transactions shown here are illustrative demo data only. No real money is held, deposited, or transferred.</p></div>` + dangerZone;
+} catch (err) {
+$("customerDetailsContent").innerHTML = `<div class="message error">${safe(err.message || "Unable to load transaction history.")}</div>`;
+}
 }
 
 async function deleteAdminTransaction(transactionId) {
- if (!confirm("Are you sure you want to permanently delete this illustrative transaction record?")) return false;
- const { error } = await supabaseClient.rpc("admin_delete_demo_transaction", { p_transaction_id: Number(transactionId) });
- if (error) throw error;
- await loadAdminData();
- showMessage("adminMessage", "Illustrative transaction record deleted.", "success");
- return true;
+if (!confirm("Are you sure you want to permanently delete this illustrative transaction record?")) return false;
+const { error } = await supabaseClient.rpc("admin_delete_demo_transaction", { p_transaction_id: Number(transactionId) });
+if (error) throw error;
+await loadAdminData();
+showMessage("adminMessage", "Illustrative transaction record deleted.", "success");
+return true;
 }
 
 async function loadAdminData() {
- const [
- { data: profiles, error: pErr },
- { data: accounts, error: aErr },
- { data: tx, error: tErr },
- { count: pendingTransactionCount, error: ptErr }
- ] = await Promise.all([
- supabaseClient.from("profiles").select("id,full_name,email,phone_number,approval_status,account_status,created_at").order("created_at", { ascending: false }),
- supabaseClient.from("accounts").select("id,user_id,account_name,account_number,account_type,balance,approval_status").order("created_at", { ascending: false }),
- supabaseClient.from("transactions").select("id,user_id,created_at,transaction_type,amount,description,status,recipient_account_name,recipient_account_number").order("created_at", { ascending: false }).order("id", { ascending: false }).limit(30),
- supabaseClient.from("transactions").select("id", { count: "exact", head: true }).eq("status", "Pending")
- ]);
- if (pErr) throw pErr;
- if (aErr) throw aErr;
- if (tErr) throw tErr;
- if (ptErr) throw ptErr;
- const { data: { user: adminUser }, error: userError } = await supabaseClient.auth.getUser();
- if (userError) throw userError;
- const list = (profiles || []).filter(p => p.id !== adminUser?.id);
- adminCustomerProfiles = list;
- adminCustomerAccounts = accounts || [];
- const pending = list.filter(p => p.approval_status === "pending").length;
- const approved = list.filter(p => p.approval_status === "approved").length;
- $("adminCustomerCount").textContent = list.length;
- $("adminPendingCount").textContent = pending;
- $("adminApprovedCount").textContent = approved;
- $("adminPendingTransactions").textContent = pendingTransactionCount || 0;
- renderAdminCustomers();
- $("adminAccounts").innerHTML = accounts?.length ? accounts.map(a => {
- const p = list.find(x => x.id === a.user_id);
- return `<tr><td>${safe(p?.full_name || a.user_id)}</td><td>${safe(a.account_name)}</td><td>${safe(a.account_number)}</td><td>${safe(a.account_type)}</td><td>${money(a.balance)}</td></tr>`;
- }).join("") : '<tr><td colspan="5" class="empty">No Account record found.</td></tr>';
- const eligibleAccounts = (accounts || []).filter(a => {
- const p = (profiles || []).find(x => x.id === a.user_id);
- return p && p.id !== adminUser?.id && p.approval_status === "approved" && (p.account_status || "active") === "active" && String(a.approval_status || "approved").toLowerCase() === "approved";
- });
- $("creditAccount").innerHTML = '<option value="">Choose an approved customer account</option>' +
- eligibleAccounts.map(a => {
- const p = (profiles || []).find(x => x.id === a.user_id);
- return `<option value="${safe(a.id)}">${safe(p?.full_name || "Customer")} · ${safe(a.account_number || "Account")} · ${money(a.balance)}</option>`;
- }).join("");
- if (!eligibleAccounts.length) {
- $("creditAccount").innerHTML = '<option value="">No approved active customer accounts available</option>';
- }
- $("adminTransactions").innerHTML = tx?.length ? tx.map(t => {
- const isTransfer = t.transaction_type === "Debit" && /^(illustrative )?transfer request$/i.test(String(t.description || "").trim());
- const reviewBtns = isTransfer && t.status === "Pending"
- ? `<button class="primary" type="button" data-review="${safe(t.id)}" data-new-status="Successful">Approve demo</button> <button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Declined">Decline</button>`
- : isTransfer && t.status === "Successful"
- ? `<button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Reversed">Reverse demo</button>`
- : "";
- const deleteBtn = `<button class="danger" type="button" data-delete-tx="${safe(t.id)}">Delete</button>`;
- const action = `<div class="toolbar">${reviewBtns}${deleteBtn}</div>`;
- const type = String(t.transaction_type || "").toLowerCase();
- const prefix = type === "credit" ? "+" : type === "debit" ? "−" : "";
- const amountClass = type === "credit" ? "amount-credit" : type === "debit" ? "amount-debit" : "";
- return `<tr><td>${safe(t.created_at ? new Date(t.created_at).toLocaleString() : "—")}</td><td>${safe(t.user_id)}</td><td>${safe(formatTxLabel(t.description, t.status))}</td><td>${safe(t.recipient_account_name || "—")}</td><td>${safe(t.recipient_account_number || "—")}</td><td>${safe(t.transaction_type || "—")}</td><td class="${amountClass}">${prefix}${money(t.amount)}</td><td><span class="pill ${safe(String(t.status || "").toLowerCase())}">${safe(t.status || "—")}</span></td><td>${action}</td></tr>`;
- }).join("") : '<tr><td colspan="9" class="empty">No illustrative transactions found.</td></tr>';
+const [
+{ data: profiles, error: pErr },
+{ data: accounts, error: aErr },
+{ data: tx, error: tErr },
+{ count: pendingTransactionCount, error: ptErr }
+] = await Promise.all([
+supabaseClient.from("profiles").select("id,full_name,email,phone_number,approval_status,account_status,created_at").order("created_at", { ascending: false }),
+supabaseClient.from("accounts").select("id,user_id,account_name,account_number,routing_number,account_type,balance,approval_status").order("created_at", { ascending: false }),
+supabaseClient.from("transactions").select("id,user_id,created_at,transaction_type,amount,description,status,recipient_account_name,recipient_account_number").order("created_at", { ascending: false }).order("id", { ascending: false }).limit(30),
+supabaseClient.from("transactions").select("id", { count: "exact", head: true }).eq("status", "Pending")
+]);
+if (pErr) throw pErr;
+if (aErr) throw aErr;
+if (tErr) throw tErr;
+if (ptErr) throw ptErr;
+const { data: { user: adminUser }, error: userError } = await supabaseClient.auth.getUser();
+if (userError) throw userError;
+const list = (profiles || []).filter(p => p.id !== adminUser?.id);
+adminCustomerProfiles = list;
+adminCustomerAccounts = accounts || [];
+const pending = list.filter(p => p.approval_status === "pending").length;
+const approved = list.filter(p => p.approval_status === "approved").length;
+$("adminCustomerCount").textContent = list.length;
+$("adminPendingCount").textContent = pending;
+$("adminApprovedCount").textContent = approved;
+$("adminPendingTransactions").textContent = pendingTransactionCount || 0;
+renderAdminCustomers();
+$("adminAccounts").innerHTML = accounts?.length ? accounts.map(a => {
+const p = list.find(x => x.id === a.user_id);
+return `<tr><td>${safe(p?.full_name || a.user_id)}</td><td>${safe(a.account_name)}</td><td>${safe(a.account_number)}</td><td>${safe(a.routing_number || DEFAULT_ROUTING_NUMBER)}</td><td>${safe(a.account_type)}</td><td>${money(a.balance)}</td></tr>`;
+}).join("") : '<tr><td colspan="6" class="empty">No Account record found.</td></tr>';
+const eligibleAccounts = (accounts || []).filter(a => {
+const p = (profiles || []).find(x => x.id === a.user_id);
+return p && p.id !== adminUser?.id && p.approval_status === "approved" && (p.account_status || "active") === "active" && String(a.approval_status || "approved").toLowerCase() === "approved";
+});
+$("creditAccount").innerHTML = '<option value="">Choose an approved customer account</option>' +
+eligibleAccounts.map(a => {
+const p = (profiles || []).find(x => x.id === a.user_id);
+return `<option value="${safe(a.id)}">${safe(p?.full_name || "Customer")} · ${safe(a.account_number || "Account")} · ${money(a.balance)}</option>`;
+}).join("");
+if (!eligibleAccounts.length) {
+$("creditAccount").innerHTML = '<option value="">No approved active customer accounts available</option>';
+}
+$("adminTransactions").innerHTML = tx?.length ? tx.map(t => {
+const isTransfer = t.transaction_type === "Debit" && /^(illustrative )?transfer request$/i.test(String(t.description || "").trim());
+const reviewBtns = isTransfer && t.status === "Pending"
+? `<button class="primary" type="button" data-review="${safe(t.id)}" data-new-status="Successful">Approve demo</button> <button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Declined">Decline</button>`
+: isTransfer && t.status === "Successful"
+? `<button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Reversed">Reverse demo</button>`
+: "";
+const deleteBtn = `<button class="danger" type="button" data-delete-tx="${safe(t.id)}">Delete</button>`;
+const action = `<div class="toolbar">${reviewBtns}${deleteBtn}</div>`;
+const type = String(t.transaction_type || "").toLowerCase();
+const prefix = type === "credit" ? "+" : type === "debit" ? "−" : "";
+const amountClass = type === "credit" ? "amount-credit" : type === "debit" ? "amount-debit" : "";
+return `<tr><td>${safe(t.created_at ? new Date(t.created_at).toLocaleString() : "—")}</td><td>${safe(t.user_id)}</td><td>${safe(formatTxLabel(t.description, t.status))}</td><td>${safe(t.recipient_account_name || "—")}</td><td>${safe(t.recipient_account_number || "—")}</td><td>${safe(t.transaction_type || "—")}</td><td class="${amountClass}">${prefix}${money(t.amount)}</td><td><span class="pill ${safe(String(t.status || "").toLowerCase())}">${safe(t.status || "—")}</span></td><td>${action}</td></tr>`;
+}).join("") : '<tr><td colspan="9" class="empty">No illustrative transactions found.</td></tr>';
 }
 
 async function updateApproval(userId, status) {
- const { error } = await supabaseClient.from("profiles").update({ approval_status: status }).eq("id", userId);
- if (error) throw error;
- showMessage("adminMessage", `Customer registration ${status}.`, "success");
- await loadAdminData();
+const { error } = await supabaseClient.from("profiles").update({ approval_status: status }).eq("id", userId);
+if (error) throw error;
+showMessage("adminMessage", `Customer registration ${status}.`, "success");
+await loadAdminData();
 }
 
 async function updateCustomerAccess(userId, status) {
- const actionLabel = status === "active" ? "reactivate" : status === "suspended" ? "suspend" : "deactivate";
- if (!confirm(`Are you sure you want to ${actionLabel} this customer's prototype access?`)) return;
- showMessage("adminMessage", `Updating customer access: ${status}…`);
- const { data, error } = await supabaseClient.functions.invoke("manage-customer-access", { body: { user_id: userId, status } });
- if (error) throw error;
- if (data?.error) throw new Error(data.error);
- showMessage("adminMessage", `Customer access ${status}.`, "success");
- await loadAdminData();
+const actionLabel = status === "active" ? "reactivate" : status === "suspended" ? "suspend" : "deactivate";
+if (!confirm(`Are you sure you want to ${actionLabel} this customer's prototype access?`)) return;
+showMessage("adminMessage", `Updating customer access: ${status}…`);
+const { data, error } = await supabaseClient.functions.invoke("manage-customer-access", { body: { user_id: userId, status } });
+if (error) throw error;
+if (data?.error) throw new Error(data.error);
+showMessage("adminMessage", `Customer access ${status}.`, "success");
+await loadAdminData();
 }
 
 $("loginTab").addEventListener("click", () => setAuthMode("login"));
@@ -1354,273 +1366,275 @@ $("toggleCreditMode").addEventListener("click", () => setAdjustmentMode("credit"
 $("toggleDebitMode").addEventListener("click", () => setAdjustmentMode("debit"));
 
 $("currentBalanceInfoBtn").addEventListener("click", () => {
- $("balanceInfoModal").classList.remove("hidden");
+$("balanceInfoModal").classList.remove("hidden");
 });
 $("closeBalanceInfoModal").addEventListener("click", () => {
- $("balanceInfoModal").classList.add("hidden");
+$("balanceInfoModal").classList.add("hidden");
 });
 $("balanceInfoModal").addEventListener("click", e => {
- if (e.target.id === "balanceInfoModal") $("balanceInfoModal").classList.add("hidden");
+if (e.target.id === "balanceInfoModal") $("balanceInfoModal").classList.add("hidden");
 });
 
 $("apyInfoBtn").addEventListener("click", () => {
- $("apyInfoModal").classList.remove("hidden");
+$("apyInfoModal").classList.remove("hidden");
 });
 $("closeApyInfoModal").addEventListener("click", () => {
- $("apyInfoModal").classList.add("hidden");
+$("apyInfoModal").classList.add("hidden");
 });
 $("apyInfoModal").addEventListener("click", e => {
- if (e.target.id === "apyInfoModal") $("apyInfoModal").classList.add("hidden");
+if (e.target.id === "apyInfoModal") $("apyInfoModal").classList.add("hidden");
 });
 
 $("toggleAccountNumberBtn").addEventListener("click", () => {
- accountNumberRevealed = !accountNumberRevealed;
- renderAccountHolderLine();
+accountNumberRevealed = !accountNumberRevealed;
+renderAccountHolderLine();
 });
 
 $("copyAccountNumberBtn").addEventListener("click", async () => {
- const acct = String(activeCustomerAccount?.account_number || "").trim();
- if (!acct) return;
- try {
- if (navigator.clipboard?.writeText) {
- await navigator.clipboard.writeText(acct);
- } else {
- const ta = document.createElement("textarea");
- ta.value = acct;
- ta.style.position = "fixed";
- ta.style.opacity = "0";
- document.body.appendChild(ta);
- ta.select();
- document.execCommand("copy");
- document.body.removeChild(ta);
- }
- showMessage("customerMessage", "Account number copied to clipboard.", "success");
- } catch (_) {
- showMessage("customerMessage", "Unable to copy account number.", "error");
- }
+const acct = String(activeCustomerAccount?.account_number || "").trim();
+const routing = String(activeCustomerAccount?.routing_number || DEFAULT_ROUTING_NUMBER).trim();
+if (!acct) return;
+const copyPayload = `Account: ${acct} | Routing: ${routing}`;
+try {
+if (navigator.clipboard?.writeText) {
+await navigator.clipboard.writeText(copyPayload);
+} else {
+const ta = document.createElement("textarea");
+ta.value = copyPayload;
+ta.style.position = "fixed";
+ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+document.execCommand("copy");
+document.body.removeChild(ta);
+}
+showMessage("customerMessage", "Account and routing number copied to clipboard.", "success");
+} catch (_) {
+showMessage("customerMessage", "Unable to copy account details.", "error");
+}
 });
 
 $("toggleVirtualCardMaskBtn").addEventListener("click", () => {
- virtualCardDetailsRevealed = !virtualCardDetailsRevealed;
- renderVirtualCardView();
+virtualCardDetailsRevealed = !virtualCardDetailsRevealed;
+renderVirtualCardView();
 });
 
 $("toggleVirtualCardFreezeBtn").addEventListener("click", () => {
- virtualCardFrozen = !virtualCardFrozen;
- renderVirtualCardView();
+virtualCardFrozen = !virtualCardFrozen;
+renderVirtualCardView();
 });
 
 $("backToOverviewFromCardBtn").addEventListener("click", () => {
- document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
- setCustomerSubView("home");
+document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
+setCustomerSubView("home");
 });
 
 $("backToOverviewFromMoreBtn").addEventListener("click", () => {
- document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
- setCustomerSubView("home");
+document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
+setCustomerSubView("home");
 });
 
 $("moreSignOutBtn").addEventListener("click", signOut);
 
 $("toggleTransferSectionBtn").addEventListener("click", () => {
- const isNowHidden = !$("transferSectionBody").classList.contains("hidden");
- localStorage.setItem(TRANSFER_HIDDEN_KEY, String(isNowHidden));
- applyTransferSectionVisibility(isNowHidden);
+const isNowHidden = !$("transferSectionBody").classList.contains("hidden");
+localStorage.setItem(TRANSFER_HIDDEN_KEY, String(isNowHidden));
+applyTransferSectionVisibility(isNowHidden);
 });
 
 $("viewAllTransactionsBtn").addEventListener("click", () => {
- showingAllTransactions = !showingAllTransactions;
- renderCustomerTransactionsList();
+showingAllTransactions = !showingAllTransactions;
+renderCustomerTransactionsList();
 });
 
 $("customerTransactions").addEventListener("click", e => {
- const row = e.target.closest(".hb-cib-tx-row[data-tx-id]");
- if (!row) return;
- openCustomerTransactionDetails(row.dataset.txId);
+const row = e.target.closest(".hb-cib-tx-row[data-tx-id]");
+if (!row) return;
+openCustomerTransactionDetails(row.dataset.txId);
 });
 
 $("customerTransactions").addEventListener("keydown", e => {
- if (e.key !== "Enter" && e.key !== " ") return;
- const row = e.target.closest(".hb-cib-tx-row[data-tx-id]");
- if (!row) return;
- e.preventDefault();
- openCustomerTransactionDetails(row.dataset.txId);
+if (e.key !== "Enter" && e.key !== " ") return;
+const row = e.target.closest(".hb-cib-tx-row[data-tx-id]");
+if (!row) return;
+e.preventDefault();
+openCustomerTransactionDetails(row.dataset.txId);
 });
 
 $("closeTxDetails").addEventListener("click", () => $("txDetailsModal").classList.add("hidden"));
 $("txDetailsModal").addEventListener("click", e => {
- if (e.target.id === "txDetailsModal") $("txDetailsModal").classList.add("hidden");
+if (e.target.id === "txDetailsModal") $("txDetailsModal").classList.add("hidden");
 });
 
 $("quickTransferBtn").addEventListener("click", () => {
- setCustomerSubView("home");
- document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
- applyTransferSectionVisibility(false);
- localStorage.setItem(TRANSFER_HIDDEN_KEY, "false");
- $("transferRequestCard")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
- $("transferAccountName")?.focus();
+setCustomerSubView("home");
+document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
+applyTransferSectionVisibility(false);
+localStorage.setItem(TRANSFER_HIDDEN_KEY, "false");
+$("transferRequestCard")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+$("transferAccountName")?.focus();
 });
 
 $("quickBillsBtn").addEventListener("click", () => {
- showMessage("billPayMessage", "");
- $("billPayModal").classList.remove("hidden");
- $("billerName")?.focus();
+showMessage("billPayMessage", "");
+$("billPayModal").classList.remove("hidden");
+$("billerName")?.focus();
 });
 
 $("closeBillPayModal").addEventListener("click", () => $("billPayModal").classList.add("hidden"));
 $("billPayModal").addEventListener("click", e => {
- if (e.target.id === "billPayModal") $("billPayModal").classList.add("hidden");
+if (e.target.id === "billPayModal") $("billPayModal").classList.add("hidden");
 });
 
 $("billPayForm").addEventListener("submit", async e => {
- e.preventDefault();
- const billerName = $("billerName").value.trim();
- const billerAccount = $("billerAccount").value.trim();
- const amount = Number($("billAmount").value);
- if (!billerName || !billerAccount || !Number.isFinite(amount) || amount <= 0) {
- showMessage("billPayMessage", "Enter the biller name, account/reference number, and an amount greater than zero.", "error");
- return;
- }
- const btn = $("billPaySubmit");
- btn.disabled = true;
- showMessage("billPayMessage", "Submitting bill payment request…");
- try {
- const { error } = await supabaseClient.rpc("submit_demo_bill_pay", {
- p_biller_name: billerName,
- p_biller_account: billerAccount,
- p_amount: amount
- });
- if (error) throw error;
- $("billPayForm").reset();
- const { data: { user } } = await supabaseClient.auth.getUser();
- if (user) await loadCustomerData(user, false);
- showMessage("billPayMessage", "Bill payment submitted and is pending administrator review.", "success");
- showMessage("customerMessage", "Bill payment request submitted for review.", "success");
- } catch (err) {
- showMessage("billPayMessage", err.message || "Unable to submit bill payment.", "error");
- } finally {
- btn.disabled = false;
- }
+e.preventDefault();
+const billerName = $("billerName").value.trim();
+const billerAccount = $("billerAccount").value.trim();
+const amount = Number($("billAmount").value);
+if (!billerName || !billerAccount || !Number.isFinite(amount) || amount <= 0) {
+showMessage("billPayMessage", "Enter the biller name, account/reference number, and an amount greater than zero.", "error");
+return;
+}
+const btn = $("billPaySubmit");
+btn.disabled = true;
+showMessage("billPayMessage", "Submitting bill payment request…");
+try {
+const { error } = await supabaseClient.rpc("submit_demo_bill_pay", {
+p_biller_name: billerName,
+p_biller_account: billerAccount,
+p_amount: amount
+});
+if (error) throw error;
+$("billPayForm").reset();
+const { data: { user } } = await supabaseClient.auth.getUser();
+if (user) await loadCustomerData(user, false);
+showMessage("billPayMessage", "Bill payment submitted and is pending administrator review.", "success");
+showMessage("customerMessage", "Bill payment request submitted for review.", "success");
+} catch (err) {
+showMessage("billPayMessage", err.message || "Unable to submit bill payment.", "error");
+} finally {
+btn.disabled = false;
+}
 });
 
 $("quickDepositBtn").addEventListener("click", () => {
- showMessage("checkDepositMessage", "");
- $("checkDepositModal").classList.remove("hidden");
- $("checkNumber")?.focus();
+showMessage("checkDepositMessage", "");
+$("checkDepositModal").classList.remove("hidden");
+$("checkNumber")?.focus();
 });
 
 $("closeCheckDepositModal").addEventListener("click", () => $("checkDepositModal").classList.add("hidden"));
 $("checkDepositModal").addEventListener("click", e => {
- if (e.target.id === "checkDepositModal") $("checkDepositModal").classList.add("hidden");
+if (e.target.id === "checkDepositModal") $("checkDepositModal").classList.add("hidden");
 });
 
 $("checkDepositForm").addEventListener("submit", async e => {
- e.preventDefault();
- const checkNumber = $("checkNumber").value.trim();
- const amount = Number($("checkAmount").value);
- if (!checkNumber || !Number.isFinite(amount) || amount <= 0) {
- showMessage("checkDepositMessage", "Enter a check number and an amount greater than zero.", "error");
- return;
- }
- const btn = $("checkDepositSubmit");
- btn.disabled = true;
- showMessage("checkDepositMessage", "Submitting check deposit…");
- try {
- const { error } = await supabaseClient.rpc("submit_demo_check_deposit", {
- p_check_number: checkNumber,
- p_amount: amount
- });
- if (error) throw error;
- $("checkDepositForm").reset();
- const { data: { user } } = await supabaseClient.auth.getUser();
- if (user) await loadCustomerData(user, false);
- showMessage("checkDepositMessage", "Check deposit submitted and is pending administrator review.", "success");
- showMessage("customerMessage", "Mobile check deposit submitted for review.", "success");
- } catch (err) {
- showMessage("checkDepositMessage", err.message || "Unable to submit check deposit.", "error");
- } finally {
- btn.disabled = false;
- }
+e.preventDefault();
+const checkNumber = $("checkNumber").value.trim();
+const amount = Number($("checkAmount").value);
+if (!checkNumber || !Number.isFinite(amount) || amount <= 0) {
+showMessage("checkDepositMessage", "Enter a check number and an amount greater than zero.", "error");
+return;
+}
+const btn = $("checkDepositSubmit");
+btn.disabled = true;
+showMessage("checkDepositMessage", "Submitting check deposit…");
+try {
+const { error } = await supabaseClient.rpc("submit_demo_check_deposit", {
+p_check_number: checkNumber,
+p_amount: amount
+});
+if (error) throw error;
+$("checkDepositForm").reset();
+const { data: { user } } = await supabaseClient.auth.getUser();
+if (user) await loadCustomerData(user, false);
+showMessage("checkDepositMessage", "Check deposit submitted and is pending administrator review.", "success");
+showMessage("customerMessage", "Mobile check deposit submitted for review.", "success");
+} catch (err) {
+showMessage("checkDepositMessage", err.message || "Unable to submit check deposit.", "error");
+} finally {
+btn.disabled = false;
+}
 });
 
 $("quickStatementsBtn").addEventListener("click", () => {
- setCustomerSubView("home");
- document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
- showingAllTransactions = true;
- renderCustomerTransactionsList();
- $("customerTransactions")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+setCustomerSubView("home");
+document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
+showingAllTransactions = true;
+renderCustomerTransactionsList();
+$("customerTransactions")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 
 document.querySelectorAll("[data-cib-tab]").forEach(btn => {
- btn.addEventListener("click", () => {
- document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.remove("active"));
- btn.classList.add("active");
- const tab = btn.dataset.cibTab;
- if (tab === "home") {
- setCustomerSubView("home");
- window.scrollTo({ top: 0, behavior: "smooth" });
- } else if (tab === "payments") {
- setCustomerSubView("payments");
- applyTransferSectionVisibility(false);
- localStorage.setItem(TRANSFER_HIDDEN_KEY, "false");
- $("transferRequestCard")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
- } else if (tab === "cards") {
- setCustomerSubView("cards");
- } else if (tab === "more") {
- setCustomerSubView("more");
- } else {
- setCustomerSubView("home");
- showMessage("customerMessage", `${btn.textContent.trim()} view preview is in prototype mode.`);
- }
- });
+btn.addEventListener("click", () => {
+document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+const tab = btn.dataset.cibTab;
+if (tab === "home") {
+setCustomerSubView("home");
+window.scrollTo({ top: 0, behavior: "smooth" });
+} else if (tab === "payments") {
+setCustomerSubView("payments");
+applyTransferSectionVisibility(false);
+localStorage.setItem(TRANSFER_HIDDEN_KEY, "false");
+$("transferRequestCard")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+} else if (tab === "cards") {
+setCustomerSubView("cards");
+} else if (tab === "more") {
+setCustomerSubView("more");
+} else {
+setCustomerSubView("home");
+showMessage("customerMessage", `${btn.textContent.trim()} view preview is in prototype mode.`);
+}
+});
 });
 
 $("loginForm").addEventListener("submit", async e => {
- e.preventDefault();
- showMessage("authMessage", "Signing in…");
- const email = $("loginEmail").value.trim();
- const password = $("loginPassword").value;
- const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
- if (error) {
- showMessage("authMessage", error.message, "error");
- return;
- }
- try {
- await routeUser(data.user, true);
- } catch (err) {
- showMessage("authMessage", err.message || "Unable to load your account.", "error");
- }
+e.preventDefault();
+showMessage("authMessage", "Signing in…");
+const email = $("loginEmail").value.trim();
+const password = $("loginPassword").value;
+const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+if (error) {
+showMessage("authMessage", error.message, "error");
+return;
+}
+try {
+await routeUser(data.user, true);
+} catch (err) {
+showMessage("authMessage", err.message || "Unable to load your account.", "error");
+}
 });
 
 $("registerForm").addEventListener("submit", async e => {
- e.preventDefault();
- showMessage("authMessage", "Submitting your registration…");
- const full_name = $("fullName").value.trim();
- const email = $("regEmail").value.trim();
- const phone_number = $("phoneNumber").value.trim();
- const password = $("regPassword").value;
- if (!full_name || !email || !phone_number || password.length < 8) {
- showMessage("authMessage", "Please complete every field and use a password of at least 8 characters.", "error");
- return;
- }
- const { data, error } = await supabaseClient.auth.signUp({
- email,
- password,
- options: {
- data: { full_name, phone_number },
- emailRedirectTo: window.location.origin + window.location.pathname
- }
- });
- if (error) {
- showMessage("authMessage", error.message, "error");
- return;
- }
- if (data.session) {
- showMessage("authMessage", "Registration submitted. Please confirm your email address, then sign in to check your approval status.", "success");
- } else {
- showMessage("authMessage", "Registration submitted. Check your email and click the confirmation link. After confirming, return here and sign in to check your approval status.", "success");
- }
- $("registerForm").reset();
+e.preventDefault();
+showMessage("authMessage", "Submitting your registration…");
+const full_name = $("fullName").value.trim();
+const email = $("regEmail").value.trim();
+const phone_number = $("phoneNumber").value.trim();
+const password = $("regPassword").value;
+if (!full_name || !email || !phone_number || password.length < 8) {
+showMessage("authMessage", "Please complete every field and use a password of at least 8 characters.", "error");
+return;
+}
+const { data, error } = await supabaseClient.auth.signUp({
+email,
+password,
+options: {
+data: { full_name, phone_number },
+emailRedirectTo: window.location.origin + window.location.pathname
+}
+});
+if (error) {
+showMessage("authMessage", error.message, "error");
+return;
+}
+if (data.session) {
+showMessage("authMessage", "Registration submitted. Please confirm your email address, then sign in to check your approval status.", "success");
+} else {
+showMessage("authMessage", "Registration submitted. Check your email and click the confirmation link. After confirming, return here and sign in to check your approval status.", "success");
+}
+$("registerForm").reset();
 });
 
 $("signOutBtn").addEventListener("click", signOut);
@@ -1628,305 +1642,305 @@ $("pendingSignOut").addEventListener("click", signOut);
 $("rejectedSignOut").addEventListener("click", signOut);
 
 $("transferForm").addEventListener("submit", async e => {
- e.preventDefault();
- const accountName = $("transferAccountName").value.trim();
- const accountNumber = $("transferAccountNumber").value.trim();
- const amount = Number($("transferAmount").value);
- if (!accountName || !accountNumber || !Number.isFinite(amount) || amount <= 0) {
- showMessage("transferMessage", "Enter the account name, account number, and an amount greater than zero.", "error");
- return;
- }
- const btn = $("transferSubmit");
- btn.disabled = true;
- showMessage("transferMessage", "Submitting illustrative request…");
- try {
- const { error } = await supabaseClient.rpc("submit_demo_transfer", {
- p_account_name: accountName,
- p_account_number: accountNumber,
- p_amount: amount
- });
- if (error) throw error;
- $("transferForm").reset();
- const { data: { user } } = await supabaseClient.auth.getUser();
- if (user) await loadCustomerData(user, false);
- showMessage("transferMessage", "Your transfer request is pending administrator review. No money has been sent or deducted.", "success");
- } catch (err) {
- showMessage("transferMessage", err.message || "Unable to submit the request.", "error");
- } finally {
- btn.disabled = false;
- }
+e.preventDefault();
+const accountName = $("transferAccountName").value.trim();
+const accountNumber = $("transferAccountNumber").value.trim();
+const amount = Number($("transferAmount").value);
+if (!accountName || !accountNumber || !Number.isFinite(amount) || amount <= 0) {
+showMessage("transferMessage", "Enter the account name, account number, and an amount greater than zero.", "error");
+return;
+}
+const btn = $("transferSubmit");
+btn.disabled = true;
+showMessage("transferMessage", "Submitting illustrative request…");
+try {
+const { error } = await supabaseClient.rpc("submit_demo_transfer", {
+p_account_name: accountName,
+p_account_number: accountNumber,
+p_amount: amount
+});
+if (error) throw error;
+$("transferForm").reset();
+const { data: { user } } = await supabaseClient.auth.getUser();
+if (user) await loadCustomerData(user, false);
+showMessage("transferMessage", "Your transfer request is pending administrator review. No money has been sent or deducted.", "success");
+} catch (err) {
+showMessage("transferMessage", err.message || "Unable to submit the request.", "error");
+} finally {
+btn.disabled = false;
+}
 });
 
 $("adminCreditForm").addEventListener("submit", async e => {
- e.preventDefault();
- const accountId = Number($("creditAccount").value);
- const rawDateTime = $("creditDateTime").value;
- const amount = Number($("creditAmount").value);
- const description = $("creditDescription").value.trim();
- const isDebit = adjustmentMode === "debit";
- const defaultDesc = isDebit ? "Administrator demo debit" : "Administrator demo credit";
- if (!Number.isSafeInteger(accountId) || accountId <= 0) {
- showMessage("creditMessage", "Please select an approved customer account.", "error");
- return;
- }
- if (!rawDateTime || Number.isNaN(new Date(rawDateTime).getTime())) {
- showMessage("creditMessage", "Please select a valid date and time.", "error");
- return;
- }
- if (!Number.isFinite(amount) || amount <= 0) {
- showMessage("creditMessage", "Enter a valid amount greater than zero.", "error");
- return;
- }
- const selectedAccount = adminCustomerAccounts.find(a => Number(a.id) === accountId);
- const currentBalance = Number(selectedAccount?.balance ?? 0);
- if (isDebit && amount > currentBalance) {
- showMessage("creditMessage", `Insufficient balance to debit ${money(amount)}. Available demo balance is ${money(currentBalance)}.`, "error");
- return;
- }
- const selectedIsoDate = new Date(rawDateTime).toISOString();
- const btn = $("creditSubmit");
- btn.disabled = true;
- showMessage("creditMessage", isDebit ? "Adding illustrative debit…" : "Adding illustrative credit…");
- try {
- const rpcName = isDebit ? "admin_add_demo_debit" : "admin_add_demo_credit";
- const rpcPattern = isDebit ? /p_created_at|function admin_add_demo_debit/i : /p_created_at|function admin_add_demo_credit/i;
- let { data, error } = await supabaseClient.rpc(rpcName, {
- p_account_id: accountId,
- p_amount: amount,
- p_description: description || defaultDesc,
- p_created_at: selectedIsoDate
- });
- if (error && rpcPattern.test(error.message || "")) {
- ({ data, error } = await supabaseClient.rpc(rpcName, {
- p_account_id: accountId,
- p_amount: amount,
- p_description: description || defaultDesc
- }));
- }
- if (error) throw error;
- const result = Array.isArray(data) ? data[0] : data;
- $("creditAmount").value = "";
- $("creditDescription").value = defaultDesc;
- resetCreditDateTime();
- await loadAdminData();
- const newBalText = result?.new_balance !== undefined ? ` New demo balance: ${money(result.new_balance)}.` : "";
- showMessage(
- "creditMessage",
- isDebit
- ? `Illustrative debit added successfully.${newBalText} No real money was transferred.`
- : `Illustrative credit added successfully.${newBalText} No real money was deposited.`,
- "success"
- );
- } catch (err) {
- showMessage("creditMessage", err.message || (isDebit ? "Unable to add illustrative debit." : "Unable to add illustrative credit."), "error");
- } finally {
- btn.disabled = false;
- }
+e.preventDefault();
+const accountId = Number($("creditAccount").value);
+const rawDateTime = $("creditDateTime").value;
+const amount = Number($("creditAmount").value);
+const description = $("creditDescription").value.trim();
+const isDebit = adjustmentMode === "debit";
+const defaultDesc = isDebit ? "Administrator demo debit" : "Administrator demo credit";
+if (!Number.isSafeInteger(accountId) || accountId <= 0) {
+showMessage("creditMessage", "Please select an approved customer account.", "error");
+return;
+}
+if (!rawDateTime || Number.isNaN(new Date(rawDateTime).getTime())) {
+showMessage("creditMessage", "Please select a valid date and time.", "error");
+return;
+}
+if (!Number.isFinite(amount) || amount <= 0) {
+showMessage("creditMessage", "Enter a valid amount greater than zero.", "error");
+return;
+}
+const selectedAccount = adminCustomerAccounts.find(a => Number(a.id) === accountId);
+const currentBalance = Number(selectedAccount?.balance ?? 0);
+if (isDebit && amount > currentBalance) {
+showMessage("creditMessage", `Insufficient balance to debit ${money(amount)}. Available demo balance is ${money(currentBalance)}.`, "error");
+return;
+}
+const selectedIsoDate = new Date(rawDateTime).toISOString();
+const btn = $("creditSubmit");
+btn.disabled = true;
+showMessage("creditMessage", isDebit ? "Adding illustrative debit…" : "Adding illustrative credit…");
+try {
+const rpcName = isDebit ? "admin_add_demo_debit" : "admin_add_demo_credit";
+const rpcPattern = isDebit ? /p_created_at|function admin_add_demo_debit/i : /p_created_at|function admin_add_demo_credit/i;
+let { data, error } = await supabaseClient.rpc(rpcName, {
+p_account_id: accountId,
+p_amount: amount,
+p_description: description || defaultDesc,
+p_created_at: selectedIsoDate
+});
+if (error && rpcPattern.test(error.message || "")) {
+({ data, error } = await supabaseClient.rpc(rpcName, {
+p_account_id: accountId,
+p_amount: amount,
+p_description: description || defaultDesc
+}));
+}
+if (error) throw error;
+const result = Array.isArray(data) ? data[0] : data;
+$("creditAmount").value = "";
+$("creditDescription").value = defaultDesc;
+resetCreditDateTime();
+await loadAdminData();
+const newBalText = result?.new_balance !== undefined ? ` New demo balance: ${money(result.new_balance)}.` : "";
+showMessage(
+"creditMessage",
+isDebit
+? `Illustrative debit added successfully.${newBalText} No real money was transferred.`
+: `Illustrative credit added successfully.${newBalText} No real money was deposited.`,
+"success"
+);
+} catch (err) {
+showMessage("creditMessage", err.message || (isDebit ? "Unable to add illustrative debit." : "Unable to add illustrative credit."), "error");
+} finally {
+btn.disabled = false;
+}
 });
 
 $("adminTransactions").addEventListener("click", async e => {
- const delBtn = e.target.closest("button[data-delete-tx]");
- if (delBtn) {
- delBtn.disabled = true;
- try {
- await deleteAdminTransaction(delBtn.dataset.deleteTx);
- } catch (err) {
- showMessage("adminMessage", err.message || "Unable to delete transaction.", "error");
- } finally {
- if (delBtn) delBtn.disabled = false;
- }
- return;
- }
- const btn = e.target.closest("button[data-review]");
- if (!btn) return;
- const newStatus = btn.dataset.newStatus;
- if (!confirm(`Are you sure you want to mark this illustrative demo request ${newStatus}?`)) return;
- btn.disabled = true;
- try {
- const { error } = await supabaseClient.rpc("review_demo_transfer", {
- p_transaction_id: btn.dataset.review,
- p_new_status: newStatus
- });
- if (error) throw error;
- await loadAdminData();
- showMessage("adminMessage", `Illustrative demo request marked ${newStatus}.`, "success");
- } catch (err) {
- showMessage("adminMessage", err.message || "Unable to review this request.", "error");
- } finally {
- btn.disabled = false;
- }
+const delBtn = e.target.closest("button[data-delete-tx]");
+if (delBtn) {
+delBtn.disabled = true;
+try {
+await deleteAdminTransaction(delBtn.dataset.deleteTx);
+} catch (err) {
+showMessage("adminMessage", err.message || "Unable to delete transaction.", "error");
+} finally {
+if (delBtn) delBtn.disabled = false;
+}
+return;
+}
+const btn = e.target.closest("button[data-review]");
+if (!btn) return;
+const newStatus = btn.dataset.newStatus;
+if (!confirm(`Are you sure you want to mark this illustrative demo request ${newStatus}?`)) return;
+btn.disabled = true;
+try {
+const { error } = await supabaseClient.rpc("review_demo_transfer", {
+p_transaction_id: btn.dataset.review,
+p_new_status: newStatus
+});
+if (error) throw error;
+await loadAdminData();
+showMessage("adminMessage", `Illustrative demo request marked ${newStatus}.`, "success");
+} catch (err) {
+showMessage("adminMessage", err.message || "Unable to review this request.", "error");
+} finally {
+btn.disabled = false;
+}
 });
 
 $("customerDetailsContent").addEventListener("click", async e => {
- const saveModalNameBtn = e.target.closest("button[data-modal-save-name]");
- if (saveModalNameBtn) {
- const userId = saveModalNameBtn.dataset.modalSaveName;
- const input = $("modalCustomerNameInput");
- saveModalNameBtn.disabled = true;
- try {
- const ok = await saveCustomerName(userId, input?.value);
- if (ok) await showCustomerDetails(userId);
- } catch (err) {
- $("customerDetailsContent").insertAdjacentHTML("afterbegin", `<div class="message error">${safe(err.message || "Unable to update customer name.")}</div>`);
- } finally {
- if (saveModalNameBtn) saveModalNameBtn.disabled = false;
- }
- return;
- }
- const delCustBtn = e.target.closest("button[data-delete-customer]");
- if (delCustBtn) {
- delCustBtn.disabled = true;
- try {
- await deleteAdminCustomer(delCustBtn.dataset.deleteCustomer, delCustBtn.dataset.customerName);
- } catch (err) {
- $("customerDetailsContent").insertAdjacentHTML("afterbegin", `<div class="message error">${safe(err.message || "Unable to delete customer account.")}</div>`);
- } finally {
- if (delCustBtn) delCustBtn.disabled = false;
- }
- return;
- }
- const delBtn = e.target.closest("button[data-delete-tx]");
- if (!delBtn) return;
- delBtn.disabled = true;
- try {
- const deleted = await deleteAdminTransaction(delBtn.dataset.deleteTx);
- if (deleted && delBtn.dataset.detailUser) await showCustomerDetails(delBtn.dataset.detailUser);
- } catch (err) {
- $("customerDetailsContent").insertAdjacentHTML("afterbegin", `<div class="message error">${safe(err.message || "Unable to delete transaction.")}</div>`);
- } finally {
- if (delBtn) delBtn.disabled = false;
- }
+const saveModalNameBtn = e.target.closest("button[data-modal-save-name]");
+if (saveModalNameBtn) {
+const userId = saveModalNameBtn.dataset.modalSaveName;
+const input = $("modalCustomerNameInput");
+saveModalNameBtn.disabled = true;
+try {
+const ok = await saveCustomerName(userId, input?.value);
+if (ok) await showCustomerDetails(userId);
+} catch (err) {
+$("customerDetailsContent").insertAdjacentHTML("afterbegin", `<div class="message error">${safe(err.message || "Unable to update customer name.")}</div>`);
+} finally {
+if (saveModalNameBtn) saveModalNameBtn.disabled = false;
+}
+return;
+}
+const delCustBtn = e.target.closest("button[data-delete-customer]");
+if (delCustBtn) {
+delCustBtn.disabled = true;
+try {
+await deleteAdminCustomer(delCustBtn.dataset.deleteCustomer, delCustBtn.dataset.customerName);
+} catch (err) {
+$("customerDetailsContent").insertAdjacentHTML("afterbegin", `<div class="message error">${safe(err.message || "Unable to delete customer account.")}</div>`);
+} finally {
+if (delCustBtn) delCustBtn.disabled = false;
+}
+return;
+}
+const delBtn = e.target.closest("button[data-delete-tx]");
+if (!delBtn) return;
+delBtn.disabled = true;
+try {
+const deleted = await deleteAdminTransaction(delBtn.dataset.deleteTx);
+if (deleted && delBtn.dataset.detailUser) await showCustomerDetails(delBtn.dataset.detailUser);
+} catch (err) {
+$("customerDetailsContent").insertAdjacentHTML("afterbegin", `<div class="message error">${safe(err.message || "Unable to delete transaction.")}</div>`);
+} finally {
+if (delBtn) delBtn.disabled = false;
+}
 });
 
 $("adminRefresh").addEventListener("click", async () => {
- try {
- await loadAdminData();
- showMessage("adminMessage", "Records refreshed.", "success");
- } catch (e) {
- showMessage("adminMessage", e.message, "error");
- }
+try {
+await loadAdminData();
+showMessage("adminMessage", "Records refreshed.", "success");
+} catch (e) {
+showMessage("adminMessage", e.message, "error");
+}
 });
 
 $("adminCustomerSearch").addEventListener("input", renderAdminCustomers);
 
 $("adminCustomers").addEventListener("click", async e => {
- const editBtn = e.target.closest("button[data-edit-name]");
- if (editBtn) {
- editingCustomerId = editBtn.dataset.editName;
- renderAdminCustomers();
- const inp = $(`editNameInput-${editingCustomerId}`);
- if (inp) { inp.focus(); inp.select(); }
- return;
- }
- if (e.target.closest("button[data-cancel-edit-name]")) {
- editingCustomerId = null;
- renderAdminCustomers();
- return;
- }
- const saveNameBtn = e.target.closest("button[data-save-name]");
- if (saveNameBtn) {
- const userId = saveNameBtn.dataset.saveName;
- const inp = $(`editNameInput-${userId}`);
- saveNameBtn.disabled = true;
- try {
- await saveCustomerName(userId, inp?.value);
- } catch (err) {
- showMessage("adminMessage", err.message || "Unable to update customer name.", "error");
- } finally {
- if (saveNameBtn) saveNameBtn.disabled = false;
- }
- return;
- }
- const delCust = e.target.closest("button[data-delete-customer]");
- if (delCust) {
- delCust.disabled = true;
- try {
- await deleteAdminCustomer(delCust.dataset.deleteCustomer, delCust.dataset.customerName);
- } catch (err) {
- showMessage("adminMessage", err.message || "Unable to delete customer account.", "error");
- } finally {
- if (delCust) delCust.disabled = false;
- }
- return;
- }
- const details = e.target.closest("button[data-customer-details]");
- if (details) {
- await showCustomerDetails(details.dataset.customerDetails);
- return;
- }
- const btn = e.target.closest("button[data-profile]");
- if (!btn) return;
- btn.disabled = true;
- try {
- await updateApproval(btn.dataset.profile, btn.dataset.status);
- } catch (err) {
- showMessage("adminMessage", err.message || "Unable to update registration.", "error");
- } finally {
- btn.disabled = false;
- }
+const editBtn = e.target.closest("button[data-edit-name]");
+if (editBtn) {
+editingCustomerId = editBtn.dataset.editName;
+renderAdminCustomers();
+const inp = $(`editNameInput-${editingCustomerId}`);
+if (inp) { inp.focus(); inp.select(); }
+return;
+}
+if (e.target.closest("button[data-cancel-edit-name]")) {
+editingCustomerId = null;
+renderAdminCustomers();
+return;
+}
+const saveNameBtn = e.target.closest("button[data-save-name]");
+if (saveNameBtn) {
+const userId = saveNameBtn.dataset.saveName;
+const inp = $(`editNameInput-${userId}`);
+saveNameBtn.disabled = true;
+try {
+await saveCustomerName(userId, inp?.value);
+} catch (err) {
+showMessage("adminMessage", err.message || "Unable to update customer name.", "error");
+} finally {
+if (saveNameBtn) saveNameBtn.disabled = false;
+}
+return;
+}
+const delCust = e.target.closest("button[data-delete-customer]");
+if (delCust) {
+delCust.disabled = true;
+try {
+await deleteAdminCustomer(delCust.dataset.deleteCustomer, delCust.dataset.customerName);
+} catch (err) {
+showMessage("adminMessage", err.message || "Unable to delete customer account.", "error");
+} finally {
+if (delCust) delCust.disabled = false;
+}
+return;
+}
+const details = e.target.closest("button[data-customer-details]");
+if (details) {
+await showCustomerDetails(details.dataset.customerDetails);
+return;
+}
+const btn = e.target.closest("button[data-profile]");
+if (!btn) return;
+btn.disabled = true;
+try {
+await updateApproval(btn.dataset.profile, btn.dataset.status);
+} catch (err) {
+showMessage("adminMessage", err.message || "Unable to update registration.", "error");
+} finally {
+btn.disabled = false;
+}
 });
 
 $("closeCustomerDetails").addEventListener("click", () => $("customerDetailsModal").classList.add("hidden"));
 $("customerDetailsModal").addEventListener("click", e => {
- if (e.target.id === "customerDetailsModal") $("customerDetailsModal").classList.add("hidden");
+if (e.target.id === "customerDetailsModal") $("customerDetailsModal").classList.add("hidden");
 });
 document.addEventListener("keydown", e => {
- if (e.key === "Escape") {
- $("customerDetailsModal").classList.add("hidden");
- $("txDetailsModal").classList.add("hidden");
- $("billPayModal").classList.add("hidden");
- $("checkDepositModal").classList.add("hidden");
- $("balanceInfoModal").classList.add("hidden");
- $("apyInfoModal").classList.add("hidden");
- }
+if (e.key === "Escape") {
+$("customerDetailsModal").classList.add("hidden");
+$("txDetailsModal").classList.add("hidden");
+$("billPayModal").classList.add("hidden");
+$("checkDepositModal").classList.add("hidden");
+$("balanceInfoModal").classList.add("hidden");
+$("apyInfoModal").classList.add("hidden");
+}
 });
 
 $("adminCustomers").addEventListener("click", async e => {
- const btn = e.target.closest("button[data-access-profile]");
- if (!btn) return;
- btn.disabled = true;
- try {
- await updateCustomerAccess(btn.dataset.accessProfile, btn.dataset.accessStatus);
- } catch (err) {
- showMessage("adminMessage", err.message || "Unable to update customer access.", "error");
- } finally {
- btn.disabled = false;
- }
+const btn = e.target.closest("button[data-access-profile]");
+if (!btn) return;
+btn.disabled = true;
+try {
+await updateCustomerAccess(btn.dataset.accessProfile, btn.dataset.accessStatus);
+} catch (err) {
+showMessage("adminMessage", err.message || "Unable to update customer access.", "error");
+} finally {
+btn.disabled = false;
+}
 });
 
 supabaseClient.auth.onAuthStateChange(async (event, session) => {
- if (event === "SIGNED_OUT") {
- stopInactivityTimer();
- currentProfile = null;
- currentIsAdmin = false;
- showOnly("authView");
- } else if (event === "SIGNED_IN" && session?.user) {
- try {
- await routeUser(session.user, false);
- } catch (err) {
- showMessage("authMessage", err.message || "Unable to load your account.", "error");
- }
- }
+if (event === "SIGNED_OUT") {
+stopInactivityTimer();
+currentProfile = null;
+currentIsAdmin = false;
+showOnly("authView");
+} else if (event === "SIGNED_IN" && session?.user) {
+try {
+await routeUser(session.user, false);
+} catch (err) {
+showMessage("authMessage", err.message || "Unable to load your account.", "error");
+}
+}
 });
 
 (async () => {
- try {
- const { data: { session } } = await supabaseClient.auth.getSession();
- if (session?.user) {
- try {
- await routeUser(session.user, false);
- } catch (err) {
- showOnly("authView");
- showMessage("authMessage", err.message || "Unable to load your account.", "error");
- }
- } else {
- showOnly("authView");
- setAuthMode("login");
- }
- } catch (err) {
- showOnly("authView");
- showMessage("authMessage", "Unable to connect. Please refresh and try again.", "error");
- }
+try {
+const { data: { session } } = await supabaseClient.auth.getSession();
+if (session?.user) {
+try {
+await routeUser(session.user, false);
+} catch (err) {
+showOnly("authView");
+showMessage("authMessage", err.message || "Unable to load your account.", "error");
+}
+} else {
+showOnly("authView");
+setAuthMode("login");
+}
+} catch (err) {
+showOnly("authView");
+showMessage("authMessage", "Unable to connect. Please refresh and try again.", "error");
+}
 })();
 </script>
 
