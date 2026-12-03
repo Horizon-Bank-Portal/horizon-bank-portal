@@ -627,6 +627,26 @@ const formatTxLabel = (value, status = "") => {
  return label;
 };
 
+const getTxReference = (tx) => {
+ const explicit = String(tx?.reference ?? "").trim();
+ if (explicit) return explicit;
+ return tx?.id !== undefined && tx?.id !== null ? `HB-TXN-${tx.id}` : "HB-TXN-DEMO";
+};
+
+const getTxRecipientName = (tx) => {
+ const explicit = String(tx?.recipient_account_name ?? "").trim();
+ if (explicit) return explicit;
+ const cleanedDesc = formatTxLabel(tx?.description || "", tx?.status || "").trim();
+ if (cleanedDesc && cleanedDesc !== "Account activity") return cleanedDesc;
+ return String(tx?.transaction_type || "").toLowerCase() === "credit" ? "Horizon Bank" : "Account Holder";
+};
+
+const getTxRecipientAccount = (tx) => {
+ const explicit = String(tx?.recipient_account_number ?? "").trim();
+ if (explicit) return explicit;
+ return tx?.id !== undefined && tx?.id !== null ? `ACCT-${tx.id}` : "Primary Account";
+};
+
 function openCustomerTransactionDetails(txId) {
  const tx = allCustomerTransactions.find(item => String(item.id) === String(txId));
  if (!tx) return;
@@ -643,9 +663,9 @@ function openCustomerTransactionDetails(txId) {
  ["Transaction type", tx.transaction_type || "—"],
  ["Date & time", tx.created_at ? (formatTxDateTime(tx.created_at) || new Date(tx.created_at).toLocaleString()) : "—"],
  ["Description", tx.description || "—"],
- ["Reference", tx.reference || "—"],
- ["Recipient name", tx.recipient_account_name || "—"],
- ["Recipient account", tx.recipient_account_number || "—"],
+ ["Reference", getTxReference(tx)],
+ ["Recipient name", getTxRecipientName(tx)],
+ ["Recipient account", getTxRecipientAccount(tx)],
  ["Transaction ID", `#${tx.id ?? "—"}`]
  ];
  $("txDetailsContent").innerHTML = `
