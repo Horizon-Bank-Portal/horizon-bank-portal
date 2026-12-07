@@ -1120,54 +1120,63 @@ isRoutingUser = false;
 }
 
 function renderCustomerBalanceCard(account, transactions = [], profile = null, accounts = []) {
-activeCustomerAccount = account || null;
-customerAccountsList = Array.isArray(accounts) && accounts.length ? accounts : (account ? [account] : []);
-if (profile) currentProfile = profile;
-if (!account) {
-$("availableBalanceView").textContent = "—";
-$("customerBalance").textContent = "—";
-$("pendingTransactionsView").textContent = "$0.00";
-$("currentBalancePendingNote").textContent = "(includes $0.00 pending)";
-$("accountLabel").textContent = "No demo account has been assigned yet";
-$("toggleAccountNumberBtn").classList.add("hidden");
-$("copyAccountNumberBtn").classList.add("hidden");
-$("accountCardBalance").textContent = "—";
-$("accountDisplayName").textContent = "Primary Savings Account";
-$("accountApyLabel").textContent = "APY: 2.15%";
-$("apyModalRateLabel").textContent = "Current rate: APY 2.15%";
-renderLinkedAccountsList([]);
-return;
-}
-const ledgerBalance = Number(account.balance ?? 0);
-let pendingDebitTotal = 0;
-let pendingCreditTotal = 0;
-for (const tx of transactions) {
-const amount = Math.abs(Number(tx.amount) || 0);
-const type = String(tx.transaction_type || "").trim().toLowerCase();
-const status = String(tx.status || "").trim().toLowerCase();
-if (status === "declined" || status === "reversed") continue;
-if (status === "pending") {
-if (type === "debit") pendingDebitTotal += amount;
-else if (type === "credit") pendingCreditTotal += amount;
-}
-}
-const totalPending = pendingDebitTotal + pendingCreditTotal;
-const availableBalance = Math.max(0, ledgerBalance - pendingDebitTotal);
-const currentBalance = ledgerBalance;
-$("availableBalanceView").textContent = money(availableBalance);
-$("customerBalance").textContent = money(currentBalance);
-$("pendingTransactionsView").textContent = money(totalPending);
-$("currentBalancePendingNote").textContent = `(includes ${money(totalPending)} pending)`;
-$("accountCardBalance").textContent = money(availableBalance);
-$("accountDisplayName").textContent = account.account_name || "Primary Savings Account";
-const apyVal = Number(account.apy ?? 2.15);
-const formattedApy = `${Number.isFinite(apyVal) ? apyVal.toFixed(2) : "2.15"}%`;
-$("accountApyLabel").textContent = `APY: ${formattedApy}`;
-$("apyModalRateLabel").textContent = `Current rate: APY ${formattedApy}`;
-renderLinkedAccountsList(customerAccountsList);
-renderAccountHolderLine();
-renderVirtualCardView();
-renderMoreProfileView();
+  activeCustomerAccount = account || null;
+  customerAccountsList = Array.isArray(accounts) && accounts.length ? accounts : (account ? [account] : []);
+  if (profile) currentProfile = profile;
+
+  if (!account) {
+    $("availableBalanceView").textContent = "—";
+    $("customerBalance").textContent = "—";
+    $("pendingTransactionsView").textContent = "$0.00";
+    $("currentBalancePendingNote").textContent = "(includes $0.00 pending)";
+    $("accountLabel").textContent = "No demo account has been assigned yet";
+    $("toggleAccountNumberBtn").classList.add("hidden");
+    $("copyAccountNumberBtn").classList.add("hidden");
+    $("accountCardBalance").textContent = "—";
+    $("accountDisplayName").textContent = "Primary Account";
+    $("accountApyLabel").textContent = "APY: 2.15%";
+    renderLinkedAccountsList([]);
+    return;
+  }
+
+  // Calculate combined total balance across all accounts
+  const totalLedgerBalance = customerAccountsList.reduce((sum, acc) => sum + Number(acc.balance ?? 0), 0);
+  
+  let pendingDebitTotal = 0;
+  let pendingCreditTotal = 0;
+  for (const tx of transactions) {
+    const amount = Math.abs(Number(tx.amount) || 0);
+    const type = String(tx.transaction_type || "").trim().toLowerCase();
+    const status = String(tx.status || "").trim().toLowerCase();
+    if (status === "declined" || status === "reversed") continue;
+    if (status === "pending") {
+      if (type === "debit") pendingDebitTotal += amount;
+      else if (type === "credit") pendingCreditTotal += amount;
+    }
+  }
+
+  const totalPending = pendingDebitTotal + pendingCreditTotal;
+  const availableBalance = Math.max(0, totalLedgerBalance - pendingDebitTotal);
+
+  // Set Top Hero Banner to Combined Portfolio Balance
+  $("availableBalanceView").textContent = money(availableBalance);
+  $("customerBalance").textContent = money(totalLedgerBalance);
+  $("pendingTransactionsView").textContent = money(totalPending);
+  $("currentBalancePendingNote").textContent = `(includes ${money(totalPending)} pending)`;
+
+  // Account Card details
+  $("accountType").textContent = customerAccountsList.length > 1 ? "Checking & Savings" : (account.account_type || "Savings");
+  $("accountCardBalance").textContent = money(account.balance);
+  $("accountDisplayName").textContent = account.account_name || `${account.account_type} Account`;
+  
+  const apyVal = Number(account.apy ?? 0.15);
+  const formattedApy = `${Number.isFinite(apyVal) ? apyVal.toFixed(2) : "0.15"}%`;
+  $("accountApyLabel").textContent = `APY: ${formattedApy}`;
+
+  renderLinkedAccountsList(customerAccountsList);
+  renderAccountHolderLine();
+  renderVirtualCardView();
+  renderMoreProfileView();
 }
 
 function renderCustomerTransactionsList() {
