@@ -1408,6 +1408,7 @@ return true;
 }
 
 function renderAdminCustomers() {
+populateAdminCustomerDropdown();  
 const query = String($("adminCustomerSearch").value || "").trim().toLowerCase();
 const matches = adminCustomerProfiles.filter(p => {
 const account = adminCustomerAccounts.find(a => a.user_id === p.id);
@@ -1424,6 +1425,73 @@ const nameBlock = isEditing
 : `<div class="customer-name">${safe(p.full_name)}</div>`;
 return `<div class="customer-item"><div>${nameBlock}<div class="customer-meta">${safe(p.email)} · ${safe(p.phone_number)}</div><div class="customer-meta">Account number: <strong>${safe(accountNumber)}</strong> · Routing: <strong>${safe(routingNumber)}</strong></div><div class="customer-meta">Registered ${safe(p.created_at ? new Date(p.created_at).toLocaleDateString() : "—")} · Approval: <span class="pill ${safe(p.approval_status)}">${safe(p.approval_status)}</span> · Access: <span class="pill ${safe(accessStatus)}">${safe(accessStatus)}</span></div></div><div class="toolbar"><button class="secondary" type="button" data-edit-name="${safe(p.id)}">Edit name</button><button class="secondary" type="button" data-customer-details="${safe(p.id)}">View details</button>${p.approval_status !== "approved" ? `<button class="primary" type="button" data-profile="${safe(p.id)}" data-status="approved">Approve</button>` : ""}${p.approval_status !== "rejected" ? `<button class="danger" type="button" data-profile="${safe(p.id)}" data-status="rejected">Reject</button>` : ""}${accessStatus !== "suspended" ? `<button class="secondary" type="button" data-access-profile="${safe(p.id)}" data-access-status="suspended">Suspend</button>` : ""}${accessStatus !== "deactivated" ? `<button class="danger" type="button" data-access-profile="${safe(p.id)}" data-access-status="deactivated">Deactivate</button>` : ""}${accessStatus !== "active" ? `<button class="primary" type="button" data-access-profile="${safe(p.id)}" data-access-status="active">Reactivate</button>` : ""}<button class="danger" type="button" data-delete-customer="${safe(p.id)}" data-customer-name="${safe(p.full_name || p.email || "this customer")}">Delete account</button></div></div>`;
 }).join("") : '<div class="empty">No matching customer records found.</div>';
+}
+  function populateAdminCustomerDropdown() {
+  const select = document.getElementById("adminNotifUserId");
+  if (!select || !adminCustomerProfiles) return;
+
+  const options = adminCustomerProfiles.map(p => 
+    `<option value="${p.id}">${safe(p.full_name || p.email || p.id)}</option>`
+  );
+  select.innerHTML = '<option value="">Select customer...</option>' + options.join("");
+}
+
+async function sendAdminNotification() {
+  const userId = document.getElementById("adminNotifUserId")?.value;
+  const title = document.getElementById("adminNotifTitle")?.value.trim();
+  const message = document.getElementById("adminNotifMessage")?.value.trim();
+  const statusEl = document.getElementById("adminCommStatus");
+
+  if (!userId || !title || !message) {
+    if (statusEl) statusEl.textContent = "Please select a customer and enter both a title and message.";
+    return;
+  }
+
+  try {
+    const { error } = await supabaseClient
+      .from("notifications")
+      .insert([{ user_id: userId, title, message, is_read: false }]);
+
+    if (error) throw error;
+
+    if (statusEl) statusEl.textContent = "Notification sent successfully!";
+    document.getElementById("adminNotifTitle").value = "";
+    document.getElementById("adminNotifMessage").value = "";
+  } catch (err) {
+    console.error("Error sending notification:", err);
+    if (statusEl) statusEl.textContent = "Failed to send notification: " + err.message;
+  }
+}
+
+async function postAdminAnnouncement() {
+  const title = document.getElementById("adminAnnTitle")?.value.trim();
+  const message = document.getElementById("adminAnnMessage")?.value.trim();
+  const expiresAtVal = document.getElementById("adminAnnExpiresAt")?.value;
+  const statusEl = document.getElementById("adminCommStatus");
+
+  if (!title || !message) {
+    if (statusEl) statusEl.textContent = "Please enter both an announcement title and message.";
+    return;
+  }
+
+  try {
+    const payload = { title, message, is_active: true };
+    if (expiresAtVal) payload.expires_at = new Date(expiresAtVal).toISOString();
+
+    const { error } = await supabaseClient
+      .from("announcements")
+      .insert([payload]);
+
+    if (error) throw error;
+
+    if (statusEl) statusEl.textContent = "Announcement published successfully!";
+    document.getElementById("adminAnnTitle").value = "";
+    document.getElementById("adminAnnMessage").value = "";
+    document.getElementById("adminAnnExpiresAt").value = "";
+  } catch (err) {
+    console.error("Error publishing announcement:", err);
+    if (statusEl) statusEl.textContent = "Failed to publish announcement: " + err.message;
+  }
 }
 
 async function deleteAdminCustomer(userId, customerLabel = "this customer") {
