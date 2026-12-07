@@ -127,10 +127,10 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .inline-edit-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .inline-edit-box input{border:1px solid #dce3ec;border-radius:8px;padding:7px 10px;min-width:200px}
 
-/* Target Customer Internet Banking Preview (#customerView) */
+/* Customer Internet Banking Preview (#customerView) */
 .hb-mobile-preview-wrap{display:flex;justify-content:center;padding:6px 0 10px}
 .hb-phone-frame{width:100%;max-width:420px;background:#f7f8fa;border:1px solid #dce2ea;border-radius:36px;box-shadow:0 22px 54px rgba(16,35,63,.14);overflow:hidden}
-.hb-phone-body{padding:18px 16px 14px}
+.hb-phone-body{padding:18px 16px 16px}
 .hb-cib-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.06em;color:#0b2447;text-transform:uppercase;margin-bottom:8px}
 .hb-cib-monogram{font-size:20px;font-weight:900;font-style:italic;letter-spacing:-.08em;color:#0b2447;line-height:1}
 .hb-cib-greeting{font-size:27px;font-weight:800;letter-spacing:-.03em;color:#0f172a;line-height:1.15;margin:0}
@@ -161,12 +161,19 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-cib-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:15px 16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
 .hb-cib-card-eyebrow{font-size:11px;color:#64748b}
 .hb-cib-acct-type{font-size:21px;font-weight:800;color:#0f172a;margin:2px 0 10px}
-.hb-cib-acct-pill{background:#f3f4f6;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:600;color:#1e293b;display:flex;align-items:center;gap:7px;margin-bottom:12px}
+.hb-cib-acct-pill{background:#f3f4f6;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:600;color:#1e293b;display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:10px}
+.hb-cib-acct-pill-left{display:flex;align-items:center;gap:7px;min-width:0}
 .hb-cib-acct-bal{font-size:22px;font-weight:800;color:#0f172a;line-height:1.2;font-variant-numeric:tabular-nums}
-.hb-cib-apy{font-size:11px;color:#64748b;margin-top:2px;display:flex;align-items:center;gap:4px}
-.hb-cib-tx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hb-cib-acct-sublist{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #edf2f7}
+.hb-cib-acct-subrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px}
+.hb-cib-acct-subname{font-weight:700;color:#1e293b}
+.hb-cib-acct-submeta{font-size:11px;color:#64748b}
+.hb-cib-acct-subbal{font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb-cib-apy{font-size:11px;color:#64748b;margin-top:4px;display:flex;align-items:center;gap:4px}
+.hb-cib-tx-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 .hb-cib-tx-title{font-size:15px;font-weight:800;color:#0f172a;margin:0}
-.hb-cib-view-all{background:none;border:0;padding:0;font-size:12px;font-weight:600;color:#2563eb}
+.hb-cib-view-all{background:none;border:0;padding:4px 6px;border-radius:6px;font-size:12px;font-weight:600;color:#2563eb;flex-shrink:0}
+.hb-cib-view-all:hover{background:#eff6ff}
 .hb-cib-tx-list{display:flex;flex-direction:column;gap:12px}
 .hb-cib-tx-row{display:flex;align-items:center;gap:11px;padding:6px;margin:-6px;border-radius:10px;cursor:pointer;transition:background .15s ease}
 .hb-cib-tx-row:hover{background:#f3f6fa}
@@ -334,14 +341,17 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 <div class="hb-cib-card-eyebrow">Account type</div>
 <div class="hb-cib-acct-type" id="accountType">Savings</div>
 <div class="hb-cib-acct-pill">
+<div class="hb-cib-acct-pill-left">
 <span aria-hidden="true">🏦</span>
 <span id="accountDisplayName">Primary Savings Account</span>
+</div>
 </div>
 <div class="hb-cib-acct-bal" id="accountCardBalance">$0.00</div>
 <div class="hb-cib-apy" id="accountApyText">
 <span id="accountApyLabel">APY: 2.15%</span>
 <button type="button" class="hb-cib-apy-info-btn" id="apyInfoBtn" aria-label="Learn how APY works">ⓘ</button>
 </div>
+<div class="hb-cib-acct-sublist hidden" id="linkedAccountsList" aria-label="Linked accounts summary"></div>
 <span class="hidden" id="customerStatus">Approved</span>
 </section>
 
@@ -668,7 +678,7 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 </div>
 </main>
 
-<footer class="footer">Advanced security features and 24/7 monitoring to protect your accounts and personal information..</footer>
+<footer class="footer">Advanced security features and 24/7 monitoring to protect your accounts and personal information.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -688,6 +698,7 @@ let allCustomerTransactions = [];
 let showingAllTransactions = false;
 let isRoutingUser = false;
 let activeCustomerAccount = null;
+let customerAccountsList = [];
 let accountNumberRevealed = false;
 let virtualCardDetailsRevealed = false;
 let virtualCardFrozen = false;
@@ -895,6 +906,23 @@ $("toggleAccountNumberBtn").textContent = accountNumberRevealed ? "Hide" : "Show
 $("toggleAccountNumberBtn").setAttribute("aria-pressed", String(accountNumberRevealed));
 }
 
+function renderLinkedAccountsList(accounts = []) {
+const listEl = $("linkedAccountsList");
+if (!listEl) return;
+if (!Array.isArray(accounts) || accounts.length <= 1) {
+listEl.classList.add("hidden");
+listEl.innerHTML = "";
+return;
+}
+listEl.classList.remove("hidden");
+listEl.innerHTML = accounts.map(acc => {
+const name = acc.account_name || acc.account_type || "Account";
+const type = acc.account_type || "Account";
+const bal = money(Number(acc.balance ?? 0));
+return `<div class="hb-cib-acct-subrow"><div><div class="hb-cib-acct-subname">${safe(name)}</div><div class="hb-cib-acct-submeta">${safe(type)}</div></div><div class="hb-cib-acct-subbal">${safe(bal)}</div></div>`;
+}).join("");
+}
+
 function renderVirtualCardView() {
 const holderName = currentProfile?.full_name || "Account Holder";
 const rawAcct = String(activeCustomerAccount?.account_number || "").replace(/\D+/g, "");
@@ -1012,6 +1040,7 @@ await supabaseClient.auth.signOut();
 currentProfile = null;
 currentIsAdmin = false;
 activeCustomerAccount = null;
+customerAccountsList = [];
 accountNumberRevealed = false;
 virtualCardDetailsRevealed = false;
 virtualCardFrozen = false;
@@ -1090,8 +1119,9 @@ isRoutingUser = false;
 }
 }
 
-function renderCustomerBalanceCard(account, transactions = [], profile = null) {
+function renderCustomerBalanceCard(account, transactions = [], profile = null, accounts = []) {
 activeCustomerAccount = account || null;
+customerAccountsList = Array.isArray(accounts) && accounts.length ? accounts : (account ? [account] : []);
 if (profile) currentProfile = profile;
 if (!account) {
 $("availableBalanceView").textContent = "—";
@@ -1105,6 +1135,7 @@ $("accountCardBalance").textContent = "—";
 $("accountDisplayName").textContent = "Primary Savings Account";
 $("accountApyLabel").textContent = "APY: 2.15%";
 $("apyModalRateLabel").textContent = "Current rate: APY 2.15%";
+renderLinkedAccountsList([]);
 return;
 }
 const ledgerBalance = Number(account.balance ?? 0);
@@ -1133,6 +1164,7 @@ const apyVal = Number(account.apy ?? 2.15);
 const formattedApy = `${Number.isFinite(apyVal) ? apyVal.toFixed(2) : "2.15"}%`;
 $("accountApyLabel").textContent = `APY: ${formattedApy}`;
 $("apyModalRateLabel").textContent = `Current rate: APY ${formattedApy}`;
+renderLinkedAccountsList(customerAccountsList);
 renderAccountHolderLine();
 renderVirtualCardView();
 renderMoreProfileView();
@@ -1188,7 +1220,7 @@ const { data: tx, error: txError } = await supabaseClient
 .order("id", { ascending: false })
 .limit(50);
 if (txError) throw txError;
-renderCustomerBalanceCard(account, tx || [], currentProfile);
+renderCustomerBalanceCard(account, tx || [], currentProfile, accounts || []);
 allCustomerTransactions = tx || [];
 showingAllTransactions = false;
 renderCustomerTransactionsList();
@@ -1943,19 +1975,5 @@ showMessage("authMessage", "Unable to connect. Please refresh and try again.", "
 }
 })();
 </script>
-
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b01c75f1e4d633ce281270c/1k7vf5jli';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
 </body>
 </html>
