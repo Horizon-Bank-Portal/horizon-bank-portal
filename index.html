@@ -519,7 +519,38 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 <input class="admin-search" id="adminCustomerSearch" type="search" placeholder="Search name, email, or account number" aria-label="Search customers">
 <div id="adminCustomers"><div class="empty">Loading customer profiles…</div></div>
 </div>
+<div class="card section">
+        <div class="section-title">
+          <h2>Customer notifications &amp; announcements</h2>
+          <span class="muted small">Admin communications</span>
+        </div>
 
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+          <div>
+            <h3 style="margin:0 0 8px;font-size:14px;">Send direct notification</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <select id="adminNotifUserId">
+                <option value="">Select customer...</option>
+              </select>
+              <input id="adminNotifTitle" type="text" placeholder="Notification title">
+              <input id="adminNotifMessage" type="text" placeholder="Notification message">
+              <button type="button" onclick="sendAdminNotification()">Send notification</button>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px;font-size:14px;">Post site-wide announcement</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <input id="adminAnnTitle" type="text" placeholder="Announcement title">
+              <input id="adminAnnMessage" type="text" placeholder="Announcement message">
+              <input id="adminAnnExpiresAt" type="datetime-local" title="Optional expiration date/time">
+              <button type="button" onclick="postAdminAnnouncement()">Publish announcement</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="adminCommStatus" class="muted small" style="margin-top:10px;"></div>
+      </div>
 <div class="card section">
 <div class="section-title"><h2>Account records</h2></div>
 <div class="table-wrap">
