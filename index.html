@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Horizon Bank customer portal preview.">
 <style>
-  ::-webkit-scrollbar {
-    display: none;
-  }
-  html, body {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
+::-webkit-scrollbar {
+display: none;
+}
+html, body {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
 :root{--navy:#10233f;--navy2:#18385f;--blue:#285da8;--gold:#c8a45d;--paper:#f4f6fa;--ink:#17263b;--muted:#718096;--line:#e4e9f0;--white:#fff;--green:#18794e;--red:#b53b42;--amber:#946719;--shadow:0 16px 44px rgba(16,35,63,.09)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -179,20 +179,59 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-cib-acct-submeta{font-size:11px;color:#64748b}
 .hb-cib-acct-subbal{font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hb-cib-apy{font-size:11px;color:#64748b;margin-top:4px;display:flex;align-items:center;gap:4px}
-.hb-cib-tx-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-.hb-cib-tx-title{font-size:15px;font-weight:800;color:#0f172a;margin:0}
-.hb-cib-view-all{background:none;border:0;padding:4px 6px;border-radius:6px;font-size:12px;font-weight:600;color:#2563eb;flex-shrink:0}
-.hb-cib-view-all:hover{background:#eff6ff}
-.hb-cib-tx-list{display:flex;flex-direction:column;gap:12px}
-.hb-cib-tx-row{display:flex;align-items:center;gap:11px;padding:6px;margin:-6px;border-radius:10px;cursor:pointer;transition:background .15s ease}
-.hb-cib-tx-row:hover{background:#f3f6fa}
+
+/* Upgraded Transaction History Ledger */
+.hb-tx-ledger-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
+.hb-tx-ledger-banner{background:linear-gradient(145deg,#0c284d 0%,#14396b 100%);color:#fff;padding:13px 15px 12px}
+.hb-tx-ledger-banner-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.hb-tx-ledger-acct{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.92);letter-spacing:.01em}
+.hb-tx-ledger-avail-wrap{text-align:right}
+.hb-tx-ledger-avail-lbl{font-size:10px;color:rgba(255,255,255,.72);display:block;line-height:1.1}
+.hb-tx-ledger-avail-num{font-size:16px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hb-tx-ledger-banner-sub{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14);font-size:10.5px;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+.hb-tx-ledger-body{padding:14px 15px 15px}
+.hb-cib-tx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.hb-cib-tx-title{font-size:15px;font-weight:800;color:#0f172a;margin:0;line-height:1.2}
+.hb-cib-tx-subtitle{font-size:11px;color:#64748b;margin-top:2px;font-weight:600}
+.hb-cib-tx-controls{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.hb-cib-tx-search-wrap{position:relative}
+.hb-cib-tx-search-ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none}
+.hb-cib-tx-search{width:100%;border:1px solid #dbe2ec;border-radius:9px;padding:7px 10px 7px 29px;font-size:12px;background:#f8fafc;color:#0f172a;outline:none;transition:border-color .15s ease,background .15s ease}
+.hb-cib-tx-search:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 2px rgba(40,93,168,.15)}
+.hb-cib-tx-pills{display:flex;flex-wrap:wrap;gap:5px}
+.hb-cib-filter-pill{border:1px solid #e2e8f0;background:#f8fafc;color:#475569;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:700;transition:all .14s ease}
+.hb-cib-filter-pill:hover{border-color:#94a3b8;color:#0f172a;background:#fff}
+.hb-cib-filter-pill.active{background:#0c284d;color:#fff;border-color:#0c284d}
+.hb-cib-tx-group{margin-top:12px}
+.hb-cib-tx-group:first-child{margin-top:0}
+.hb-cib-tx-group-label{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#64748b;padding:0 0 5px;border-bottom:1px solid #eef2f6;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.hb-cib-view-all{background:none;border:0;padding:3px 6px;border-radius:6px;font-size:12px;font-weight:700;color:#0c284d;flex-shrink:0}
+.hb-cib-view-all:hover{background:#eff6ff;color:#2563eb}
+.hb-cib-tx-list{display:flex;flex-direction:column;gap:4px}
+.hb-cib-tx-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 6px;border-radius:10px;border-bottom:1px solid #f1f5f9;cursor:pointer;transition:background .15s ease}
+.hb-cib-tx-row:last-child{border-bottom:none}
+.hb-cib-tx-row:hover{background:#f8fafc}
 .hb-cib-tx-row:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.hb-cib-tx-badge{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;flex-shrink:0}
-.hb-cib-tx-badge.credit{background:#dcfce7;color:#15803d}
-.hb-cib-tx-badge.debit{background:#fee2e2;color:#b91c1c}
-.hb-cib-tx-amt{font-size:13px;font-weight:800;color:#0f172a;line-height:1.2;font-variant-numeric:tabular-nums;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.hb-cib-tx-desc{font-size:11px;color:#64748b}
-.hb-cib-tx-time{font-size:11px;color:#64748b;margin-top:1px}
+.hb-cib-tx-row-main{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.hb-cib-tx-badge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0;border:1px solid transparent}
+.hb-cib-tx-badge.credit{background:#ecfdf5;color:#15803d;border-color:#bbf7d0}
+.hb-cib-tx-badge.debit{background:#f8fafc;color:#334155;border-color:#cbd5e1}
+.hb-cib-tx-badge.declined{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.hb-cib-tx-badge.pending{background:#fffbeb;color:#b45309;border-color:#fde68a}
+.hb-cib-tx-info{min-width:0;flex:1}
+.hb-cib-tx-desc{font-size:12.5px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.hb-cib-tx-time{font-size:10.5px;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-cib-tx-right{text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.hb-cib-tx-amt{font-size:12.5px;font-weight:800;color:#0f172a;line-height:1.2;font-variant-numeric:tabular-nums}
+.hb-cib-tx-amt.credit-amt{color:#15803d}
+.hb-cib-tx-amt.declined-amt{color:#64748b;text-decoration:line-through}
+.hb-tx-status-chip{display:inline-flex;align-items:center;border-radius:999px;padding:1.5px 7px;font-size:9.5px;font-weight:750;letter-spacing:.01em;text-transform:capitalize}
+.hb-tx-status-chip.completed,.hb-tx-status-chip.successful,.hb-tx-status-chip.approved{background:#dcfce7;color:#15803d}
+.hb-tx-status-chip.pending{background:#fef3c7;color:#b45309}
+.hb-tx-status-chip.declined,.hb-tx-status-chip.rejected,.hb-tx-status-chip.failed,.hb-tx-status-chip.reversed{background:#fee2e2;color:#b91c1c}
+.hb-cib-tx-chevron{font-size:14px;color:#94a3b8;flex-shrink:0;margin-left:2px}
+.hb-admin-tx-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.hb-admin-tx-search{flex:1 1 240px;max-width:360px;border:1px solid #dce3ec;border-radius:10px;padding:9px 12px;font-size:13px;background:#fff}
 .hb-virtual-card{background:linear-gradient(135deg,#0c284d 0%,#1d4777 60%,#285da8 100%);color:#fff;border-radius:16px;padding:18px;box-shadow:0 12px 26px rgba(12,40,77,.22);position:relative;overflow:hidden}
 .hb-virtual-card.frozen{filter:grayscale(.45);opacity:.82}
 .hb-virtual-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.86)}
@@ -290,29 +329,29 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 </section>
 
 <section id="customerView" class="hidden">
-  <div id="announcement-banner" class="hidden" style="max-width:420px;margin:10px auto 0;padding:10px 14px;border-radius:12px;background:#eef6ff;border:1px solid #b6d4fe;color:#084298;font-size:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-    <div>
-      <strong id="announcement-title"></strong>: <span id="announcement-message"></span>
-    </div>
-    <button type="button" onclick="dismissBanner()" style="background:none;border:none;font-size:14px;line-height:1;cursor:pointer;color:inherit;">✕</button>
-  </div>
+<div id="announcement-banner" class="hidden" style="max-width:420px;margin:10px auto 0;padding:10px 14px;border-radius:12px;background:#eef6ff;border:1px solid #b6d4fe;color:#084298;font-size:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+<div>
+<strong id="announcement-title"></strong>: <span id="announcement-message"></span>
+</div>
+<button type="button" onclick="dismissBanner()" style="background:none;border:none;font-size:14px;line-height:1;cursor:pointer;color:inherit;">✕</button>
+</div>
 
-  <div id="customer-notif-bar" style="max-width:420px;margin:8px auto 0;padding:0 4px;display:flex;justify-content:flex-end;position:relative;">
-    <button type="button" id="notifBellBtn" onclick="toggleNotifDrawer()" style="background:#fff;border:1px solid #dce2ea;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
-      <span>🔔 Alerts</span>
-      <span id="notif-badge" class="hidden" style="background:#dc2626;color:#fff;border-radius:999px;padding:1px 6px;font-size:11px;">0</span>
-    </button>
+<div id="customer-notif-bar" style="max-width:420px;margin:8px auto 0;padding:0 4px;display:flex;justify-content:flex-end;position:relative;">
+<button type="button" id="notifBellBtn" onclick="toggleNotifDrawer()" style="background:#fff;border:1px solid #dce2ea;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+<span>🔔 Alerts</span>
+<span id="notif-badge" class="hidden" style="background:#dc2626;color:#fff;border-radius:999px;padding:1px 6px;font-size:11px;">0</span>
+</button>
 
-    <div id="notifDrawer" class="hidden" style="position:absolute;top:38px;right:4px;width:300px;max-height:320px;overflow-y:auto;background:#fff;border:1px solid #dce2ea;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.12);z-index:50;padding:10px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;border-bottom:1px solid #eef2f6;margin-bottom:6px;">
-        <strong style="font-size:12px;">Notifications</strong>
-        <button type="button" onclick="markAllNotificationsRead()" style="background:none;border:none;color:#0c284d;font-size:11px;font-weight:600;cursor:pointer;">Mark all read</button>
-      </div>
-      <div id="notif-items-container" style="font-size:12px;color:#64748b;">
-        No notifications yet.
-      </div>
-    </div>
-  </div>
+<div id="notifDrawer" class="hidden" style="position:absolute;top:38px;right:4px;width:300px;max-height:320px;overflow-y:auto;background:#fff;border:1px solid #dce2ea;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.12);z-index:50;padding:10px;">
+<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;border-bottom:1px solid #eef2f6;margin-bottom:6px;">
+<strong style="font-size:12px;">Notifications</strong>
+<button type="button" onclick="markAllNotificationsRead()" style="background:none;border:none;color:#0c284d;font-size:11px;font-weight:600;cursor:pointer;">Mark all read</button>
+</div>
+<div id="notif-items-container" style="font-size:12px;color:#64748b;">
+No notifications yet.
+</div>
+</div>
+</div>
 <div class="hb-mobile-preview-wrap">
 <div class="hb-phone-frame">
 <div class="hb-phone-body">
@@ -387,13 +426,51 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 <span class="hidden" id="customerStatus">Approved</span>
 </section>
 
-<section class="hb-cib-card">
+<section class="hb-tx-ledger-card" id="transactionsSectionCard">
+<div class="hb-tx-ledger-banner">
+<div class="hb-tx-ledger-banner-top">
+<span class="hb-tx-ledger-acct" id="txBannerAcctLabel">Savings •••• 4209</span>
+<div class="hb-tx-ledger-avail-wrap">
+<span class="hb-tx-ledger-avail-lbl">Available Balance</span>
+<span class="hb-tx-ledger-avail-num" id="txBannerAvailBal">$0.00</span>
+</div>
+</div>
+<div class="hb-tx-ledger-banner-sub">
+<span id="txBannerCurrentBal">Current: $0.00</span>
+<span id="txBannerPendingBal">Pending: $0.00</span>
+</div>
+</div>
+<div class="hb-tx-ledger-body">
+<div class="hb-cib-tx-controls" id="txFilterControls">
+<div class="hb-cib-tx-search-wrap">
+<span class="hb-cib-tx-search-ico" aria-hidden="true">🔍</span>
+<input
+type="search"
+class="hb-cib-tx-search"
+id="customerTxSearch"
+placeholder="Search transactions, ref, or recipient..."
+aria-label="Search transactions"
+>
+</div>
+<div class="hb-cib-tx-pills" role="group" aria-label="Filter transactions by status">
+<button type="button" class="hb-cib-filter-pill active" data-tx-filter="all">All</button>
+<button type="button" class="hb-cib-filter-pill" data-tx-filter="completed">Completed</button>
+<button type="button" class="hb-cib-filter-pill" data-tx-filter="pending">Pending</button>
+<button type="button" class="hb-cib-filter-pill" data-tx-filter="declined">Declined</button>
+<button type="button" class="hb-cib-filter-pill" data-tx-filter="credit">Credits</button>
+<button type="button" class="hb-cib-filter-pill" data-tx-filter="debit">Debits</button>
+</div>
+</div>
 <div class="hb-cib-tx-head">
-<h2 class="hb-cib-tx-title">Recent Transactions</h2>
+<div>
+<h2 class="hb-cib-tx-title" id="transactionsSectionTitle">Transaction History</h2>
+<div class="hb-cib-tx-subtitle" id="txCountSubtitle">0 transactions</div>
+</div>
 <button class="hb-cib-view-all" id="viewAllTransactionsBtn" type="button">View All</button>
 </div>
 <div class="hb-cib-tx-list" id="customerTransactions">
 <div class="empty">Loading account activity…</div>
+</div>
 </div>
 </section>
 
@@ -529,37 +606,37 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 <div id="adminCustomers"><div class="empty">Loading customer profiles…</div></div>
 </div>
 <div class="card section">
-        <div class="section-title">
-          <h2>Customer notifications &amp; announcements</h2>
-          <span class="muted small">Admin communications</span>
-        </div>
+<div class="section-title">
+<h2>Customer notifications &amp; announcements</h2>
+<span class="muted small">Admin communications</span>
+</div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
-          <div>
-            <h3 style="margin:0 0 8px;font-size:14px;">Send direct notification</h3>
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <select id="adminNotifUserId">
-                <option value="">Select customer...</option>
-              </select>
-              <input id="adminNotifTitle" type="text" placeholder="Notification title">
-              <input id="adminNotifMessage" type="text" placeholder="Notification message">
-              <button type="button" onclick="sendAdminNotification()">Send notification</button>
-            </div>
-          </div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+<div>
+<h3 style="margin:0 0 8px;font-size:14px;">Send direct notification</h3>
+<div style="display:flex;flex-direction:column;gap:8px;">
+<select id="adminNotifUserId">
+<option value="">Select customer...</option>
+</select>
+<input id="adminNotifTitle" type="text" placeholder="Notification title">
+<input id="adminNotifMessage" type="text" placeholder="Notification message">
+<button type="button" onclick="sendAdminNotification()">Send notification</button>
+</div>
+</div>
 
-          <div>
-            <h3 style="margin:0 0 8px;font-size:14px;">Post site-wide announcement</h3>
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <input id="adminAnnTitle" type="text" placeholder="Announcement title">
-              <input id="adminAnnMessage" type="text" placeholder="Announcement message">
-              <input id="adminAnnExpiresAt" type="datetime-local" title="Optional expiration date/time">
-              <button type="button" onclick="postAdminAnnouncement()">Publish announcement</button>
-            </div>
-          </div>
-        </div>
+<div>
+<h3 style="margin:0 0 8px;font-size:14px;">Post site-wide announcement</h3>
+<div style="display:flex;flex-direction:column;gap:8px;">
+<input id="adminAnnTitle" type="text" placeholder="Announcement title">
+<input id="adminAnnMessage" type="text" placeholder="Announcement message">
+<input id="adminAnnExpiresAt" type="datetime-local" title="Optional expiration date/time">
+<button type="button" onclick="postAdminAnnouncement()">Publish announcement</button>
+</div>
+</div>
+</div>
 
-        <div id="adminCommStatus" class="muted small" style="margin-top:10px;"></div>
-      </div>
+<div id="adminCommStatus" class="muted small" style="margin-top:10px;"></div>
+</div>
 <div class="card section">
 <div class="section-title"><h2>Account records</h2></div>
 <div class="table-wrap">
@@ -605,7 +682,18 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 </div>
 
 <div class="card section">
-<div class="section-title"><h2>Recent illustrative transactions</h2></div>
+<div class="section-title"><h2>Recent illustrative transactions</h2><span class="muted small">Filter and review activity</span></div>
+<div class="hb-admin-tx-toolbar">
+<input type="search" id="adminTxSearch" class="hb-admin-tx-search" placeholder="Search description, recipient, or customer ID" aria-label="Search admin transactions">
+<select id="adminTxStatusFilter" aria-label="Filter admin transactions by status" style="border:1px solid #dce3ec;border-radius:10px;padding:9px 12px;font-size:13px;background:#fff">
+<option value="all">All statuses</option>
+<option value="pending">Pending</option>
+<option value="successful">Successful</option>
+<option value="completed">Completed</option>
+<option value="declined">Declined</option>
+<option value="reversed">Reversed</option>
+</select>
+</div>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Date &amp; time</th><th>Customer ID</th><th>Description</th><th>Recipient account name</th><th>Recipient account number</th><th>Type</th><th>Amount</th><th>Status</th><th>Review</th></tr></thead>
@@ -759,6 +847,9 @@ let adjustmentMode = "credit";
 let editingCustomerId = null;
 let allCustomerTransactions = [];
 let showingAllTransactions = false;
+let customerTxFilter = "all";
+let customerTxSearch = "";
+let adminTransactionsCache = [];
 let isRoutingUser = false;
 let activeCustomerAccount = null;
 let customerAccountsList = [];
@@ -781,6 +872,20 @@ if (Number.isNaN(parsed.getTime())) return String(value);
 const datePart = parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 const timePart = parsed.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 return `${datePart} • ${timePart}`;
+};
+
+const formatTxGroupDate = (value) => {
+if (!value) return "EARLIER ACTIVITY";
+const parsed = new Date(value);
+if (Number.isNaN(parsed.getTime())) return "ACTIVITY";
+const now = new Date();
+const todayKey = now.toDateString();
+const yesterday = new Date(now);
+yesterday.setDate(now.getDate() - 1);
+const fullDate = parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toUpperCase();
+if (parsed.toDateString() === todayKey) return `TODAY — ${fullDate}`;
+if (parsed.toDateString() === yesterday.toDateString()) return `YESTERDAY — ${fullDate}`;
+return parsed.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }).toUpperCase();
 };
 
 const getTimeOfDayGreeting = (value = new Date()) => {
@@ -869,13 +974,21 @@ const formatTxLabel = (value, status = "") => {
 const raw = String(value ?? "").trim();
 const normalizedStatus = String(status ?? "").trim().toLowerCase();
 let label = raw || "Account activity";
-if (/^(illustrative )?transfer request$/i.test(raw)) label = "Transfer request";
-else if (/^reversal( of illustrative( demo)? transfer)?$/i.test(raw)) label = "Reversal";
+if (/^(illustrative )?transfer request$/i.test(raw)) label = "Transfer Request";
+else if (/^reversal( of illustrative( demo)? transfer)?$/i.test(raw)) label = "Transfer Reversal";
 else if (!raw && normalizedStatus === "reversed") label = "Reversal";
-if (normalizedStatus === "declined" && !/declined/i.test(label)) {
-return `${label} · Declined`;
-}
 return label;
+};
+
+const getTxChannelLabel = (tx) => {
+const desc = String(tx?.description || "").toLowerCase();
+const type = String(tx?.transaction_type || "").toLowerCase();
+if (desc.includes("wire")) return "Outgoing Wire";
+if (desc.includes("bill")) return "Bill Payment";
+if (desc.includes("check")) return "Mobile Check Deposit";
+if (desc.includes("reversal")) return "Account Credit";
+if (desc.includes("transfer")) return "Outgoing Transfer";
+return type === "credit" ? "Direct Deposit" : "Account Debit";
 };
 
 const getTxReference = (tx) => {
@@ -1183,194 +1296,292 @@ isRoutingUser = false;
 }
 
 function renderCustomerBalanceCard(account, transactions = [], profile = null, accounts = []) {
-  activeCustomerAccount = account || null;
-  customerAccountsList = Array.isArray(accounts) && accounts.length ? accounts : (account ? [account] : []);
-  if (profile) currentProfile = profile;
+activeCustomerAccount = account || null;
+customerAccountsList = Array.isArray(accounts) && accounts.length ? accounts : (account ? [account] : []);
+if (profile) currentProfile = profile;
 
-  if (!account) {
-    $("availableBalanceView").textContent = "—";
-    $("customerBalance").textContent = "—";
-    $("pendingTransactionsView").textContent = "$0.00";
-    $("currentBalancePendingNote").textContent = "(includes $0.00 pending)";
-    $("accountLabel").textContent = "No demo account has been assigned yet";
-    $("toggleAccountNumberBtn").classList.add("hidden");
-    $("copyAccountNumberBtn").classList.add("hidden");
-    $("accountCardBalance").textContent = "—";
-    $("accountDisplayName").textContent = "Primary Account";
-    $("accountApyLabel").textContent = "APY: 2.15%";
-    renderLinkedAccountsList([]);
-    return;
-  }
+if (!account) {
+$("availableBalanceView").textContent = "—";
+$("customerBalance").textContent = "—";
+$("pendingTransactionsView").textContent = "$0.00";
+$("currentBalancePendingNote").textContent = "(includes $0.00 pending)";
+$("accountLabel").textContent = "No demo account has been assigned yet";
+$("toggleAccountNumberBtn").classList.add("hidden");
+$("copyAccountNumberBtn").classList.add("hidden");
+$("accountCardBalance").textContent = "—";
+$("accountDisplayName").textContent = "Primary Account";
+$("accountApyLabel").textContent = "APY: 2.15%";
+if ($("txBannerAcctLabel")) $("txBannerAcctLabel").textContent = "Primary Account";
+if ($("txBannerAvailBal")) $("txBannerAvailBal").textContent = "—";
+if ($("txBannerCurrentBal")) $("txBannerCurrentBal").textContent = "Current: —";
+if ($("txBannerPendingBal")) $("txBannerPendingBal").textContent = "Pending: $0.00";
+renderLinkedAccountsList([]);
+return;
+}
 
-  // Calculate combined total balance across all accounts
-  const totalLedgerBalance = customerAccountsList.reduce((sum, acc) => sum + Number(acc.balance ?? 0), 0);
-  
-  let pendingDebitTotal = 0;
-  let pendingCreditTotal = 0;
-  for (const tx of transactions) {
-    const amount = Math.abs(Number(tx.amount) || 0);
-    const type = String(tx.transaction_type || "").trim().toLowerCase();
-    const status = String(tx.status || "").trim().toLowerCase();
-    if (status === "declined" || status === "reversed") continue;
-    if (status === "pending") {
-      if (type === "debit") pendingDebitTotal += amount;
-      else if (type === "credit") pendingCreditTotal += amount;
-    }
-  }
+const totalLedgerBalance = customerAccountsList.reduce((sum, acc) => sum + Number(acc.balance ?? 0), 0);
 
-  const totalPending = pendingDebitTotal + pendingCreditTotal;
-  const availableBalance = Math.max(0, totalLedgerBalance - pendingDebitTotal);
+let pendingDebitTotal = 0;
+let pendingCreditTotal = 0;
+for (const tx of transactions) {
+const amount = Math.abs(Number(tx.amount) || 0);
+const type = String(tx.transaction_type || "").trim().toLowerCase();
+const status = String(tx.status || "").trim().toLowerCase();
+if (status === "declined" || status === "reversed") continue;
+if (status === "pending") {
+if (type === "debit") pendingDebitTotal += amount;
+else if (type === "credit") pendingCreditTotal += amount;
+}
+}
 
-  // Set Top Hero Banner to Combined Portfolio Balance
-  $("availableBalanceView").textContent = money(availableBalance);
-  $("customerBalance").textContent = money(totalLedgerBalance);
-  $("pendingTransactionsView").textContent = money(totalPending);
-  $("currentBalancePendingNote").textContent = `(includes ${money(totalPending)} pending)`;
+const totalPending = pendingDebitTotal + pendingCreditTotal;
+const availableBalance = Math.max(0, totalLedgerBalance - pendingDebitTotal);
 
-  // Account Card details
-  $("accountType").textContent = customerAccountsList.length > 1 ? "Checking & Savings" : (account.account_type || "Savings");
-  $("accountCardBalance").textContent = money(account.balance);
-  $("accountDisplayName").textContent = account.account_name || `${account.account_type} Account`;
-  
-  const apyVal = Number(account.apy ?? 0.15);
-  const formattedApy = `${Number.isFinite(apyVal) ? apyVal.toFixed(2) : "0.15"}%`;
-  $("accountApyLabel").textContent = `APY: ${formattedApy}`;
+$("availableBalanceView").textContent = money(availableBalance);
+$("customerBalance").textContent = money(totalLedgerBalance);
+$("pendingTransactionsView").textContent = money(totalPending);
+$("currentBalancePendingNote").textContent = `(includes ${money(totalPending)} pending)`;
 
-  renderLinkedAccountsList(customerAccountsList);
-  renderAccountHolderLine();
-  renderVirtualCardView();
-  renderMoreProfileView();
+const rawAcct = String(account.account_number || "").replace(/\s+/g, "");
+const last4 = rawAcct.slice(-4) || "4209";
+const acctTypeLabel = account.account_type || "Savings";
+if ($("txBannerAcctLabel")) $("txBannerAcctLabel").textContent = `${acctTypeLabel} •••• ${last4}`;
+if ($("txBannerAvailBal")) $("txBannerAvailBal").textContent = money(availableBalance);
+if ($("txBannerCurrentBal")) $("txBannerCurrentBal").textContent = `Current: ${money(totalLedgerBalance)}`;
+if ($("txBannerPendingBal")) $("txBannerPendingBal").textContent = `Pending: ${money(totalPending)}`;
+
+$("accountType").textContent = customerAccountsList.length > 1 ? "Checking & Savings" : acctTypeLabel;
+$("accountCardBalance").textContent = money(account.balance);
+$("accountDisplayName").textContent = account.account_name || `${acctTypeLabel} Account`;
+
+const apyVal = Number(account.apy ?? 0.15);
+const formattedApy = `${Number.isFinite(apyVal) ? apyVal.toFixed(2) : "0.15"}%`;
+$("accountApyLabel").textContent = `APY: ${formattedApy}`;
+
+renderLinkedAccountsList(customerAccountsList);
+renderAccountHolderLine();
+renderVirtualCardView();
+renderMoreProfileView();
+}
+
+function getFilteredCustomerTransactions() {
+const q = customerTxSearch.trim().toLowerCase();
+return allCustomerTransactions.filter((t) => {
+const status = String(t.status || "").trim().toLowerCase();
+const type = String(t.transaction_type || "").trim().toLowerCase();
+const desc = formatTxLabel(t.description || t.reference, t.status).toLowerCase();
+const ref = getTxReference(t).toLowerCase();
+const recipient = getTxRecipientName(t).toLowerCase();
+const txId = String(t.id ?? "").toLowerCase();
+
+let matchesFilter = true;
+if (customerTxFilter === "declined") {
+matchesFilter = status === "declined" || status === "rejected" || status === "failed" || status === "reversed";
+} else if (customerTxFilter === "pending") {
+matchesFilter = status === "pending";
+} else if (customerTxFilter === "completed") {
+matchesFilter = status !== "declined" && status !== "rejected" && status !== "failed" && status !== "pending" && status !== "reversed";
+} else if (customerTxFilter === "credit") {
+matchesFilter = type === "credit";
+} else if (customerTxFilter === "debit") {
+matchesFilter = type === "debit";
+}
+
+const matchesSearch =
+!q ||
+desc.includes(q) ||
+ref.includes(q) ||
+recipient.includes(q) ||
+txId.includes(q);
+
+return matchesFilter && matchesSearch;
+});
 }
 
 function renderCustomerTransactionsList() {
-const visibleTx = showingAllTransactions ? allCustomerTransactions : allCustomerTransactions.slice(0, 3);
-$("viewAllTransactionsBtn").textContent = allCustomerTransactions.length > 3 ? (showingAllTransactions ? "Show Less" : "View All") : "View All";
-$("customerTransactions").innerHTML = visibleTx.length ? visibleTx.map(t => {
+const filtered = getFilteredCustomerTransactions();
+const hasActiveFilter = customerTxFilter !== "all" || customerTxSearch.trim().length > 0;
+const limitCount = hasActiveFilter ? filtered.length : (showingAllTransactions ? filtered.length : 4);
+const visibleTx = filtered.slice(0, limitCount);
+
+if ($("txCountSubtitle")) {
+$("txCountSubtitle").textContent = `${filtered.length} ${filtered.length === 1 ? "transaction" : "transactions"}`;
+}
+if ($("viewAllTransactionsBtn")) {
+const canToggle = filtered.length > 4 && !hasActiveFilter;
+$("viewAllTransactionsBtn").classList.toggle("hidden", !canToggle && !showingAllTransactions);
+$("viewAllTransactionsBtn").textContent = showingAllTransactions ? "Show Less" : "View All";
+}
+
+if (!visibleTx.length) {
+$("customerTransactions").innerHTML = hasActiveFilter
+? '<div class="empty">No matching transactions found. Try clearing your search or filter.</div>'
+: '<div class="empty">No illustrative account activity is available yet.</div>';
+return;
+}
+
+const grouped = new Map();
+for (const t of visibleTx) {
+const groupKey = formatTxGroupDate(t.created_at);
+if (!grouped.has(groupKey)) grouped.set(groupKey, []);
+grouped.get(groupKey).push(t);
+}
+
+const htmlParts = [];
+for (const [groupLabel, items] of grouped.entries()) {
+const rowsHtml = items.map(t => {
 const type = String(t.transaction_type || "").toLowerCase();
-const status = String(t.status || "").trim().toLowerCase();
-const isDeclined = status === "declined";
+const rawStatus = String(t.status || "Completed").trim();
+const status = rawStatus.toLowerCase();
+const isDeclined = status === "declined" || status === "rejected" || status === "failed" || status === "reversed";
+const isPending = status === "pending";
 const isCredit = type === "credit" && !isDeclined;
 const isDebit = type === "debit" && !isDeclined;
-const badgeSymbol = isDeclined ? "✕" : isCredit ? "+" : isDebit ? "−" : "•";
-const badgeClass = isCredit ? "credit" : (isDebit || isDeclined) ? "debit" : "";
+
+const badgeSymbol = isDeclined ? "✕" : isPending ? "◷" : isCredit ? "+" : isDebit ? "−" : "•";
+const badgeClass = isDeclined ? "declined" : isPending ? "pending" : isCredit ? "credit" : "debit";
+const amtClass = isDeclined ? "declined-amt" : isCredit ? "credit-amt" : "";
 const prefix = isDeclined ? "" : isCredit ? "+ " : isDebit ? "- " : "";
 const desc = formatTxLabel(t.description || t.reference, t.status);
-const dateTime = formatTxDateTime(t.created_at);
-const showStatusPill = isDeclined || status === "pending";
-const statusPill = showStatusPill ? `<span class="pill ${safe(status)}" style="padding:2px 7px;font-size:10px">${safe(t.status)}</span>` : "";
+const channel = getTxChannelLabel(t);
+const timeOnly = t.created_at && !Number.isNaN(new Date(t.created_at).getTime())
+? new Date(t.created_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
+: "";
+const refCode = `Ref #${getTxReference(t)}`;
+const metaLine = [channel, timeOnly, refCode].filter(Boolean).join(" • ");
+const chipStatusLabel = rawStatus ? (rawStatus.charAt(0).toUpperCase() + rawStatus.slice(1).toLowerCase()) : "Completed";
+
 return `
 <div class="hb-cib-tx-row" data-tx-id="${safe(t.id)}" tabindex="0" role="button" aria-label="View transaction details for ${safe(desc)}">
+<div class="hb-cib-tx-row-main">
 <span class="hb-cib-tx-badge ${badgeClass}" aria-hidden="true">${badgeSymbol}</span>
-<div>
-<div class="hb-cib-tx-amt">${prefix}${money(t.amount)}${statusPill}</div>
+<div class="hb-cib-tx-info">
 <div class="hb-cib-tx-desc">${safe(desc)}</div>
-${dateTime ? `<div class="hb-cib-tx-time">${safe(dateTime)}</div>` : ""}
+${metaLine ? `<div class="hb-cib-tx-time">${safe(metaLine)}</div>` : ""}
 </div>
+</div>
+<div class="hb-cib-tx-right">
+<div class="hb-cib-tx-amt ${amtClass}">${prefix}${money(t.amount)}</div>
+<span class="hb-tx-status-chip ${safe(status)}">${safe(chipStatusLabel)}</span>
+</div>
+<span class="hb-cib-tx-chevron" aria-hidden="true">›</span>
 </div>
 `;
-}).join("") : '<div class="empty">No illustrative account activity is available yet.</div>';
+}).join("");
+
+htmlParts.push(`
+<div class="hb-cib-tx-group">
+<div class="hb-cib-tx-group-label"><span>${safe(groupLabel)}</span></div>
+<div class="hb-cib-tx-list">${rowsHtml}</div>
+</div>
+`);
 }
+
+$("customerTransactions").innerHTML = htmlParts.join("");
+}
+
 let currentUserIdForNotifs = null;
 
 async function loadCustomerCommunications(userId) {
-  currentUserIdForNotifs = userId;
+currentUserIdForNotifs = userId;
 
-  try {
-    const { data: announcements, error: annErr } = await supabaseClient
-      .from("announcements")
-      .select("*")
-      .eq("is_active", true)
-      .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
-      .order("created_at", { ascending: false })
-      .limit(1);
+try {
+const { data: announcements, error: annErr } = await supabaseClient
+.from("announcements")
+.select("*")
+.eq("is_active", true)
+.or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
+.order("created_at", { ascending: false })
+.limit(1);
 
-    if (!annErr && announcements && announcements.length > 0) {
-      const ann = announcements[0];
-      document.getElementById("announcement-title").textContent = ann.title;
-      document.getElementById("announcement-message").textContent = ann.message;
-      document.getElementById("announcement-banner").classList.remove("hidden");
-    } else {
-      document.getElementById("announcement-banner").classList.add("hidden");
-    }
-  } catch (err) {
-    console.error("Error loading announcements:", err);
-  }
+if (!annErr && announcements && announcements.length > 0) {
+const ann = announcements[0];
+document.getElementById("announcement-title").textContent = ann.title;
+document.getElementById("announcement-message").textContent = ann.message;
+document.getElementById("announcement-banner").classList.remove("hidden");
+} else {
+document.getElementById("announcement-banner").classList.add("hidden");
+}
+} catch (err) {
+console.error("Error loading announcements:", err);
+}
 
-  try {
-    const { data: notifications, error: notifErr } = await supabaseClient
-      .from("notifications")
-      .select("*")
-      .eq("user_id", userId)
-      .order("created_at", { ascending: false })
-      .limit(20);
+try {
+const { data: notifications, error: notifErr } = await supabaseClient
+.from("notifications")
+.select("*")
+.eq("user_id", userId)
+.order("created_at", { ascending: false })
+.limit(20);
 
-    if (!notifErr && notifications) {
-      renderNotificationsList(notifications);
-    }
-  } catch (err) {
-    console.error("Error loading notifications:", err);
-  }
+if (!notifErr && notifications) {
+renderNotificationsList(notifications);
+}
+} catch (err) {
+console.error("Error loading notifications:", err);
+}
 }
 
 function renderNotificationsList(notifications) {
-  const container = document.getElementById("notif-items-container");
-  const badge = document.getElementById("notif-badge");
-  const unreadCount = notifications.filter((n) => !n.is_read).length;
+const container = document.getElementById("notif-items-container");
+const badge = document.getElementById("notif-badge");
+const unreadCount = notifications.filter((n) => !n.is_read).length;
 
-  if (unreadCount > 0) {
-    badge.textContent = unreadCount;
-    badge.classList.remove("hidden");
-  } else {
-    badge.classList.add("hidden");
-  }
+if (unreadCount > 0) {
+badge.textContent = unreadCount;
+badge.classList.remove("hidden");
+} else {
+badge.classList.add("hidden");
+}
 
-  if (notifications.length === 0) {
-    container.innerHTML = '<div style="text-align:center;padding:12px;color:#94a3b8;">No notifications yet.</div>';
-    return;
-  }
+if (notifications.length === 0) {
+container.innerHTML = '<div style="text-align:center;padding:12px;color:#94a3b8;">No notifications yet.</div>';
+return;
+}
 
-  container.innerHTML = notifications.map((n) => `
-    <div style="padding:8px 0;border-bottom:1px solid #f1f5f9;${n.is_read ? "opacity:0.75;" : "font-weight:600;"}">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
-        <span style="color:#0f172a;font-size:11px;">${n.title}</span>
-        <span style="font-size:10px;color:#94a3b8;">${new Date(n.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
-      </div>
-      <div style="font-size:11px;color:#475569;font-weight:normal;line-height:1.3;">${n.message}</div>
-      ${!n.is_read ? `<button type="button" onclick="markNotificationRead('${n.id}')" style="background:none;border:none;color:#0284c7;font-size:10px;padding:2px 0 0;cursor:pointer;">Mark read</button>` : ""}
-    </div>
-  `).join("");
+container.innerHTML = notifications.map((n) => `
+<div style="padding:8px 0;border-bottom:1px solid #f1f5f9;${n.is_read ? "opacity:0.75;" : "font-weight:600;"}">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+<span style="color:#0f172a;font-size:11px;">${n.title}</span>
+<span style="font-size:10px;color:#94a3b8;">${new Date(n.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+</div>
+<div style="font-size:11px;color:#475569;font-weight:normal;line-height:1.3;">${n.message}</div>
+${!n.is_read ? `<button type="button" onclick="markNotificationRead('${n.id}')" style="background:none;border:none;color:#0284c7;font-size:10px;padding:2px 0 0;cursor:pointer;">Mark read</button>` : ""}
+</div>
+`).join("");
 }
 
 function toggleNotifDrawer() {
-  document.getElementById("notifDrawer").classList.toggle("hidden");
+document.getElementById("notifDrawer").classList.toggle("hidden");
 }
 
 function dismissBanner() {
-  document.getElementById("announcement-banner").classList.add("hidden");
+document.getElementById("announcement-banner").classList.add("hidden");
 }
 
 async function markNotificationRead(id) {
-  await supabaseClient
-    .from("notifications")
-    .update({ is_read: true })
-    .eq("id", id);
+await supabaseClient
+.from("notifications")
+.update({ is_read: true })
+.eq("id", id);
 
-  if (currentUserIdForNotifs) {
-    loadCustomerCommunications(currentUserIdForNotifs);
-  }
+if (currentUserIdForNotifs) {
+loadCustomerCommunications(currentUserIdForNotifs);
+}
 }
 
 async function markAllNotificationsRead() {
-  if (!currentUserIdForNotifs) return;
+if (!currentUserIdForNotifs) return;
 
-  await supabaseClient
-    .from("notifications")
-    .update({ is_read: true })
-    .eq("user_id", currentUserIdForNotifs)
-    .eq("is_read", false);
+await supabaseClient
+.from("notifications")
+.update({ is_read: true })
+.eq("user_id", currentUserIdForNotifs)
+.eq("is_read", false);
 
-  loadCustomerCommunications(currentUserIdForNotifs);
+loadCustomerCommunications(currentUserIdForNotifs);
 }
+
 async function loadCustomerData(user, isNewSignIn = false) {
 if (!currentProfile) await loadProfile(user);
 applyTransferSectionVisibility(localStorage.getItem(TRANSFER_HIDDEN_KEY) === "true");
@@ -1390,12 +1601,16 @@ const { data: tx, error: txError } = await supabaseClient
 .eq("user_id", user.id)
 .order("created_at", { ascending: false })
 .order("id", { ascending: false })
-.limit(50);
+.limit(100);
 if (txError) throw txError;
 renderCustomerBalanceCard(account, tx || [], currentProfile, accounts || []);
 allCustomerTransactions = tx || [];
 await loadCustomerCommunications(user.id);
 showingAllTransactions = false;
+customerTxFilter = "all";
+customerTxSearch = "";
+if ($("customerTxSearch")) $("customerTxSearch").value = "";
+document.querySelectorAll("[data-tx-filter]").forEach(p => p.classList.toggle("active", p.dataset.txFilter === "all"));
 renderCustomerTransactionsList();
 }
 
@@ -1417,7 +1632,7 @@ return true;
 }
 
 function renderAdminCustomers() {
-populateAdminCustomerDropdown();  
+populateAdminCustomerDropdown();
 const query = String($("adminCustomerSearch").value || "").trim().toLowerCase();
 const matches = adminCustomerProfiles.filter(p => {
 const account = adminCustomerAccounts.find(a => a.user_id === p.id);
@@ -1435,72 +1650,73 @@ const nameBlock = isEditing
 return `<div class="customer-item"><div>${nameBlock}<div class="customer-meta">${safe(p.email)} · ${safe(p.phone_number)}</div><div class="customer-meta">Account number: <strong>${safe(accountNumber)}</strong> · Routing: <strong>${safe(routingNumber)}</strong></div><div class="customer-meta">Registered ${safe(p.created_at ? new Date(p.created_at).toLocaleDateString() : "—")} · Approval: <span class="pill ${safe(p.approval_status)}">${safe(p.approval_status)}</span> · Access: <span class="pill ${safe(accessStatus)}">${safe(accessStatus)}</span></div></div><div class="toolbar"><button class="secondary" type="button" data-edit-name="${safe(p.id)}">Edit name</button><button class="secondary" type="button" data-customer-details="${safe(p.id)}">View details</button>${p.approval_status !== "approved" ? `<button class="primary" type="button" data-profile="${safe(p.id)}" data-status="approved">Approve</button>` : ""}${p.approval_status !== "rejected" ? `<button class="danger" type="button" data-profile="${safe(p.id)}" data-status="rejected">Reject</button>` : ""}${accessStatus !== "suspended" ? `<button class="secondary" type="button" data-access-profile="${safe(p.id)}" data-access-status="suspended">Suspend</button>` : ""}${accessStatus !== "deactivated" ? `<button class="danger" type="button" data-access-profile="${safe(p.id)}" data-access-status="deactivated">Deactivate</button>` : ""}${accessStatus !== "active" ? `<button class="primary" type="button" data-access-profile="${safe(p.id)}" data-access-status="active">Reactivate</button>` : ""}<button class="danger" type="button" data-delete-customer="${safe(p.id)}" data-customer-name="${safe(p.full_name || p.email || "this customer")}">Delete account</button></div></div>`;
 }).join("") : '<div class="empty">No matching customer records found.</div>';
 }
-  function populateAdminCustomerDropdown() {
-  const select = document.getElementById("adminNotifUserId");
-  if (!select || !adminCustomerProfiles) return;
 
-  const options = adminCustomerProfiles.map(p => 
-    `<option value="${p.id}">${safe(p.full_name || p.email || p.id)}</option>`
-  );
-  select.innerHTML = '<option value="">Select customer...</option>' + options.join("");
+function populateAdminCustomerDropdown() {
+const select = document.getElementById("adminNotifUserId");
+if (!select || !adminCustomerProfiles) return;
+
+const options = adminCustomerProfiles.map(p =>
+`<option value="${p.id}">${safe(p.full_name || p.email || p.id)}</option>`
+);
+select.innerHTML = '<option value="">Select customer...</option>' + options.join("");
 }
 
 async function sendAdminNotification() {
-  const userId = document.getElementById("adminNotifUserId")?.value;
-  const title = document.getElementById("adminNotifTitle")?.value.trim();
-  const message = document.getElementById("adminNotifMessage")?.value.trim();
-  const statusEl = document.getElementById("adminCommStatus");
+const userId = document.getElementById("adminNotifUserId")?.value;
+const title = document.getElementById("adminNotifTitle")?.value.trim();
+const message = document.getElementById("adminNotifMessage")?.value.trim();
+const statusEl = document.getElementById("adminCommStatus");
 
-  if (!userId || !title || !message) {
-    if (statusEl) statusEl.textContent = "Please select a customer and enter both a title and message.";
-    return;
-  }
+if (!userId || !title || !message) {
+if (statusEl) statusEl.textContent = "Please select a customer and enter both a title and message.";
+return;
+}
 
-  try {
-    const { error } = await supabaseClient
-      .from("notifications")
-      .insert([{ user_id: userId, title, message, is_read: false }]);
+try {
+const { error } = await supabaseClient
+.from("notifications")
+.insert([{ user_id: userId, title, message, is_read: false }]);
 
-    if (error) throw error;
+if (error) throw error;
 
-    if (statusEl) statusEl.textContent = "Notification sent successfully!";
-    document.getElementById("adminNotifTitle").value = "";
-    document.getElementById("adminNotifMessage").value = "";
-  } catch (err) {
-    console.error("Error sending notification:", err);
-    if (statusEl) statusEl.textContent = "Failed to send notification: " + err.message;
-  }
+if (statusEl) statusEl.textContent = "Notification sent successfully!";
+document.getElementById("adminNotifTitle").value = "";
+document.getElementById("adminNotifMessage").value = "";
+} catch (err) {
+console.error("Error sending notification:", err);
+if (statusEl) statusEl.textContent = "Failed to send notification: " + err.message;
+}
 }
 
 async function postAdminAnnouncement() {
-  const title = document.getElementById("adminAnnTitle")?.value.trim();
-  const message = document.getElementById("adminAnnMessage")?.value.trim();
-  const expiresAtVal = document.getElementById("adminAnnExpiresAt")?.value;
-  const statusEl = document.getElementById("adminCommStatus");
+const title = document.getElementById("adminAnnTitle")?.value.trim();
+const message = document.getElementById("adminAnnMessage")?.value.trim();
+const expiresAtVal = document.getElementById("adminAnnExpiresAt")?.value;
+const statusEl = document.getElementById("adminCommStatus");
 
-  if (!title || !message) {
-    if (statusEl) statusEl.textContent = "Please enter both an announcement title and message.";
-    return;
-  }
+if (!title || !message) {
+if (statusEl) statusEl.textContent = "Please enter both an announcement title and message.";
+return;
+}
 
-  try {
-    const payload = { title, message, is_active: true };
-    if (expiresAtVal) payload.expires_at = new Date(expiresAtVal).toISOString();
+try {
+const payload = { title, message, is_active: true };
+if (expiresAtVal) payload.expires_at = new Date(expiresAtVal).toISOString();
 
-    const { error } = await supabaseClient
-      .from("announcements")
-      .insert([payload]);
+const { error } = await supabaseClient
+.from("announcements")
+.insert([payload]);
 
-    if (error) throw error;
+if (error) throw error;
 
-    if (statusEl) statusEl.textContent = "Announcement published successfully!";
-    document.getElementById("adminAnnTitle").value = "";
-    document.getElementById("adminAnnMessage").value = "";
-    document.getElementById("adminAnnExpiresAt").value = "";
-  } catch (err) {
-    console.error("Error publishing announcement:", err);
-    if (statusEl) statusEl.textContent = "Failed to publish announcement: " + err.message;
-  }
+if (statusEl) statusEl.textContent = "Announcement published successfully!";
+document.getElementById("adminAnnTitle").value = "";
+document.getElementById("adminAnnMessage").value = "";
+document.getElementById("adminAnnExpiresAt").value = "";
+} catch (err) {
+console.error("Error publishing announcement:", err);
+if (statusEl) statusEl.textContent = "Failed to publish announcement: " + err.message;
+}
 }
 
 async function deleteAdminCustomer(userId, customerLabel = "this customer") {
@@ -1555,6 +1771,32 @@ showMessage("adminMessage", "Illustrative transaction record deleted.", "success
 return true;
 }
 
+function renderAdminTransactionsTable() {
+const q = String($("adminTxSearch")?.value || "").trim().toLowerCase();
+const statusFilter = String($("adminTxStatusFilter")?.value || "all").toLowerCase();
+const filtered = adminTransactionsCache.filter(t => {
+const st = String(t.status || "").trim().toLowerCase();
+const matchesStatus = statusFilter === "all" || st === statusFilter;
+const matchesQuery = !q || [t.user_id, t.description, t.recipient_account_name, t.recipient_account_number, t.transaction_type, t.status]
+.some(v => String(v || "").toLowerCase().includes(q));
+return matchesStatus && matchesQuery;
+});
+$("adminTransactions").innerHTML = filtered.length ? filtered.map(t => {
+const isTransfer = t.transaction_type === "Debit" && /^(illustrative )?transfer request$/i.test(String(t.description || "").trim());
+const reviewBtns = isTransfer && t.status === "Pending"
+? `<button class="primary" type="button" data-review="${safe(t.id)}" data-new-status="Successful">Approve demo</button> <button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Declined">Decline</button>`
+: isTransfer && t.status === "Successful"
+? `<button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Reversed">Reverse demo</button>`
+: "";
+const deleteBtn = `<button class="danger" type="button" data-delete-tx="${safe(t.id)}">Delete</button>`;
+const action = `<div class="toolbar">${reviewBtns}${deleteBtn}</div>`;
+const type = String(t.transaction_type || "").toLowerCase();
+const prefix = type === "credit" ? "+" : type === "debit" ? "−" : "";
+const amountClass = type === "credit" ? "amount-credit" : type === "debit" ? "amount-debit" : "";
+return `<tr><td>${safe(t.created_at ? new Date(t.created_at).toLocaleString() : "—")}</td><td>${safe(t.user_id)}</td><td>${safe(formatTxLabel(t.description, t.status))}</td><td>${safe(t.recipient_account_name || "—")}</td><td>${safe(t.recipient_account_number || "—")}</td><td>${safe(t.transaction_type || "—")}</td><td class="${amountClass}">${prefix}${money(t.amount)}</td><td><span class="pill ${safe(String(t.status || "").toLowerCase())}">${safe(t.status || "—")}</span></td><td>${action}</td></tr>`;
+}).join("") : '<tr><td colspan="9" class="empty">No matching illustrative transactions found.</td></tr>';
+}
+
 async function loadAdminData() {
 const [
 { data: profiles, error: pErr },
@@ -1564,7 +1806,7 @@ const [
 ] = await Promise.all([
 supabaseClient.from("profiles").select("id,full_name,email,phone_number,approval_status,account_status,created_at").order("created_at", { ascending: false }),
 supabaseClient.from("accounts").select("id,user_id,account_name,account_number,routing_number,account_type,balance,approval_status").order("created_at", { ascending: false }),
-supabaseClient.from("transactions").select("id,user_id,created_at,transaction_type,amount,description,status,recipient_account_name,recipient_account_number").order("created_at", { ascending: false }).order("id", { ascending: false }).limit(30),
+supabaseClient.from("transactions").select("id,user_id,created_at,transaction_type,amount,description,status,recipient_account_name,recipient_account_number").order("created_at", { ascending: false }).order("id", { ascending: false }).limit(50),
 supabaseClient.from("transactions").select("id", { count: "exact", head: true }).eq("status", "Pending")
 ]);
 if (pErr) throw pErr;
@@ -1576,6 +1818,7 @@ if (userError) throw userError;
 const list = (profiles || []).filter(p => p.id !== adminUser?.id);
 adminCustomerProfiles = list;
 adminCustomerAccounts = accounts || [];
+adminTransactionsCache = tx || [];
 const pending = list.filter(p => p.approval_status === "pending").length;
 const approved = list.filter(p => p.approval_status === "approved").length;
 $("adminCustomerCount").textContent = list.length;
@@ -1599,20 +1842,7 @@ return `<option value="${safe(a.id)}">${safe(p?.full_name || "Customer")} · ${s
 if (!eligibleAccounts.length) {
 $("creditAccount").innerHTML = '<option value="">No approved active customer accounts available</option>';
 }
-$("adminTransactions").innerHTML = tx?.length ? tx.map(t => {
-const isTransfer = t.transaction_type === "Debit" && /^(illustrative )?transfer request$/i.test(String(t.description || "").trim());
-const reviewBtns = isTransfer && t.status === "Pending"
-? `<button class="primary" type="button" data-review="${safe(t.id)}" data-new-status="Successful">Approve demo</button> <button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Declined">Decline</button>`
-: isTransfer && t.status === "Successful"
-? `<button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Reversed">Reverse demo</button>`
-: "";
-const deleteBtn = `<button class="danger" type="button" data-delete-tx="${safe(t.id)}">Delete</button>`;
-const action = `<div class="toolbar">${reviewBtns}${deleteBtn}</div>`;
-const type = String(t.transaction_type || "").toLowerCase();
-const prefix = type === "credit" ? "+" : type === "debit" ? "−" : "";
-const amountClass = type === "credit" ? "amount-credit" : type === "debit" ? "amount-debit" : "";
-return `<tr><td>${safe(t.created_at ? new Date(t.created_at).toLocaleString() : "—")}</td><td>${safe(t.user_id)}</td><td>${safe(formatTxLabel(t.description, t.status))}</td><td>${safe(t.recipient_account_name || "—")}</td><td>${safe(t.recipient_account_number || "—")}</td><td>${safe(t.transaction_type || "—")}</td><td class="${amountClass}">${prefix}${money(t.amount)}</td><td><span class="pill ${safe(String(t.status || "").toLowerCase())}">${safe(t.status || "—")}</span></td><td>${action}</td></tr>`;
-}).join("") : '<tr><td colspan="9" class="empty">No illustrative transactions found.</td></tr>';
+renderAdminTransactionsTable();
 }
 
 async function updateApproval(userId, status) {
@@ -1719,6 +1949,23 @@ $("viewAllTransactionsBtn").addEventListener("click", () => {
 showingAllTransactions = !showingAllTransactions;
 renderCustomerTransactionsList();
 });
+
+$("customerTxSearch")?.addEventListener("input", e => {
+customerTxSearch = e.target.value;
+renderCustomerTransactionsList();
+});
+
+document.querySelectorAll("[data-tx-filter]").forEach(pill => {
+pill.addEventListener("click", () => {
+document.querySelectorAll("[data-tx-filter]").forEach(p => p.classList.remove("active"));
+pill.classList.add("active");
+customerTxFilter = pill.dataset.txFilter || "all";
+renderCustomerTransactionsList();
+});
+});
+
+$("adminTxSearch")?.addEventListener("input", renderAdminTransactionsTable);
+$("adminTxStatusFilter")?.addEventListener("change", renderAdminTransactionsTable);
 
 $("customerTransactions").addEventListener("click", e => {
 const row = e.target.closest(".hb-cib-tx-row[data-tx-id]");
@@ -1835,7 +2082,7 @@ setCustomerSubView("home");
 document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
 showingAllTransactions = true;
 renderCustomerTransactionsList();
-$("customerTransactions")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+$("transactionsSectionCard")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 
 document.querySelectorAll("[data-cib-tab]").forEach(btn => {
