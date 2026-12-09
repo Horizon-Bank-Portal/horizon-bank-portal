@@ -2402,18 +2402,21 @@ const matchesQuery = !q || [t.user_id, t.description, t.recipient_account_name, 
 return matchesStatus && matchesQuery;
 });
 $("adminTransactions").innerHTML = filtered.length ? filtered.map(t => {
-const isTransfer = t.transaction_type === "Debit" && (Boolean(String(t.recipient_account_number || "").trim()) || /^(illustrative )?transfer request$/i.test(String(t.description || "").trim()));
-const reviewBtns = isTransfer && t.status === "Pending"
+const type = String(t.transaction_type || "").trim().toLowerCase();
+const statusLower = String(t.status || "").trim().toLowerCase();
+const isReviewable = type === "debit" || (type === "credit" && statusLower === "pending");
+
+const reviewBtns = isReviewable && statusLower === "pending"
 ? `<button class="primary" type="button" data-review="${safe(t.id)}" data-new-status="Successful">Approve demo</button> <button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Declined">Decline</button>`
-: isTransfer && t.status === "Successful"
+: isReviewable && (statusLower === "successful" || statusLower === "completed")
 ? `<button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Reversed">Reverse demo</button>`
 : "";
+
 const deleteBtn = `<button class="danger" type="button" data-delete-tx="${safe(t.id)}">Delete</button>`;
 const action = `<div class="toolbar">${reviewBtns}${deleteBtn}</div>`;
-const type = String(t.transaction_type || "").toLowerCase();
 const prefix = type === "credit" ? "+" : type === "debit" ? "−" : "";
 const amountClass = type === "credit" ? "amount-credit" : type === "debit" ? "amount-debit" : "";
-return `<tr><td>${safe(t.created_at ? new Date(t.created_at).toLocaleString() : "—")}</td><td>${safe(t.user_id)}</td><td>${safe(formatTxLabel(t.description, t.status))}</td><td>${safe(t.recipient_account_name || "—")}</td><td>${safe(t.recipient_account_number || "—")}</td><td>${safe(t.transaction_type || "—")}</td><td class="${amountClass}">${prefix}${money(t.amount)}</td><td><span class="pill ${safe(String(t.status || "").toLowerCase())}">${safe(t.status || "—")}</span></td><td>${action}</td></tr>`;
+return `<tr><td>${safe(t.created_at ? new Date(t.created_at).toLocaleString() : "—")}</td><td>${safe(t.user_id)}</td><td>${safe(formatTxLabel(t.description, t.status))}</td><td>${safe(t.recipient_account_name || "—")}</td><td>${safe(t.recipient_account_number || "—")}</td><td>${safe(t.transaction_type || "—")}</td><td class="${amountClass}">${prefix}${money(t.amount)}</td><td><span class="pill ${safe(statusLower)}">${safe(t.status || "—")}</span></td><td>${action}</td></tr>`;
 }).join("") : '<tr><td colspan="9" class="empty">No matching illustrative transactions found.</td></tr>';
 }
 
