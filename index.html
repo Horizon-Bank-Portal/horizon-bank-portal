@@ -658,7 +658,7 @@ aria-label="Search transactions"
 <div class="card section" id="adminLiveSupportSection">
 <div class="section-title">
 <h2>Customer Support — Live typing, location &amp; chat monitor</h2>
-<span class="muted small">Administrator only · Real-time telemetry</span>
+<span class="muted small">Administrator only · Supabase Realtime + local sync</span>
 </div>
 
 <div id="adminTypingIndicator" class="hb-typing-banner hidden" aria-live="polite">
@@ -937,7 +937,7 @@ const TRANSFER_HIDDEN_KEY = "hb_transfer_form_hidden";
 const LOGIN_HISTORY_PREFIX = "hb_login_history_";
 const DEFAULT_ROUTING_NUMBER = "021000021";
 
-// Real-time customer-to-admin support sync keys (BroadcastChannel + localStorage)
+// Real-time customer-to-admin support sync keys (Supabase Realtime + BroadcastChannel + localStorage)
 const SUPPORT_CHANNEL_NAME = "hb_admin_support_channel_v1";
 const SUPPORT_MESSAGES_KEY = "hb_support_messages_v1";
 const SUPPORT_INTAKE_KEY = "hb_support_intake_v1";
@@ -946,6 +946,7 @@ const SUPPORT_LOCATION_KEY = "hb_support_customer_location_v1";
 const SUPPORT_LAST_SEEN_ADMIN_KEY = "hb_support_last_seen_admin_ts_v1";
 
 const supportChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(SUPPORT_CHANNEL_NAME) : null;
+let supportRealtimeChannel = null;
 let customerTypingTimeout = null;
 let geoWatchId = null;
 let locationSharingActive = false;
@@ -1225,6 +1226,77 @@ $("supportPhone").value = savedIntake?.phone || currentProfile?.phone_number || 
 }
 if ($("supportReasonNote") && !$("supportReasonNote").value && savedIntake?.reasonNote) {
 $("supportReasonNote").value = savedIntake.reasonNote;
+}
+}
+
+async function syncSupportFromSupabase() {
+try {
+const { data, error } = await supabaseClient
+.from("support_messages")
+.select("*")
+.order("created_at", { ascending: true })
+.limit(100);
+
+if (error) {
+renderSupportFeeds();
+return;
+}
+
+const normalized = (data || []).map(row => ({
+id: row.id,
+sender: row.sender,
+senderName: row.sender_name,
+text: row.message,
+createdAt: row.created_at,
+isReadByCustomer: row.is_read_by_customer
+}));
+
+writeJsonStorage(SUPPORT_MESSAGES_KEY, normalized);
+
+const latestCustomerRow = [...(data || [])].reverse().find(r => r.sender === "customer" && r.reason_note);
+if (latestCustomerRow) {
+const intake = {
+fullName: latestCustomerRow.sender_name || "Customer",
+email: latestCustomerRow.email || "",
+phone: latestCustomerRow.phone || "",
+reasonNote: latestCustomerRow.reason_note,
+updatedAt: latestCustomerRow.created_at
+};
+writeJsonStorage(SUPPORT_INTAKE_KEY, intake);
+renderAdminIntakeSummary();
+}
+
+renderSupportFeeds();
+} catch (_) {
+renderSupportFeeds();
+}
+}
+
+function subscribeSupportRealtime() {
+if (supportRealtimeChannel) return;
+try {
+supportRealtimeChannel = supabaseClient
+.channel("hb-support-messages-live")
+.on(
+"postgres_changes",
+{ event: "*", schema: "public", table: "support_messages" },
+() => {
+syncSupportFromSupabase();
+}
+)
+.subscribe();
+} catch (_) {}
+}
+
+async function persistSupportMessageToSupabase(rowPayload) {
+try {
+const { error } = await supabaseClient
+.from("support_messages")
+.insert([rowPayload]);
+if (error) return false;
+return true;
+} catch (_) {
+return false;
 }
 }
 
@@ -1520,11 +1592,11 @@ $("signOutBtn").classList.toggle("hidden", id === "authView");
 $("topStatus").textContent = id === "adminView" ? "Administrator access" : id === "customerView" ? "Customer preview access" : "Secure customer access";
 if (id === "customerView") {
 prefillCustomerSupportForm();
-renderSupportFeeds();
+syncSupportFromSupabase();
 updateCustomerLocationBadge(readJsonStorage(SUPPORT_LOCATION_KEY, null));
 }
 if (id === "adminView") {
-renderSupportFeeds();
+syncSupportFromSupabase();
 renderAdminIntakeSummary();
 renderAdminTypingIndicator();
 renderAdminLocationTelemetry();
@@ -2004,7 +2076,7 @@ if ($("customerTxSearch")) $("customerTxSearch").value = "";
 document.querySelectorAll("[data-tx-filter]").forEach(p => p.classList.toggle("active", p.dataset.txFilter === "all"));
 renderCustomerTransactionsList();
 prefillCustomerSupportForm();
-renderSupportFeeds();
+await syncSupportFromSupabase();
 }
 
 let adminCustomerProfiles = [];
@@ -2236,7 +2308,7 @@ if (!eligibleAccounts.length) {
 $("creditAccount").innerHTML = '<option value="">No approved active customer accounts available</option>';
 }
 renderAdminTransactionsTable();
-renderSupportFeeds();
+await syncSupportFromSupabase();
 renderAdminIntakeSummary();
 renderAdminTypingIndicator();
 renderAdminLocationTelemetry();
@@ -2308,7 +2380,7 @@ broadcastSupportEvent("location", updated);
 }
 });
 
-$("customerSupportForm")?.addEventListener("submit", e => {
+$("customerSupportForm")?.addEventListener("submit", async e => {
 e.preventDefault();
 const fullName = $("supportFullName").value.trim();
 const email = $("supportEmail").value.trim();
@@ -2321,50 +2393,93 @@ showMessage("supportFormStatus", "Please complete Full Name, Email Address, Phon
 return;
 }
 
+const nowIso = new Date().toISOString();
 const intakeRecord = {
 fullName,
 email,
 phone,
 reasonNote,
-updatedAt: new Date().toISOString()
+updatedAt: nowIso
 };
 writeJsonStorage(SUPPORT_INTAKE_KEY, intakeRecord);
 renderAdminIntakeSummary();
 broadcastSupportEvent("intake", intakeRecord);
 
-const messages = readJsonStorage(SUPPORT_MESSAGES_KEY, []);
 const outgoingText = chatText || `[Reason: ${reasonNote}] Contact info: ${email} · ${phone}`;
+const messages = readJsonStorage(SUPPORT_MESSAGES_KEY, []);
 messages.push({
 id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
 sender: "customer",
 senderName: fullName,
 text: outgoingText,
-createdAt: new Date().toISOString()
+createdAt: nowIso
 });
 writeJsonStorage(SUPPORT_MESSAGES_KEY, messages);
 if ($("supportChatInput")) $("supportChatInput").value = "";
 markAdminMessagesRead();
 renderSupportFeeds();
 broadcastSupportEvent("message", messages);
-showMessage("supportFormStatus", "Sent directly to Customer Support & Administrator Dashboard.", "success");
+
+let authUserId = null;
+try {
+const { data: { user } } = await supabaseClient.auth.getUser();
+authUserId = user?.id || null;
+} catch (_) {}
+
+const synced = await persistSupportMessageToSupabase({
+user_id: authUserId,
+sender: "customer",
+sender_name: fullName,
+email,
+phone,
+reason_note: reasonNote,
+message: outgoingText,
+is_read_by_customer: true
 });
 
-$("adminReplyForm")?.addEventListener("submit", e => {
+if (synced) {
+await syncSupportFromSupabase();
+showMessage("supportFormStatus", "Sent to Customer Support and synced with Supabase Realtime.", "success");
+} else {
+showMessage("supportFormStatus", "Sent to Customer Support (local sync active; run support_messages SQL for cross-device persistence).", "success");
+}
+});
+
+$("adminReplyForm")?.addEventListener("submit", async e => {
 e.preventDefault();
 const text = $("adminReplyInput").value.trim();
 if (!text) return;
+const nowIso = new Date().toISOString();
 const messages = readJsonStorage(SUPPORT_MESSAGES_KEY, []);
 messages.push({
 id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
 sender: "admin",
 senderName: "Administrator",
 text,
-createdAt: new Date().toISOString()
+createdAt: nowIso
 });
 writeJsonStorage(SUPPORT_MESSAGES_KEY, messages);
 $("adminReplyInput").value = "";
 renderSupportFeeds();
 broadcastSupportEvent("message", messages);
+
+let authUserId = null;
+try {
+const { data: { user } } = await supabaseClient.auth.getUser();
+authUserId = user?.id || null;
+} catch (_) {}
+
+const synced = await persistSupportMessageToSupabase({
+user_id: authUserId,
+sender: "admin",
+sender_name: "Administrator",
+message: text,
+is_read_by_customer: false
+});
+
+if (synced) {
+await syncSupportFromSupabase();
+}
 });
 
 $("loginTab").addEventListener("click", () => setAuthMode("login"));
@@ -2931,6 +3046,9 @@ showMessage("adminMessage", err.message || "Unable to update customer access.", 
 btn.disabled = false;
 }
 });
+
+subscribeSupportRealtime();
+syncSupportFromSupabase();
 
 supabaseClient.auth.onAuthStateChange(async (event, session) => {
 if (event === "SIGNED_OUT") {
