@@ -243,9 +243,13 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-cib-nav-btn.active{color:#0b2447;font-weight:800}
 .hb-cib-nav-ico{font-size:15px;line-height:1}
 
-/* Customer Support Intake + Live Chat (Customer & Admin) */
+/* Customer Support + Unread Admin Notification Bar */
 .hb-support-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:15px 16px;margin-top:12px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.hb-support-header-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .hb-support-badge{display:inline-flex;align-items:center;gap:6px;background:#eef4fb;color:#0c284d;border-radius:999px;padding:3px 9px;font-size:10px;font-weight:750}
+.hb-unread-admin-bar{display:inline-flex;align-items:center;gap:6px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;transition:background .15s ease}
+.hb-unread-admin-bar:hover{background:#fee2e2}
+.hb-unread-admin-bar.caught-up{background:#f0fdf4;border-color:#bbf7d0;color:#15803d;font-weight:700}
 .hb-loc-pill{display:inline-flex;align-items:center;gap:6px;background:#edf8f1;color:#17633f;border:1px solid #d2eadb;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:700}
 .hb-loc-pill.off{background:#f1f5f9;color:#475569;border-color:#e2e8f0}
 .hb-chat-feed{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin:10px 0}
@@ -492,17 +496,22 @@ aria-label="Search transactions"
 <div id="transferMessage" aria-live="polite"></div>
 </div>
 
-<!-- Customer Intake Form & Direct Admin Support Chat -->
-<section class="hb-support-card" id="customerSupportCard" aria-label="Direct Administrator Support">
-<div class="hb-cib-tx-head" style="margin-bottom:6px">
+<!-- Customer Support + Unread Admin Notification Bar -->
+<section class="hb-support-card" id="customerSupportCard" aria-label="Customer Support">
+<div class="hb-support-header-row">
 <div>
-<span class="hb-support-badge">DIRECT TO ADMINISTRATOR</span>
-<h2 class="hb-cib-tx-title" style="margin-top:6px">Contact Administrator Support</h2>
+<span class="hb-support-badge">LIVE SUPPORT</span>
+<h2 class="hb-cib-tx-title" style="margin-top:6px">Customer Support</h2>
 </div>
-<button class="secondary" id="toggleCustomerLocationBtn" type="button" style="padding:5px 9px;font-size:10.5px">Share Live Location</button>
+<button type="button" id="unreadAdminNotifBar" class="hb-unread-admin-bar caught-up" aria-live="polite" title="Click to mark admin messages as read">
+<span aria-hidden="true">💬</span>
+<span id="unreadAdminNotifText">No unread admin messages</span>
+</button>
 </div>
-<div style="margin-bottom:10px">
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
 <span id="customerLocationBadge" class="hb-loc-pill off">📍 Location sharing inactive</span>
+<button class="secondary" id="toggleCustomerLocationBtn" type="button" style="padding:5px 9px;font-size:10.5px">Share Live Location</button>
 </div>
 
 <form id="customerSupportForm">
@@ -520,19 +529,19 @@ aria-label="Search transactions"
 </div>
 <div class="field" style="margin:8px 0">
 <label for="supportReasonNote">Reason for Contacting (Short Note)</label>
-<textarea id="supportReasonNote" maxlength="500" placeholder="Briefly describe why you are contacting the administrator..." required></textarea>
+<textarea id="supportReasonNote" maxlength="500" placeholder="Briefly describe why you are contacting Customer Support..." required></textarea>
 </div>
 <div class="field" style="margin:8px 0">
-<label for="supportChatInput">Message to Administrator</label>
-<input id="supportChatInput" type="text" maxlength="500" placeholder="Type a message directly to administrator..." autocomplete="off">
+<label for="supportChatInput">Live Chat Message</label>
+<input id="supportChatInput" type="text" maxlength="500" placeholder="Type a live message to administrator..." autocomplete="off">
 </div>
-<button class="primary wide" id="supportSendBtn" type="submit">Send to Administrator</button>
+<button class="primary wide" id="supportSendBtn" type="submit">Send to Customer Support</button>
 </form>
 
 <div id="supportFormStatus" aria-live="polite"></div>
 
-<div class="hb-chat-feed" id="customerSupportFeed" aria-label="Conversation with administrator">
-<div class="empty">No messages yet. Submit your details or type a message to reach the administrator.</div>
+<div class="hb-chat-feed" id="customerSupportFeed" aria-label="Customer Support live chat">
+<div class="empty">No messages yet. Fill out your details or type a message to start live chat.</div>
 </div>
 </section>
 </div>
@@ -648,7 +657,7 @@ aria-label="Search transactions"
 <!-- Administrator-Only Live Customer Typing, Location & Direct Support Monitor -->
 <div class="card section" id="adminLiveSupportSection">
 <div class="section-title">
-<h2>Live customer support, typing &amp; location monitor</h2>
+<h2>Customer Support — Live typing, location &amp; chat monitor</h2>
 <span class="muted small">Administrator only · Real-time telemetry</span>
 </div>
 
@@ -674,7 +683,7 @@ aria-label="Search transactions"
 </div>
 
 <div>
-<div class="eyebrow" style="margin-bottom:6px">Direct message thread with customer</div>
+<div class="eyebrow" style="margin-bottom:6px">Live Customer Support message thread</div>
 <div class="hb-chat-feed" id="adminSupportFeed" style="max-height:210px;margin-top:0">
 <div class="empty">No messages received from customers yet.</div>
 </div>
@@ -934,6 +943,7 @@ const SUPPORT_MESSAGES_KEY = "hb_support_messages_v1";
 const SUPPORT_INTAKE_KEY = "hb_support_intake_v1";
 const SUPPORT_TYPING_KEY = "hb_support_customer_typing_v1";
 const SUPPORT_LOCATION_KEY = "hb_support_customer_location_v1";
+const SUPPORT_LAST_SEEN_ADMIN_KEY = "hb_support_last_seen_admin_ts_v1";
 
 const supportChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(SUPPORT_CHANNEL_NAME) : null;
 let customerTypingTimeout = null;
@@ -986,14 +996,54 @@ supportChannel?.postMessage(envelope);
 } catch (_) {}
 }
 
+function getUnreadAdminMessageCount(messages = null) {
+const list = Array.isArray(messages) ? messages : readJsonStorage(SUPPORT_MESSAGES_KEY, []);
+const lastSeenTs = Number(localStorage.getItem(SUPPORT_LAST_SEEN_ADMIN_KEY) || 0);
+return list.filter(m => {
+if (m.sender !== "admin") return false;
+const msgTs = m.createdAt ? new Date(m.createdAt).getTime() : 0;
+return msgTs > lastSeenTs;
+}).length;
+}
+
+function markAdminMessagesRead() {
+const list = readJsonStorage(SUPPORT_MESSAGES_KEY, []);
+let latestAdminTs = Date.now();
+for (const m of list) {
+if (m.sender === "admin" && m.createdAt) {
+const ts = new Date(m.createdAt).getTime();
+if (!Number.isNaN(ts) && ts > latestAdminTs) latestAdminTs = ts;
+}
+}
+try {
+localStorage.setItem(SUPPORT_LAST_SEEN_ADMIN_KEY, String(latestAdminTs));
+} catch (_) {}
+renderUnreadAdminBar(list);
+}
+
+function renderUnreadAdminBar(messages = null) {
+const bar = $("unreadAdminNotifBar");
+const textEl = $("unreadAdminNotifText");
+if (!bar || !textEl) return;
+const unread = getUnreadAdminMessageCount(messages);
+if (unread > 0) {
+bar.classList.remove("caught-up");
+textEl.textContent = `${unread} unread admin ${unread === 1 ? "message" : "messages"} · Mark read`;
+} else {
+bar.classList.add("caught-up");
+textEl.textContent = "No unread admin messages";
+}
+}
+
 function renderSupportFeeds() {
 const messages = readJsonStorage(SUPPORT_MESSAGES_KEY, []);
 const customerFeed = $("customerSupportFeed");
 const adminFeed = $("adminSupportFeed");
 
 if (!messages.length) {
-if (customerFeed) customerFeed.innerHTML = '<div class="empty">No messages yet. Submit your details or type a message to reach the administrator.</div>';
+if (customerFeed) customerFeed.innerHTML = '<div class="empty">No messages yet. Fill out your details or type a message to start live chat.</div>';
 if (adminFeed) adminFeed.innerHTML = '<div class="empty">No messages received from customers yet.</div>';
+renderUnreadAdminBar(messages);
 return;
 }
 
@@ -1016,6 +1066,7 @@ if (adminFeed) {
 adminFeed.innerHTML = html;
 adminFeed.scrollTop = adminFeed.scrollHeight;
 }
+renderUnreadAdminBar(messages);
 }
 
 function renderAdminIntakeSummary() {
@@ -1197,7 +1248,7 @@ renderAdminLocationTelemetry();
 });
 
 window.addEventListener("storage", e => {
-if (e.key === SUPPORT_MESSAGES_KEY) renderSupportFeeds();
+if (e.key === SUPPORT_MESSAGES_KEY || e.key === SUPPORT_LAST_SEEN_ADMIN_KEY) renderSupportFeeds();
 if (e.key === SUPPORT_INTAKE_KEY) renderAdminIntakeSummary();
 if (e.key === SUPPORT_TYPING_KEY) renderAdminTypingIndicator();
 if (e.key === SUPPORT_LOCATION_KEY) renderAdminLocationTelemetry();
@@ -2209,7 +2260,7 @@ showMessage("adminMessage", `Customer access ${status}.`, "success");
 await loadAdminData();
 }
 
-// Customer Support Intake + Typing + Live Location + Admin Reply Listeners
+// Customer Support Intake + Typing + Live Location + Unread Admin Bar + Admin Reply Listeners
 ["supportFullName", "supportEmail", "supportPhone", "supportReasonNote", "supportChatInput"].forEach(id => {
 $(id)?.addEventListener("input", () => {
 const labelMap = {
@@ -2221,6 +2272,17 @@ supportChatInput: "message"
 };
 emitCustomerTyping(labelMap[id] || "message");
 });
+});
+
+$("unreadAdminNotifBar")?.addEventListener("click", () => {
+markAdminMessagesRead();
+$("customerSupportFeed")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+$("customerSupportFeed")?.addEventListener("scroll", () => {
+if (getUnreadAdminMessageCount() > 0) {
+markAdminMessagesRead();
+}
 });
 
 $("toggleCustomerLocationBtn")?.addEventListener("click", () => {
@@ -2281,9 +2343,10 @@ createdAt: new Date().toISOString()
 });
 writeJsonStorage(SUPPORT_MESSAGES_KEY, messages);
 if ($("supportChatInput")) $("supportChatInput").value = "";
+markAdminMessagesRead();
 renderSupportFeeds();
 broadcastSupportEvent("message", messages);
-showMessage("supportFormStatus", "Sent directly to the administrator dashboard.", "success");
+showMessage("supportFormStatus", "Sent directly to Customer Support & Administrator Dashboard.", "success");
 });
 
 $("adminReplyForm")?.addEventListener("submit", e => {
