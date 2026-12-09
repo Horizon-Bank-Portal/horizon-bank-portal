@@ -874,6 +874,7 @@ aria-label="Search transactions"
 <option value="successful">Successful</option>
 <option value="completed">Completed</option>
 <option value="declined">Declined</option>
+<option value="rejected">Rejected</option>
 <option value="reversed">Reversed</option>
 </select>
 </div>
@@ -1624,8 +1625,10 @@ const tx = allCustomerTransactions.find(item => String(item.id) === String(txId)
 if (!tx) return;
 const type = String(tx.transaction_type || "").toLowerCase();
 const status = String(tx.status || "—");
-const isCredit = type === "credit" && status.toLowerCase() !== "declined";
-const isDebit = type === "debit" && status.toLowerCase() !== "declined";
+const statusLower = status.toLowerCase();
+const isInactive = statusLower === "declined" || statusLower === "rejected" || statusLower === "reversed";
+const isCredit = type === "credit" && !isInactive;
+const isDebit = type === "debit" && !isInactive;
 const amountText = `${isCredit ? "+ " : isDebit ? "- " : ""}${money(tx.amount)}`;
 
 $("txDetailsTitle").textContent = formatTxLabel(tx.description || tx.reference, tx.status);
@@ -1950,7 +1953,7 @@ for (const tx of transactions) {
 const amount = Math.abs(Number(tx.amount) || 0);
 const type = String(tx.transaction_type || "").trim().toLowerCase();
 const status = String(tx.status || "").trim().toLowerCase();
-if (status === "declined" || status === "reversed") continue;
+if (status === "declined" || status === "rejected" || status === "reversed") continue;
 if (status === "pending") {
 if (type === "debit") pendingDebitTotal += amount;
 else if (type === "credit") pendingCreditTotal += amount;
@@ -2404,11 +2407,10 @@ return matchesStatus && matchesQuery;
 $("adminTransactions").innerHTML = filtered.length ? filtered.map(t => {
 const type = String(t.transaction_type || "").trim().toLowerCase();
 const statusLower = String(t.status || "").trim().toLowerCase();
-const isReviewable = type === "debit" || (type === "credit" && statusLower === "pending");
 
-const reviewBtns = isReviewable && statusLower === "pending"
-? `<button class="primary" type="button" data-review="${safe(t.id)}" data-new-status="Successful">Approve demo</button> <button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Declined">Decline</button>`
-: isReviewable && (statusLower === "successful" || statusLower === "completed")
+const reviewBtns = statusLower === "pending"
+? `<button class="primary" type="button" data-review="${safe(t.id)}" data-new-status="Successful">Approve demo</button> <button class="secondary" type="button" data-review="${safe(t.id)}" data-new-status="Declined">Decline</button> <button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Rejected">Reject</button>`
+: (statusLower === "successful" || statusLower === "completed" || statusLower === "approved")
 ? `<button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Reversed">Reverse demo</button>`
 : "";
 
