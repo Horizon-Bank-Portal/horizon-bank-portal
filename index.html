@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#10233f">
 <title>Horizon Bank | Personal Banking</title>
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,15 +16,21 @@ display: none;
 html, body {
 -ms-overflow-style: none;
 scrollbar-width: none;
+width: 100%;
+max-width: 100%;
+min-height: 100dvh;
+overflow-x: hidden;
+-webkit-text-size-adjust: 100%;
 }
 :root{--navy:#10233f;--navy2:#18385f;--blue:#285da8;--gold:#c8a45d;--paper:#f4f6fa;--ink:#17263b;--muted:#718096;--line:#e4e9f0;--white:#fff;--green:#18794e;--red:#b53b42;--amber:#946719;--shadow:0 16px 44px rgba(16,35,63,.09)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 button,input,select,textarea{font:inherit}
+input,select,textarea{font-size:16px}
 button{cursor:pointer}
 a{color:inherit}
 .hidden{display:none!important}
-.topbar{background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.topbar{background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.1);padding-top:env(safe-area-inset-top)}
 .topinner{max-width:1180px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}
 .brandmark{width:180px;height:60px;border:none;border-radius:0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -33,7 +39,7 @@ a{color:inherit}
 .top-actions{display:flex;align-items:center;gap:10px}
 .top-actions span{font-size:12px;color:#c7d2e1}
 .shell{max-width:1180px;margin:0 auto;padding:38px 24px 70px}
-.auth-layout{min-height:calc(100vh - 150px);display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch}
+.auth-layout{min-height:calc(100dvh - 150px);display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch}
 .welcome{background:linear-gradient(145deg,#10233f,#1d4777);border-radius:24px;padding:clamp(30px,5vw,58px);color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between}
 .welcome:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(200,164,93,.24);border-radius:50%;right:-140px;bottom:-150px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.02)}
 .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800}
@@ -80,7 +86,7 @@ a{color:inherit}
 .section{margin-top:20px}
 .section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .section-title h2{font-size:17px;margin:0}
-.table-wrap{overflow:auto}
+.table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;min-width:580px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}
 th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
@@ -106,13 +112,13 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .grid{grid-template-columns:1fr}
 .app-head{align-items:flex-start;flex-direction:column}
 .topinner{padding:15px 18px}
-.shell{padding:24px 16px 48px}
+.shell{padding:20px 14px 48px}
 }
 .amount-credit{color:#18794e;font-weight:800}
 .amount-debit{color:#b53b42;font-weight:800}
 .admin-search{width:100%;max-width:440px;border:1px solid #dce3ec;border-radius:10px;padding:12px 13px;background:#fff}
-.details-backdrop{position:fixed;inset:0;background:rgba(10,22,40,.62);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
-.details-panel{background:#fff;border-radius:18px;max-width:850px;width:100%;max-height:88vh;overflow:auto;padding:24px;box-shadow:0 24px 70px #0004}
+.details-backdrop{position:fixed;inset:0;width:100%;height:100dvh;background:rgba(10,22,40,.62);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.details-panel{background:#fff;border-radius:18px;max-width:850px;width:100%;max-height:82dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px;box-shadow:0 24px 70px #0004;margin:auto}
 .details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .detail-cell{background:#f5f7fa;border:1px solid var(--line);border-radius:10px;padding:12px}
 .detail-cell .muted{font-size:11px}
@@ -139,8 +145,11 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .inline-edit-box input{border:1px solid #dce3ec;border-radius:8px;padding:7px 10px;min-width:200px}
 
 /* Customer Internet Banking Preview (#customerView) */
-.hb-mobile-preview-wrap{display:flex;justify-content:center;padding:6px 0 10px}
+.hb-mobile-preview-wrap{display:flex;justify-content:center;padding:6px 0 10px;width:100%}
 .hb-phone-frame{width:100%;max-width:420px;background:#f7f8fa;border:1px solid #dce2ea;border-radius:36px;box-shadow:0 22px 54px rgba(16,35,63,.14);overflow:hidden}
+@media(max-width:480px){
+.hb-phone-frame{border-radius:24px}
+}
 .hb-phone-body{padding:18px 16px 16px}
 .hb-cib-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.06em;color:#0b2447;text-transform:uppercase;margin-bottom:8px}
 .hb-cib-monogram{font-size:20px;font-weight:900;font-style:italic;letter-spacing:-.08em;color:#0b2447;line-height:1}
@@ -191,7 +200,7 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-cib-tx-controls{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .hb-cib-tx-search-wrap{position:relative}
 .hb-cib-tx-search-ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none}
-.hb-cib-tx-search{width:100%;border:1px solid #dbe2ec;border-radius:9px;padding:7px 10px 7px 29px;font-size:12px;background:#f8fafc;color:#0f172a;outline:none;transition:border-color .15s ease,background .15s ease}
+.hb-cib-tx-search{width:100%;border:1px solid #dbe2ec;border-radius:9px;padding:7px 10px 7px 29px;font-size:16px;background:#f8fafc;color:#0f172a;outline:none;transition:border-color .15s ease,background .15s ease}
 .hb-cib-tx-search:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 2px rgba(40,93,168,.15)}
 .hb-cib-tx-pills{display:flex;flex-wrap:wrap;gap:5px}
 .hb-cib-filter-pill{border:1px solid #e2e8f0;background:#f8fafc;color:#475569;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:700;transition:all .14s ease}
@@ -239,7 +248,7 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-mc-circle{width:18px;height:18px;border-radius:50%;display:inline-block}
 .hb-mc-circle.red{background:#eb001b}
 .hb-mc-circle.orange{background:#f79e1b;margin-left:-7px;mix-blend-mode:screen}
-.hb-cib-bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e2e8f0;padding:8px 4px 10px}
+.hb-cib-bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e2e8f0;padding:8px 4px calc(10px + env(safe-area-inset-bottom))}
 .hb-cib-nav-btn{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#475569;font-weight:600;padding:4px}
 .hb-cib-nav-btn.active{color:#0b2447;font-weight:800}
 .hb-cib-nav-ico{font-size:15px;line-height:1}
@@ -272,14 +281,14 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-loc-pill.off{background:#f1f5f9;color:#475569;border-color:#e2e8f0}
 .hb-support-form-classic .field{margin:10px 0}
 .hb-support-form-classic .field label{font-size:11.5px;letter-spacing:.02em;color:#1e293b}
-.hb-support-form-classic .field input,.hb-support-form-classic .field textarea{background:#fbfcfd;border:1px solid #cbd5e1;font-size:13.5px;transition:all .15s ease}
+.hb-support-form-classic .field input,.hb-support-form-classic .field textarea{background:#fbfcfd;border:1px solid #cbd5e1;font-size:16px;transition:all .15s ease}
 .hb-support-form-classic .field input:focus,.hb-support-form-classic .field textarea:focus{background:#fff;border-color:#10233f;box-shadow:0 0 0 3px rgba(16,35,63,.1)}
 .hb-support-submit-btn{width:100%;margin-top:10px;background:linear-gradient(145deg,#10233f,#1e4473);color:#fff;border:1px solid #0b192e;border-radius:10px;padding:12px 16px;font-weight:750;letter-spacing:.02em;box-shadow:0 6px 16px rgba(16,35,63,.18)}
 .hb-support-submit-btn:hover{background:linear-gradient(145deg,#163056,#245187)}
 .hb-support-active-header{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 11px;margin-bottom:10px;font-size:11.5px;color:#334155}
 .hb-support-edit-details-btn{background:none;border:0;padding:0;color:#285da8;font-size:11px;font-weight:750;text-decoration:underline;text-underline-offset:2px}
 .hb-direct-chat-bar{display:flex;gap:8px;margin-top:10px;align-items:center}
-.hb-direct-chat-bar input{flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:13px;background:#fff;outline:none}
+.hb-direct-chat-bar input{flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:16px;background:#fff;outline:none}
 .hb-direct-chat-bar input:focus{border-color:#10233f;box-shadow:0 0 0 3px rgba(16,35,63,.1)}
 .hb-direct-chat-send{background:linear-gradient(145deg,#10233f,#1e4473);color:#fff;border:0;border-radius:10px;padding:10px 15px;font-size:12.5px;font-weight:750;white-space:nowrap}
 .hb-direct-chat-send:hover{background:linear-gradient(145deg,#163056,#245187)}
@@ -510,7 +519,7 @@ aria-label="Search transactions"
 </div>
 </section>
 
-<div class="card" id="transferRequestCard" style="padding:16px;margin-bottom:12px">
+<div class="card" id="transferRequestCard" style="padding:16px;margin-bottom:12px;scroll-margin-top:24px">
 <div class="section-title" style="margin-bottom:8px">
 <h2 style="font-size:15px">Transfer request</h2>
 <button class="secondary" id="toggleTransferSectionBtn" type="button" aria-expanded="true" aria-controls="transferSectionBody" style="padding:6px 10px;font-size:11px">Hide form</button>
@@ -519,7 +528,7 @@ aria-label="Search transactions"
 <form id="transferForm">
 <div class="field"><label for="transferAccountName">Account Name</label><input id="transferAccountName" type="text" maxlength="120" autocomplete="off" required></div>
 <div class="field"><label for="transferAccountNumber">Account Number</label><input id="transferAccountNumber" type="text" maxlength="80" autocomplete="off" required></div>
-<div class="field"><label for="transferAmount">Amount USD</label><input id="transferAmount" type="number" min="0.01" step="0.01" required></div>
+<div class="field"><label for="transferAmount">Amount USD</label><input id="transferAmount" type="number" inputmode="decimal" min="0.01" step="0.01" required></div>
 <button class="primary wide" id="transferSubmit" type="submit">Submit request</button>
 <p class="fineprint">Send and receive money directly from your bank account. Fast delivery, with money typically available in minutes, available through Horizon Bank Internet Banking and Mobile Banking.</p>
 </form>
@@ -967,7 +976,7 @@ aria-label="Search transactions"
 </div>
 <div class="field">
 <label for="billAmount">Amount USD</label>
-<input id="billAmount" type="number" min="0.01" step="0.01" required>
+<input id="billAmount" type="number" inputmode="decimal" min="0.01" step="0.01" required>
 </div>
 <button class="primary wide" id="billPaySubmit" type="submit">Submit bill payment</button>
 <p class="fineprint">Creates a pending debit request for administrator review.</p>
@@ -992,7 +1001,7 @@ aria-label="Search transactions"
 </div>
 <div class="field">
 <label for="checkAmount">Amount USD</label>
-<input id="checkAmount" type="number" min="0.01" step="0.01" required>
+<input id="checkAmount" type="number" inputmode="decimal" min="0.01" step="0.01" required>
 </div>
 <button class="primary wide" id="checkDepositSubmit" type="submit">Submit check deposit</button>
 <p class="fineprint">Creates a pending credit request for administrator review.</p>
@@ -1354,12 +1363,6 @@ $("openCustomerSupportBtn")?.setAttribute("aria-expanded", "true");
 updateSupportModeUI();
 syncSupportFromSupabase().then(() => {
 updateSupportModeUI();
-const isDirectChatVisible = !$("supportActiveChatContainer")?.classList.contains("hidden");
-if (isDirectChatVisible) {
-$("supportDirectChatInput")?.focus();
-} else {
-$("supportFullName")?.focus();
-}
 });
 }
 
@@ -2500,7 +2503,6 @@ $("customerSupportForm")?.classList.remove("hidden");
 $("supportActiveChatContainer")?.classList.add("hidden");
 const bannerSub = document.querySelector(".hb-support-classic-sub");
 if (bannerSub) bannerSub.textContent = "Please complete your details once to start your conversation.";
-$("supportFullName")?.focus();
 });
 
 // Customer Support Intake + Typing + Live Location + Unread Admin Bar + Admin Reply Listeners
@@ -2614,7 +2616,6 @@ is_read_by_customer: true
 if (synced) {
 await syncSupportFromSupabase();
 }
-$("supportDirectChatInput")?.focus();
 });
 
 // Direct Follow-Up Chat Submit (No intake form fields shown)
@@ -2827,14 +2828,14 @@ setCustomerSubView("home");
 document.querySelectorAll("[data-cib-tab]").forEach(b => b.classList.toggle("active", b.dataset.cibTab === "home"));
 applyTransferSectionVisibility(false);
 localStorage.setItem(TRANSFER_HIDDEN_KEY, "false");
-$("transferRequestCard")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-$("transferAccountName")?.focus();
+requestAnimationFrame(() => {
+$("transferRequestCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 });
 
 $("quickBillsBtn").addEventListener("click", () => {
 showMessage("billPayMessage", "");
 $("billPayModal").classList.remove("hidden");
-$("billerName")?.focus();
 });
 
 $("closeBillPayModal").addEventListener("click", () => $("billPayModal").classList.add("hidden"));
@@ -2876,7 +2877,6 @@ btn.disabled = false;
 $("quickDepositBtn").addEventListener("click", () => {
 showMessage("checkDepositMessage", "");
 $("checkDepositModal").classList.remove("hidden");
-$("checkNumber")?.focus();
 });
 
 $("closeCheckDepositModal").addEventListener("click", () => $("checkDepositModal").classList.add("hidden"));
@@ -2933,7 +2933,9 @@ window.scrollTo({ top: 0, behavior: "smooth" });
 setCustomerSubView("payments");
 applyTransferSectionVisibility(false);
 localStorage.setItem(TRANSFER_HIDDEN_KEY, "false");
-$("transferRequestCard")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+requestAnimationFrame(() => {
+$("transferRequestCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 } else if (tab === "cards") {
 setCustomerSubView("cards");
 } else if (tab === "more") {
