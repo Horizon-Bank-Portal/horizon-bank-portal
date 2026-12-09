@@ -180,15 +180,8 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-cib-acct-subbal{font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hb-cib-apy{font-size:11px;color:#64748b;margin-top:4px;display:flex;align-items:center;gap:4px}
 
-/* Upgraded Transaction History Ledger */
+/* Transaction History Ledger */
 .hb-tx-ledger-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
-.hb-tx-ledger-banner{background:linear-gradient(145deg,#0c284d 0%,#14396b 100%);color:#fff;padding:13px 15px 12px}
-.hb-tx-ledger-banner-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
-.hb-tx-ledger-acct{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.92);letter-spacing:.01em}
-.hb-tx-ledger-avail-wrap{text-align:right}
-.hb-tx-ledger-avail-lbl{font-size:10px;color:rgba(255,255,255,.72);display:block;line-height:1.1}
-.hb-tx-ledger-avail-num{font-size:16px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.hb-tx-ledger-banner-sub{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14);font-size:10.5px;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
 .hb-tx-ledger-body{padding:14px 15px 15px}
 .hb-cib-tx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
 .hb-cib-tx-title{font-size:15px;font-weight:800;color:#0f172a;margin:0;line-height:1.2}
@@ -427,19 +420,6 @@ No notifications yet.
 </section>
 
 <section class="hb-tx-ledger-card" id="transactionsSectionCard">
-<div class="hb-tx-ledger-banner">
-<div class="hb-tx-ledger-banner-top">
-<span class="hb-tx-ledger-acct" id="txBannerAcctLabel">Savings •••• 4209</span>
-<div class="hb-tx-ledger-avail-wrap">
-<span class="hb-tx-ledger-avail-lbl">Available Balance</span>
-<span class="hb-tx-ledger-avail-num" id="txBannerAvailBal">$0.00</span>
-</div>
-</div>
-<div class="hb-tx-ledger-banner-sub">
-<span id="txBannerCurrentBal">Current: $0.00</span>
-<span id="txBannerPendingBal">Pending: $0.00</span>
-</div>
-</div>
 <div class="hb-tx-ledger-body">
 <div class="hb-cib-tx-controls" id="txFilterControls">
 <div class="hb-cib-tx-search-wrap">
@@ -1311,10 +1291,6 @@ $("copyAccountNumberBtn").classList.add("hidden");
 $("accountCardBalance").textContent = "—";
 $("accountDisplayName").textContent = "Primary Account";
 $("accountApyLabel").textContent = "APY: 2.15%";
-if ($("txBannerAcctLabel")) $("txBannerAcctLabel").textContent = "Primary Account";
-if ($("txBannerAvailBal")) $("txBannerAvailBal").textContent = "—";
-if ($("txBannerCurrentBal")) $("txBannerCurrentBal").textContent = "Current: —";
-if ($("txBannerPendingBal")) $("txBannerPendingBal").textContent = "Pending: $0.00";
 renderLinkedAccountsList([]);
 return;
 }
@@ -1342,13 +1318,7 @@ $("customerBalance").textContent = money(totalLedgerBalance);
 $("pendingTransactionsView").textContent = money(totalPending);
 $("currentBalancePendingNote").textContent = `(includes ${money(totalPending)} pending)`;
 
-const rawAcct = String(account.account_number || "").replace(/\s+/g, "");
-const last4 = rawAcct.slice(-4) || "4209";
 const acctTypeLabel = account.account_type || "Savings";
-if ($("txBannerAcctLabel")) $("txBannerAcctLabel").textContent = `${acctTypeLabel} •••• ${last4}`;
-if ($("txBannerAvailBal")) $("txBannerAvailBal").textContent = money(availableBalance);
-if ($("txBannerCurrentBal")) $("txBannerCurrentBal").textContent = `Current: ${money(totalLedgerBalance)}`;
-if ($("txBannerPendingBal")) $("txBannerPendingBal").textContent = `Pending: ${money(totalPending)}`;
 
 $("accountType").textContent = customerAccountsList.length > 1 ? "Checking & Savings" : acctTypeLabel;
 $("accountCardBalance").textContent = money(account.balance);
