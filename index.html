@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10233f">
 <title>Horizon Bank | Personal Banking</title>
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Horizon Bank customer portal preview.">
@@ -242,6 +243,8 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-cib-nav-btn{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#475569;font-weight:600;padding:4px}
 .hb-cib-nav-btn.active{color:#0b2447;font-weight:800}
 .hb-cib-nav-ico{font-size:15px;line-height:1}
+.hb-cib-nav-ico-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.hb-nav-unread-badge{position:absolute;top:-5px;right:-11px;min-width:15px;height:15px;padding:0 4px;border-radius:999px;background:#dc2626;color:#fff;font-size:9.5px;font-weight:800;line-height:15px;text-align:center;box-shadow:0 0 0 2px #fff}
 
 /* More Menu Action Row & Classic Customer Support Panel */
 .hb-more-menu-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f8fafc;border:1px solid #dce3ec;border-radius:12px;padding:13px 14px;text-align:left;transition:all .16s ease}
@@ -273,7 +276,14 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-support-form-classic .field input:focus,.hb-support-form-classic .field textarea:focus{background:#fff;border-color:#10233f;box-shadow:0 0 0 3px rgba(16,35,63,.1)}
 .hb-support-submit-btn{width:100%;margin-top:10px;background:linear-gradient(145deg,#10233f,#1e4473);color:#fff;border:1px solid #0b192e;border-radius:10px;padding:12px 16px;font-weight:750;letter-spacing:.02em;box-shadow:0 6px 16px rgba(16,35,63,.18)}
 .hb-support-submit-btn:hover{background:linear-gradient(145deg,#163056,#245187)}
-.hb-chat-feed{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin:12px 0 0}
+.hb-support-active-header{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 11px;margin-bottom:10px;font-size:11.5px;color:#334155}
+.hb-support-edit-details-btn{background:none;border:0;padding:0;color:#285da8;font-size:11px;font-weight:750;text-decoration:underline;text-underline-offset:2px}
+.hb-direct-chat-bar{display:flex;gap:8px;margin-top:10px;align-items:center}
+.hb-direct-chat-bar input{flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:13px;background:#fff;outline:none}
+.hb-direct-chat-bar input:focus{border-color:#10233f;box-shadow:0 0 0 3px rgba(16,35,63,.1)}
+.hb-direct-chat-send{background:linear-gradient(145deg,#10233f,#1e4473);color:#fff;border:0;border-radius:10px;padding:10px 15px;font-size:12.5px;font-weight:750;white-space:nowrap}
+.hb-direct-chat-send:hover{background:linear-gradient(145deg,#163056,#245187)}
+.hb-chat-feed{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin:12px 0 0}
 .hb-chat-msg{padding:8px 11px;border-radius:10px;font-size:12px;line-height:1.4;max-width:88%}
 .hb-chat-msg.customer{background:#0c284d;color:#fff;align-self:flex-end}
 .hb-chat-msg.admin{background:#fff;color:#0f172a;border:1px solid #dce3ec;align-self:flex-start}
@@ -608,13 +618,13 @@ aria-label="Search transactions"
 </div>
 </section>
 
-<!-- Hidden Customer Support Form (Visible ONLY when Customer Support is clicked inside More) -->
+<!-- Hidden Customer Support Panel (Visible ONLY when Customer Support is clicked inside More) -->
 <section class="hb-support-card hidden" id="customerSupportCard" aria-label="Customer Support">
 <div class="hb-support-classic-banner">
 <div>
 <div class="hb-support-classic-eyebrow">HORIZON CLIENT CONCIERGE</div>
 <h2 class="hb-support-classic-title">Customer Support</h2>
-<div class="hb-support-classic-sub">Please complete your details below to connect with an advisor.</div>
+<div class="hb-support-classic-sub">Please complete your details once to start your conversation.</div>
 </div>
 <button type="button" id="closeCustomerSupportBtn" class="hb-support-back-btn">‹ Back</button>
 </div>
@@ -631,6 +641,7 @@ aria-label="Search transactions"
 </div>
 </div>
 
+<!-- One-Time Initial Contact Form (Hidden automatically once the conversation starts) -->
 <form id="customerSupportForm" class="hb-support-form-classic" autocomplete="off">
 <div class="field">
 <label for="supportFullName">Full Name</label>
@@ -650,16 +661,29 @@ aria-label="Search transactions"
 </div>
 <div class="field">
 <label for="supportChatInput">Live Chat Message</label>
-<input id="supportChatInput" name="support_chat_input" type="text" maxlength="500" placeholder="Type a live message to administrator..." autocomplete="off">
+<input id="supportChatInput" name="support_chat_input" type="text" maxlength="500" placeholder="Type your initial message to administrator..." autocomplete="off">
 </div>
-<button class="hb-support-submit-btn" id="supportSendBtn" type="submit">Send to Customer Support</button>
+<button class="hb-support-submit-btn" id="supportSendBtn" type="submit">Start Support Conversation</button>
 </form>
 
-<div id="supportFormStatus" aria-live="polite"></div>
-
-<div class="hb-chat-feed" id="customerSupportFeed" aria-label="Customer Support live chat">
-<div class="empty">No messages yet. Fill out your details above to start a conversation.</div>
+<!-- Active Conversation View (Shown automatically after the first message is sent) -->
+<div id="supportActiveChatContainer" class="hidden">
+<div class="hb-support-active-header">
+<span id="supportActiveSenderSummary">Chatting with Horizon Support</span>
+<button type="button" id="resetSupportIntakeBtn" class="hb-support-edit-details-btn">New inquiry</button>
 </div>
+
+<div class="hb-chat-feed" id="customerSupportFeed" aria-label="Customer Support live chat" style="margin-top:0">
+<div class="empty">Connecting to support thread…</div>
+</div>
+
+<form id="customerDirectReplyForm" class="hb-direct-chat-bar" autocomplete="off">
+<input id="supportDirectChatInput" type="text" maxlength="500" placeholder="Type a message to Customer Support..." autocomplete="off" required>
+<button type="submit" class="hb-direct-chat-send">Send</button>
+</form>
+</div>
+
+<div id="supportFormStatus" aria-live="polite"></div>
 </div>
 </section>
 
@@ -680,7 +704,10 @@ aria-label="Search transactions"
 <span>Payments</span>
 </button>
 <button class="hb-cib-nav-btn" data-cib-tab="more" type="button">
+<span class="hb-cib-nav-ico-wrap">
 <span class="hb-cib-nav-ico" aria-hidden="true">•••</span>
+<span id="navMoreUnreadBadge" class="hb-nav-unread-badge hidden" aria-label="Unread admin messages">0</span>
+</span>
 <span>More</span>
 </button>
 </nav>
@@ -1077,16 +1104,18 @@ function renderUnreadAdminBar(messages = null) {
 const bar = $("unreadAdminNotifBar");
 const textEl = $("unreadAdminNotifText");
 const moreBadge = $("moreSupportUnreadBadge");
+const navMoreBadge = $("navMoreUnreadBadge");
 const unread = getUnreadAdminMessageCount(messages);
 
-if (moreBadge) {
+[moreBadge, navMoreBadge].forEach(el => {
+if (!el) return;
 if (unread > 0) {
-moreBadge.textContent = unread;
-moreBadge.classList.remove("hidden");
+el.textContent = unread;
+el.classList.remove("hidden");
 } else {
-moreBadge.classList.add("hidden");
+el.classList.add("hidden");
 }
-}
+});
 
 if (!bar || !textEl) return;
 if (unread > 0) {
@@ -1098,15 +1127,40 @@ textEl.textContent = "No unread admin messages";
 }
 }
 
+function updateSupportModeUI() {
+const messages = readJsonStorage(SUPPORT_MESSAGES_KEY, []);
+const intake = readJsonStorage(SUPPORT_INTAKE_KEY, null);
+const hasConversation = messages.length > 0 || Boolean(intake && intake.fullName);
+
+const intakeForm = $("customerSupportForm");
+const activeContainer = $("supportActiveChatContainer");
+const bannerSub = document.querySelector(".hb-support-classic-sub");
+
+if (hasConversation) {
+intakeForm?.classList.add("hidden");
+activeContainer?.classList.remove("hidden");
+if (bannerSub) bannerSub.textContent = "Connected with Horizon Client Concierge.";
+if ($("supportActiveSenderSummary")) {
+const displayName = intake?.fullName || [...messages].reverse().find(m => m.sender === "customer")?.senderName;
+$("supportActiveSenderSummary").textContent = displayName ? `Active session · ${displayName}` : "Chatting with Horizon Support";
+}
+} else {
+intakeForm?.classList.remove("hidden");
+activeContainer?.classList.add("hidden");
+if (bannerSub) bannerSub.textContent = "Please complete your details once to start your conversation.";
+}
+}
+
 function renderSupportFeeds() {
 const messages = readJsonStorage(SUPPORT_MESSAGES_KEY, []);
 const customerFeed = $("customerSupportFeed");
 const adminFeed = $("adminSupportFeed");
 
 if (!messages.length) {
-if (customerFeed) customerFeed.innerHTML = '<div class="empty">No messages yet. Fill out your details above to start a conversation.</div>';
+if (customerFeed) customerFeed.innerHTML = '<div class="empty">No messages yet. Type a message below to chat with Customer Support.</div>';
 if (adminFeed) adminFeed.innerHTML = '<div class="empty">No messages received from customers yet.</div>';
 renderUnreadAdminBar(messages);
+updateSupportModeUI();
 return;
 }
 
@@ -1130,6 +1184,7 @@ adminFeed.innerHTML = html;
 adminFeed.scrollTop = adminFeed.scrollHeight;
 }
 renderUnreadAdminBar(messages);
+updateSupportModeUI();
 }
 
 function renderAdminIntakeSummary() {
@@ -1200,9 +1255,10 @@ btn.textContent = "Share Location";
 }
 
 function publishCustomerLocation(locData) {
+const intake = readJsonStorage(SUPPORT_INTAKE_KEY, null);
 const payload = {
 ...locData,
-customerName: $("supportFullName")?.value.trim() || currentProfile?.full_name || "Customer",
+customerName: $("supportFullName")?.value.trim() || intake?.fullName || currentProfile?.full_name || "Customer",
 updatedAt: Date.now()
 };
 writeJsonStorage(SUPPORT_LOCATION_KEY, payload);
@@ -1258,10 +1314,11 @@ updateCustomerLocationBadge(null);
 }
 
 function emitCustomerTyping(fieldLabel = "message") {
+const intake = readJsonStorage(SUPPORT_INTAKE_KEY, null);
 const payload = {
 isTyping: true,
 fieldLabel,
-customerName: $("supportFullName")?.value.trim() || currentProfile?.full_name || "Customer",
+customerName: $("supportFullName")?.value.trim() || intake?.fullName || currentProfile?.full_name || "Customer",
 updatedAt: Date.now()
 };
 writeJsonStorage(SUPPORT_TYPING_KEY, payload);
@@ -1275,7 +1332,6 @@ broadcastSupportEvent("typing", stopped);
 }, 2200);
 }
 
-// Keep the support form completely blank/unfilled until the customer opens it and fills in their details
 function clearCustomerSupportForm() {
 const form = $("customerSupportForm");
 if (form) form.reset();
@@ -1284,6 +1340,7 @@ if ($("supportEmail")) $("supportEmail").value = "";
 if ($("supportPhone")) $("supportPhone").value = "";
 if ($("supportReasonNote")) $("supportReasonNote").value = "";
 if ($("supportChatInput")) $("supportChatInput").value = "";
+if ($("supportDirectChatInput")) $("supportDirectChatInput").value = "";
 showMessage("supportFormStatus", "");
 }
 
@@ -1294,8 +1351,16 @@ $("cibCardsPanel")?.classList.add("hidden");
 $("cibMorePanel")?.classList.add("hidden");
 $("customerSupportCard")?.classList.remove("hidden");
 $("openCustomerSupportBtn")?.setAttribute("aria-expanded", "true");
-syncSupportFromSupabase();
+updateSupportModeUI();
+syncSupportFromSupabase().then(() => {
+updateSupportModeUI();
+const isDirectChatVisible = !$("supportActiveChatContainer")?.classList.contains("hidden");
+if (isDirectChatVisible) {
+$("supportDirectChatInput")?.focus();
+} else {
 $("supportFullName")?.focus();
+}
+});
 }
 
 function closeCustomerSupportPanel() {
@@ -1396,7 +1461,10 @@ renderAdminLocationTelemetry();
 
 window.addEventListener("storage", e => {
 if (e.key === SUPPORT_MESSAGES_KEY || e.key === SUPPORT_LAST_SEEN_ADMIN_KEY) renderSupportFeeds();
-if (e.key === SUPPORT_INTAKE_KEY) renderAdminIntakeSummary();
+if (e.key === SUPPORT_INTAKE_KEY) {
+renderAdminIntakeSummary();
+updateSupportModeUI();
+}
 if (e.key === SUPPORT_TYPING_KEY) renderAdminTypingIndicator();
 if (e.key === SUPPORT_LOCATION_KEY) renderAdminLocationTelemetry();
 });
@@ -1590,7 +1658,7 @@ const isMore = tabName === "more";
 $("cibOverviewSection")?.classList.toggle("hidden", isCards || isMore);
 $("cibCardsPanel")?.classList.toggle("hidden", !isCards);
 $("cibMorePanel")?.classList.toggle("hidden", !isMore);
-// Always hide the Customer Support form unless the customer explicitly clicks "Customer Support" inside More
+// Always hide the Customer Support panel unless the customer explicitly clicks "Customer Support" inside More
 $("customerSupportCard")?.classList.add("hidden");
 $("openCustomerSupportBtn")?.setAttribute("aria-expanded", "false");
 
@@ -2424,15 +2492,27 @@ $("closeCustomerSupportBtn")?.addEventListener("click", () => {
 closeCustomerSupportPanel();
 });
 
+// Start a fresh inquiry if the customer chooses to submit new contact details
+$("resetSupportIntakeBtn")?.addEventListener("click", () => {
+localStorage.removeItem(SUPPORT_INTAKE_KEY);
+clearCustomerSupportForm();
+$("customerSupportForm")?.classList.remove("hidden");
+$("supportActiveChatContainer")?.classList.add("hidden");
+const bannerSub = document.querySelector(".hb-support-classic-sub");
+if (bannerSub) bannerSub.textContent = "Please complete your details once to start your conversation.";
+$("supportFullName")?.focus();
+});
+
 // Customer Support Intake + Typing + Live Location + Unread Admin Bar + Admin Reply Listeners
-["supportFullName", "supportEmail", "supportPhone", "supportReasonNote", "supportChatInput"].forEach(id => {
+["supportFullName", "supportEmail", "supportPhone", "supportReasonNote", "supportChatInput", "supportDirectChatInput"].forEach(id => {
 $(id)?.addEventListener("input", () => {
 const labelMap = {
 supportFullName: "full name",
 supportEmail: "email",
 supportPhone: "phone",
 supportReasonNote: "reason note",
-supportChatInput: "message"
+supportChatInput: "message",
+supportDirectChatInput: "message"
 };
 emitCustomerTyping(labelMap[id] || "message");
 });
@@ -2472,6 +2552,7 @@ broadcastSupportEvent("location", updated);
 }
 });
 
+// One-Time Initial Intake Form Submit
 $("customerSupportForm")?.addEventListener("submit", async e => {
 e.preventDefault();
 const fullName = $("supportFullName").value.trim();
@@ -2507,9 +2588,10 @@ text: outgoingText,
 createdAt: nowIso
 });
 writeJsonStorage(SUPPORT_MESSAGES_KEY, messages);
-if ($("supportChatInput")) $("supportChatInput").value = "";
+clearCustomerSupportForm();
 markAdminMessagesRead();
 renderSupportFeeds();
+updateSupportModeUI();
 broadcastSupportEvent("message", messages);
 
 let authUserId = null;
@@ -2531,9 +2613,52 @@ is_read_by_customer: true
 
 if (synced) {
 await syncSupportFromSupabase();
-showMessage("supportFormStatus", "Your inquiry has been sent to Horizon Customer Support.", "success");
-} else {
-showMessage("supportFormStatus", "Sent to Customer Support (local sync active).", "success");
+}
+$("supportDirectChatInput")?.focus();
+});
+
+// Direct Follow-Up Chat Submit (No intake form fields shown)
+$("customerDirectReplyForm")?.addEventListener("submit", async e => {
+e.preventDefault();
+const text = $("supportDirectChatInput").value.trim();
+if (!text) return;
+
+const intake = readJsonStorage(SUPPORT_INTAKE_KEY, null);
+const senderName = intake?.fullName || currentProfile?.full_name || "Customer";
+const nowIso = new Date().toISOString();
+
+const messages = readJsonStorage(SUPPORT_MESSAGES_KEY, []);
+messages.push({
+id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+sender: "customer",
+senderName,
+text,
+createdAt: nowIso
+});
+writeJsonStorage(SUPPORT_MESSAGES_KEY, messages);
+$("supportDirectChatInput").value = "";
+markAdminMessagesRead();
+renderSupportFeeds();
+broadcastSupportEvent("message", messages);
+
+let authUserId = null;
+try {
+const { data: { user } } = await supabaseClient.auth.getUser();
+authUserId = user?.id || null;
+} catch (_) {}
+
+const synced = await persistSupportMessageToSupabase({
+user_id: authUserId,
+sender: "customer",
+sender_name: senderName,
+email: intake?.email || currentProfile?.email || "",
+phone: intake?.phone || currentProfile?.phone_number || "",
+message: text,
+is_read_by_customer: true
+});
+
+if (synced) {
+await syncSupportFromSupabase();
 }
 });
 
