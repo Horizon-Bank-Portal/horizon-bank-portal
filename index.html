@@ -529,6 +529,7 @@ aria-label="Search transactions"
 <div class="field"><label for="transferAccountName">Account Name</label><input id="transferAccountName" type="text" maxlength="120" autocomplete="off" required></div>
 <div class="field"><label for="transferAccountNumber">Account Number</label><input id="transferAccountNumber" type="text" maxlength="80" autocomplete="off" required></div>
 <div class="field"><label for="transferAmount">Amount USD</label><input id="transferAmount" type="number" inputmode="decimal" min="0.01" step="0.01" required></div>
+<div class="field"><label for="transferDescription">Description</label><input id="transferDescription" type="text" maxlength="200" placeholder="e.g., Invoice payment or personal transfer" autocomplete="off" required></div>
 <button class="primary wide" id="transferSubmit" type="submit">Submit request</button>
 <p class="fineprint">Send and receive money directly from your bank account. Fast delivery, with money typically available in minutes, available through Horizon Bank Internet Banking and Mobile Banking.</p>
 </form>
@@ -2401,7 +2402,7 @@ const matchesQuery = !q || [t.user_id, t.description, t.recipient_account_name, 
 return matchesStatus && matchesQuery;
 });
 $("adminTransactions").innerHTML = filtered.length ? filtered.map(t => {
-const isTransfer = t.transaction_type === "Debit" && /^(illustrative )?transfer request$/i.test(String(t.description || "").trim());
+const isTransfer = t.transaction_type === "Debit" && (Boolean(String(t.recipient_account_number || "").trim()) || /^(illustrative )?transfer request$/i.test(String(t.description || "").trim()));
 const reviewBtns = isTransfer && t.status === "Pending"
 ? `<button class="primary" type="button" data-review="${safe(t.id)}" data-new-status="Successful">Approve demo</button> <button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Declined">Decline</button>`
 : isTransfer && t.status === "Successful"
@@ -3004,19 +3005,28 @@ e.preventDefault();
 const accountName = $("transferAccountName").value.trim();
 const accountNumber = $("transferAccountNumber").value.trim();
 const amount = Number($("transferAmount").value);
-if (!accountName || !accountNumber || !Number.isFinite(amount) || amount <= 0) {
-showMessage("transferMessage", "Enter the account name, account number, and an amount greater than zero.", "error");
+const description = $("transferDescription").value.trim();
+if (!accountName || !accountNumber || !Number.isFinite(amount) || amount <= 0 || !description) {
+showMessage("transferMessage", "Enter the account name, account number, amount greater than zero, and a description.", "error");
 return;
 }
 const btn = $("transferSubmit");
 btn.disabled = true;
 showMessage("transferMessage", "Submitting illustrative request…");
 try {
-const { error } = await supabaseClient.rpc("submit_demo_transfer", {
+let { error } = await supabaseClient.rpc("submit_demo_transfer", {
+p_account_name: accountName,
+p_account_number: accountNumber,
+p_amount: amount,
+p_description: description
+});
+if (error && /p_description|function submit_demo_transfer/i.test(error.message || "")) {
+({ error } = await supabaseClient.rpc("submit_demo_transfer", {
 p_account_name: accountName,
 p_account_number: accountNumber,
 p_amount: amount
-});
+}));
+}
 if (error) throw error;
 $("transferForm").reset();
 const { data: { user } } = await supabaseClient.auth.getUser();
