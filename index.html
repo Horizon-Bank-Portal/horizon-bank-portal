@@ -60,6 +60,24 @@
  padding-bottom: 78px;
  }
 
+ /* Hide bottom navigation when logged out */
+ .app-shell.is-logged-out {
+ padding-bottom: 24px;
+ }
+
+ .app-shell.is-logged-out .bottom-nav {
+ display: none;
+ }
+
+ /* Toggle logged-out vs logged-in sections */
+ .app-shell.is-logged-out .logged-in-view {
+ display: none;
+ }
+
+ .app-shell.is-logged-in .logged-out-view {
+ display: none;
+ }
+
  /* Top Institutional Header */
  .top-header {
  background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
@@ -490,8 +508,76 @@
  color: #166534;
  }
 
+ .status-banner.is-error {
+ background-color: #fef2f2;
+ border-color: #fecaca;
+ color: #991b1b;
+ }
+
  .status-banner.is-visible {
  display: block;
+ }
+
+ /* Authenticated Client Portal View */
+ .portal-card {
+ background-color: var(--surface-card);
+ border-radius: var(--radius-card);
+ padding: 20px;
+ box-shadow: var(--shadow-card);
+ border: 1px solid var(--border-light);
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+ }
+
+ .portal-header {
+ display: flex;
+ align-items: flex-start;
+ justify-content: space-between;
+ gap: 12px;
+ }
+
+ .portal-balance {
+ font-family: var(--font-serif);
+ font-size: 32px;
+ font-weight: 700;
+ color: var(--text-primary);
+ font-variant-numeric: tabular-nums;
+ }
+
+ .portal-meta-row {
+ display: flex;
+ justify-content: space-between;
+ padding: 10px 0;
+ border-top: 1px solid #f1f5f9;
+ font-size: 12.5px;
+ }
+
+ .portal-meta-label {
+ color: var(--text-secondary);
+ }
+
+ .portal-meta-value {
+ font-weight: 600;
+ color: var(--text-primary);
+ }
+
+ .sign-out-btn {
+ appearance: none;
+ background-color: var(--surface-subtle);
+ border: 1px solid var(--border-light);
+ color: var(--text-primary);
+ font-family: var(--font-sans);
+ font-size: 12px;
+ font-weight: 600;
+ padding: 7px 12px;
+ border-radius: 7px;
+ cursor: pointer;
+ }
+
+ .sign-out-btn:hover {
+ border-color: #cbd5e1;
+ background-color: #f1f5f9;
  }
 
  /* Standard Bottom Navigation Bar */
@@ -560,7 +646,7 @@
  </style>
 </head>
 <body>
- <div class="app-shell">
+ <div class="app-shell is-logged-out" id="appShell">
  <!-- Top Header -->
  <header class="top-header">
  <div class="brand-lockup">
@@ -617,12 +703,14 @@
  clip-rule="evenodd"
  />
  </svg>
- <span>Secure Private Client Access</span>
+ <span id="headerSessionBadge">Secure Private Client Access</span>
  </div>
  </header>
 
  <!-- Main Content -->
  <main class="main-content">
+ <!-- Logged-Out View -->
+ <div class="logged-out-view" style="display: flex; flex-direction: column; gap: 16px;">
  <!-- Hero Card -->
  <section class="hero-card" aria-label="Private Banking Overview">
  <p class="hero-eyebrow">ESTABLISHED 1962 &bull; PRIVATE BANKING CLIENT PORTAL</p>
@@ -732,7 +820,6 @@
  </div>
 
  <form class="auth-form" id="authForm" novalidate>
- <!-- Registration Fields (Shown when "Open an Account" is active) -->
  <div class="register-only" id="registerFields">
  <div class="field-group">
  <label class="field-label" for="fullName">Full Legal Name</label>
@@ -824,10 +911,36 @@
 
  <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
  </section>
+ </div>
+
+ <!-- Logged-In View (Visible after successful sign-in / registration) -->
+ <section class="logged-in-view portal-card" aria-label="Private Client Account">
+ <div class="portal-header">
+ <div>
+ <p class="auth-eyebrow" id="portalSectionLabel">HOME OVERVIEW</p>
+ <h2 class="auth-title" id="portalClientName">Private Client Account</h2>
+ <p class="auth-subtitle" id="portalClientEmail" style="margin-bottom: 0;"></p>
+ </div>
+ <button type="button" class="sign-out-btn" id="signOutBtn">Sign Out</button>
+ </div>
+
+ <div id="portalSectionContent">
+ <div class="portal-balance">$148,250.00</div>
+ <p class="auth-subtitle" style="margin-bottom: 10px;">Primary Savings (&bull;&bull;&bull;&bull; 4209) &bull; Active Session</p>
+ <div class="portal-meta-row">
+ <span class="portal-meta-label">Relationship Tier</span>
+ <span class="portal-meta-value">Private Wealth Client</span>
+ </div>
+ <div class="portal-meta-row">
+ <span class="portal-meta-label">Security Status</span>
+ <span class="portal-meta-value">Verified Session</span>
+ </div>
+ </div>
+ </section>
  </main>
 
- <!-- Bottom Navigation -->
- <nav class="bottom-nav" aria-label="Primary Navigation">
+ <!-- Bottom Navigation (Shown only when logged in) -->
+ <nav class="bottom-nav" id="bottomNav" aria-label="Primary Navigation">
  <button type="button" class="nav-item is-active" data-nav="Home" aria-current="page">
  <span class="nav-icon-box" aria-hidden="true">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -890,6 +1003,7 @@
 
  <script>
  (function () {
+ const appShell = document.getElementById("appShell");
  const authCard = document.getElementById("authCard");
  const tabSignIn = document.getElementById("tabSignIn");
  const tabRegister = document.getElementById("tabRegister");
@@ -897,13 +1011,75 @@
  const authSubtitle = document.getElementById("authSubtitle");
  const privacyNotice = document.getElementById("privacyNotice");
  const submitBtnText = document.getElementById("submitBtnText");
+ const emailInput = document.getElementById("email");
  const passwordInput = document.getElementById("password");
+ const fullNameInput = document.getElementById("fullName");
  const togglePasswordBtn = document.getElementById("togglePassword");
  const authForm = document.getElementById("authForm");
  const statusBanner = document.getElementById("statusBanner");
  const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
  const supportBtn = document.getElementById("supportBtn");
+ const signOutBtn = document.getElementById("signOutBtn");
+ const headerSessionBadge = document.getElementById("headerSessionBadge");
+ const portalSectionLabel = document.getElementById("portalSectionLabel");
+ const portalClientName = document.getElementById("portalClientName");
+ const portalClientEmail = document.getElementById("portalClientEmail");
+ const portalSectionContent = document.getElementById("portalSectionContent");
  const navItems = document.querySelectorAll(".nav-item");
+
+ const sectionViews = {
+ Home: `
+ <div class="portal-balance">$148,250.00</div>
+ <p class="auth-subtitle" style="margin-bottom: 10px;">Primary Savings (&bull;&bull;&bull;&bull; 4209) &bull; Active Session</p>
+ <div class="portal-meta-row">
+ <span class="portal-meta-label">Relationship Tier</span>
+ <span class="portal-meta-value">Private Wealth Client</span>
+ </div>
+ <div class="portal-meta-row">
+ <span class="portal-meta-label">Security Status</span>
+ <span class="portal-meta-value">Verified Session</span>
+ </div>
+ `,
+ Cards: `
+ <p class="auth-subtitle" style="margin-bottom: 10px;">Issued Private Banking Cards</p>
+ <div class="portal-meta-row">
+ <span class="portal-meta-label">Horizon Private Reserve</span>
+ <span class="portal-meta-value">&bull;&bull;&bull;&bull; 8841 &bull; Active</span>
+ </div>
+ <div class="portal-meta-row">
+ <span class="portal-meta-label">Card Controls</span>
+ <span class="portal-meta-value">International &amp; Lock Enabled</span>
+ </div>
+ `,
+ Payments: `
+ <p class="auth-subtitle" style="margin-bottom: 10px;">Transfers &amp; Settlement</p>
+ <div class="portal-meta-row">
+ <span class="portal-meta-label">Outgoing ACH / Wire</span>
+ <span class="portal-meta-value">Ready</span>
+ </div>
+ <div class="portal-meta-row">
+ <span class="portal-meta-label">Administrative Review</span>
+ <span class="portal-meta-value">Enabled for Large Transfers</span>
+ </div>
+ `,
+ More: `
+ <p class="auth-subtitle" style="margin-bottom: 10px;">Client Notices &amp; Preferences</p>
+ <div class="portal-meta-row">
+ <span class="portal-meta-label">Unread Notice (1)</span>
+ <span class="portal-meta-value">Quarterly Statement Available</span>
+ </div>
+ <div class="portal-meta-row">
+ <span class="portal-meta-label">Privacy Controls</span>
+ <span class="portal-meta-value">Discretionary Mode Active</span>
+ </div>
+ `,
+ };
+
+ function showBanner(message, isError) {
+ statusBanner.textContent = message;
+ statusBanner.classList.toggle("is-error", Boolean(isError));
+ statusBanner.classList.add("is-visible");
+ }
 
  function setMode(mode) {
  const isRegister = mode === "register";
@@ -934,6 +1110,34 @@
  statusBanner.classList.remove("is-visible");
  }
 
+ function setAuthenticated(isLoggedIn, userEmail, clientName) {
+ appShell.classList.toggle("is-logged-in", isLoggedIn);
+ appShell.classList.toggle("is-logged-out", !isLoggedIn);
+
+ if (isLoggedIn) {
+ headerSessionBadge.textContent = "Authenticated Session";
+ portalClientEmail.textContent = userEmail;
+ portalClientName.textContent = clientName || "Private Client Account";
+ setPortalTab("Home");
+ } else {
+ headerSessionBadge.textContent = "Secure Private Client Access";
+ }
+ }
+
+ function setPortalTab(tabName) {
+ navItems.forEach((btn) => {
+ const isMatch = btn.getAttribute("data-nav") === tabName;
+ btn.classList.toggle("is-active", isMatch);
+ if (isMatch) {
+ btn.setAttribute("aria-current", "page");
+ } else {
+ btn.removeAttribute("aria-current");
+ }
+ });
+ portalSectionLabel.textContent = `${tabName.toUpperCase()} OVERVIEW`;
+ portalSectionContent.innerHTML = sectionViews[tabName] || sectionViews.Home;
+ }
+
  tabSignIn.addEventListener("click", () => setMode("signin"));
  tabRegister.addEventListener("click", () => setMode("register"));
 
@@ -946,33 +1150,53 @@
  authForm.addEventListener("submit", (event) => {
  event.preventDefault();
  const isRegister = authCard.classList.contains("is-register");
- const emailVal = document.getElementById("email").value.trim() || "client@horizonprivate.com";
- statusBanner.textContent = isRegister
- ? `Private client registration request prepared for ${emailVal}.`
- : `Secure sign-in request prepared for ${emailVal}.`;
- statusBanner.classList.add("is-visible");
+ const emailVal = emailInput.value.trim();
+ const passwordVal = passwordInput.value.trim();
+ const nameVal = fullNameInput.value.trim();
+
+ if (!emailVal || !emailVal.includes("@")) {
+ showBanner("Please enter a valid email address.", true);
+ return;
+ }
+ if (!passwordVal) {
+ showBanner("Please enter your password.", true);
+ return;
+ }
+ if (isRegister && !nameVal) {
+ showBanner("Please enter your full legal name to open an account.", true);
+ return;
+ }
+
+ // Replace this block with your real backend authentication request (e.g., fetch('/api/login'))
+ setAuthenticated(true, emailVal, isRegister ? nameVal : "Private Client Account");
+ });
+
+ signOutBtn.addEventListener("click", () => {
+ setAuthenticated(false, "", "");
+ statusBanner.classList.remove("is-visible");
  });
 
  forgotPasswordBtn.addEventListener("click", () => {
- statusBanner.textContent =
- "Password recovery instructions can be dispatched to your verified private email address.";
- statusBanner.classList.add("is-visible");
+ showBanner(
+ "Password recovery instructions can be dispatched to your verified private email address.",
+ false
+ );
  });
 
  supportBtn.addEventListener("click", () => {
- statusBanner.textContent =
- "Private Client Concierge is available 24/7 for confidential account assistance.";
- statusBanner.classList.add("is-visible");
+ showBanner(
+ "Private Client Concierge is available 24/7 for confidential account assistance.",
+ false
+ );
  });
 
  navItems.forEach((item) => {
  item.addEventListener("click", () => {
- navItems.forEach((btn) => {
- btn.classList.remove("is-active");
- btn.removeAttribute("aria-current");
- });
- item.classList.add("is-active");
- item.setAttribute("aria-current", "page");
+ if (!appShell.classList.contains("is-logged-in")) {
+ return;
+ }
+ const targetTab = item.getAttribute("data-nav");
+ setPortalTab(targetTab);
  });
  });
  })();
