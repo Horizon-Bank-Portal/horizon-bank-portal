@@ -125,6 +125,7 @@ z-index:0;
 .field input.has-right-btn{padding-right:64px}
 .field textarea{min-height:76px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(11,35,66,.1)}
+.field-hint{font-size:11.5px;color:var(--muted);margin-top:-2px;font-weight:500}
 .pw-toggle-btn{position:absolute;right:8px;background:#f8fafc;border:1px solid #e2e8f0;color:#475569;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:6px}
 .pw-toggle-btn:hover{color:var(--navy);border-color:#cbd5e1}
 
@@ -749,10 +750,45 @@ aria-label="Search transactions"
 </div>
 <div id="transferSectionBody">
 <form id="transferForm">
-<div class="field"><label for="transferAccountName">Account Name</label><input id="transferAccountName" type="text" maxlength="120" autocomplete="off" required></div>
-<div class="field"><label for="transferAccountNumber">Account Number</label><input id="transferAccountNumber" type="text" maxlength="80" autocomplete="off" required></div>
-<div class="field"><label for="transferAmount">Amount USD</label><input id="transferAmount" type="number" inputmode="decimal" min="0.01" step="0.01" required></div>
-<div class="field"><label for="transferDescription">Description</label><input id="transferDescription" type="text" maxlength="200" placeholder="e.g., Invoice payment or personal transfer" autocomplete="off" required></div>
+<div class="field">
+<label for="transferFromAccount">From Account</label>
+<select id="transferFromAccount" required>
+<option value="">Primary Account</option>
+</select>
+</div>
+<div class="field">
+<label for="transferType">Transfer Type</label>
+<select id="transferType" required>
+<option value="Standard ACH (1-2 business days)">Standard ACH (1-2 business days)</option>
+<option value="Domestic Wire (Same business day)">Domestic Wire (Same business day)</option>
+<option value="Horizon Internal Transfer (Instant)">Horizon Internal Transfer (Instant)</option>
+</select>
+</div>
+<div class="field">
+<label for="transferBankName">Recipient Bank Name</label>
+<input id="transferBankName" type="text" maxlength="100" placeholder="e.g., Chase, Wells Fargo, Bank of America" autocomplete="off" required>
+</div>
+<div class="field">
+<label for="transferRoutingNumber">Routing Number (9 digits)</label>
+<input id="transferRoutingNumber" type="text" inputmode="numeric" maxlength="9" pattern="\d{9}" placeholder="e.g., 021000021" autocomplete="off" required>
+</div>
+<div class="field">
+<label for="transferAccountName">Account Name</label>
+<input id="transferAccountName" type="text" maxlength="120" placeholder="Recipient's full legal or business name" autocomplete="off" required>
+</div>
+<div class="field">
+<label for="transferAccountNumber">Account Number</label>
+<input id="transferAccountNumber" type="text" maxlength="80" placeholder="Recipient's account number" autocomplete="off" required>
+</div>
+<div class="field">
+<label for="transferAmount">Amount USD</label>
+<input id="transferAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="$0.00" required>
+<div class="field-hint" id="transferAvailableHint">Available: $0.00</div>
+</div>
+<div class="field">
+<label for="transferDescription">Description</label>
+<input id="transferDescription" type="text" maxlength="200" placeholder="e.g., Invoice or personal transfer" autocomplete="off" required>
+</div>
 <button class="primary wide" id="transferSubmit" type="submit">Submit request</button>
 <p class="fineprint">Send and receive money directly from your bank account. Fast delivery, with money typically available in minutes, available through Horizon Bank Internet Banking and Mobile Banking.</p>
 </form>
@@ -1993,7 +2029,40 @@ else if (!raw && normalizedStatus === "reversed") label = "Reversal";
 return label;
 };
 
+const parseTransferDetails = (tx) => {
+const rawDesc = String(tx?.description || "").trim();
+const bracketMatch = rawDesc.match(/^\[([^\]]+)\]\s*(.*)$/);
+let bankName = String(tx?.recipient_bank_name || "").trim();
+let routingNumber = String(tx?.recipient_routing_number || "").trim();
+let transferType = String(tx?.transfer_method || "").trim();
+let cleanMemo = rawDesc;
+
+if (bracketMatch) {
+const metaChunk = bracketMatch[1];
+cleanMemo = bracketMatch[2] || rawDesc;
+const parts = metaChunk.split("|").map(s => s.trim());
+for (const part of parts) {
+if (/^Bank:\s*/i.test(part) && !bankName) bankName = part.replace(/^Bank:\s*/i, "");
+else if (/^Routing:\s*/i.test(part) && !routingNumber) routingNumber = part.replace(/^Routing:\s*/i, "");
+else if (/^Type:\s*/i.test(part) && !transferType) transferType = part.replace(/^Type:\s*/i, "");
+}
+}
+
+return {
+bankName: bankName || "Horizon Bank",
+routingNumber: routingNumber || "—",
+transferType,
+cleanMemo: formatTxLabel(cleanMemo, tx?.status)
+};
+};
+
 const getTxChannelLabel = (tx) => {
+const parsed = parseTransferDetails(tx);
+if (parsed.transferType) {
+if (/wire/i.test(parsed.transferType)) return "Domestic Wire";
+if (/internal/i.test(parsed.transferType)) return "Internal Transfer";
+if (/ach/i.test(parsed.transferType)) return "Standard ACH";
+}
 const desc = String(tx?.description || "").toLowerCase();
 const type = String(tx?.transaction_type || "").toLowerCase();
 if (desc.includes("wire")) return "Outgoing Wire";
@@ -2013,7 +2082,7 @@ return tx?.id !== undefined && tx?.id !== null ? `HB-BEVO-${tx.id}` : "HB-BEVO";
 const getTxRecipientName = (tx) => {
 const explicit = String(tx?.recipient_account_name ?? "").trim();
 if (explicit) return explicit;
-const cleanedDesc = formatTxLabel(tx?.description || "", tx?.status || "").trim();
+const cleanedDesc = parseTransferDetails(tx).cleanMemo;
 if (cleanedDesc && cleanedDesc !== "Account activity") return cleanedDesc;
 return String(tx?.transaction_type || "").toLowerCase() === "credit" ? "Horizon Bank" : "Account Holder";
 };
@@ -2034,9 +2103,10 @@ const seq = String(tx?.id ?? "001").padStart(3, "0");
 return `TXN-${y}${m}${d}-${seq}`;
 };
 
-const formatSourceAccountLabel = () => {
-const name = activeCustomerAccount?.account_name || "Primary Savings";
-const rawNum = String(activeCustomerAccount?.account_number || "").replace(/\s+/g, "");
+const formatSourceAccountLabel = (accountObj = null) => {
+const target = accountObj || activeCustomerAccount;
+const name = target?.account_name || "Primary Savings";
+const rawNum = String(target?.account_number || "").replace(/\s+/g, "");
 const last4 = rawNum.slice(-4) || "4209";
 return `${name} (•••• ${last4})`;
 };
@@ -2049,6 +2119,7 @@ activeReceiptTx = tx;
 const type = String(tx.transaction_type || "").toLowerCase();
 const rawStatus = String(tx.status || "Completed").trim();
 const statusLower = rawStatus.toLowerCase();
+const parsedDetails = parseTransferDetails(tx);
 
 const isDeclined = statusLower === "declined" || statusLower === "rejected" || statusLower === "failed" || statusLower === "reversed";
 const isPending = statusLower === "pending";
@@ -2059,20 +2130,20 @@ const isCredit = type === "credit" && !isDeclined;
 const isDebit = type === "debit" && !isDeclined;
 const amountText = `${isCredit ? "+" : isDebit ? "-" : ""}${money(tx.amount)}`;
 
-const titleLabel = formatTxLabel(tx.description || tx.reference, tx.status);
+const titleLabel = parsedDetails.cleanMemo || formatTxLabel(tx.description || tx.reference, tx.status);
 const pillLabel = isPending ? "Pending review" : isDeclined ? (rawStatus.charAt(0).toUpperCase() + rawStatus.slice(1).toLowerCase()) : "Completed";
 const statusDisplay = isPending ? "Pending Review" : (rawStatus.charAt(0).toUpperCase() + rawStatus.slice(1).toLowerCase());
 
-const transferTypeDisplay = type === "credit"
+const transferTypeDisplay = parsedDetails.transferType || (type === "credit"
 ? (String(tx.description || "").toLowerCase().includes("check") ? "Mobile Check Deposit" : "Incoming Direct Deposit (ACH)")
-: (String(tx.description || "").toLowerCase().includes("bill") ? "Electronic Bill Payment" : "Outgoing Bank Transfer (ACH)");
+: (String(tx.description || "").toLowerCase().includes("bill") ? "Electronic Bill Payment" : "Outgoing Bank Transfer (ACH)"));
 
 const dateTimeStr = tx.created_at ? (formatTxDateTime(tx.created_at) || new Date(tx.created_at).toLocaleString()) : "—";
 const refNumber = getTxReference(tx);
 const instTxId = formatInstitutionalTxId(tx);
 const recipientName = getTxRecipientName(tx);
 const recipientAcct = getTxRecipientAccount(tx);
-const memoText = formatTxLabel(tx.description, tx.status);
+const memoText = parsedDetails.cleanMemo;
 
 const disclaimerNotice = isPending
 ? "This transfer is pending administrative review. Funds will be deducted upon approval. This is an electronic receipt for your records."
@@ -2104,7 +2175,8 @@ $("txDetailsContent").innerHTML = `
 <div class="hb-receipt-group">
 <div class="hb-receipt-group-title">RECIPIENT</div>
 <div class="hb-receipt-row"><span class="hb-receipt-key">Recipient Name</span><span class="hb-receipt-val">${safe(recipientName)}</span></div>
-<div class="hb-receipt-row"><span class="hb-receipt-key">Bank Name</span><span class="hb-receipt-val">Horizon Bank</span></div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Bank Name</span><span class="hb-receipt-val">${safe(parsedDetails.bankName)}</span></div>
+${parsedDetails.routingNumber !== "—" ? `<div class="hb-receipt-row"><span class="hb-receipt-key">Routing Number</span><span class="hb-receipt-val">${safe(parsedDetails.routingNumber)}</span></div>` : ""}
 <div class="hb-receipt-row"><span class="hb-receipt-key">Account Number</span><span class="hb-receipt-val">${safe(recipientAcct)}</span></div>
 <div class="hb-receipt-row"><span class="hb-receipt-key">Memo / Description</span><span class="hb-receipt-val">${safe(memoText)}</span></div>
 </div>
@@ -2145,7 +2217,7 @@ const summaryText = [
 `Amount: ${amountText} USD`,
 `Status: ${statusDisplay}`,
 `Date & Time: ${dateTimeStr}`,
-`Recipient: ${recipientName} (${recipientAcct})`,
+`Recipient: ${recipientName} (${parsedDetails.bankName} · ${recipientAcct})`,
 `Reference: ${refNumber}`,
 `Transaction ID: ${instTxId}`
 ].join("\n");
@@ -2246,6 +2318,37 @@ const type = acc.account_type || "Account";
 const bal = money(Number(acc.balance ?? 0));
 return `<div class="hb-cib-acct-subrow"><div><div class="hb-cib-acct-subname">${safe(name)}</div><div class="hb-cib-acct-submeta">${safe(type)}</div></div><div class="hb-cib-acct-subbal">${safe(bal)}</div></div>`;
 }).join("");
+}
+
+function populateTransferSourceAccounts(accounts = [], availableBalanceFallback = 0) {
+const selectEl = $("transferFromAccount");
+const hintEl = $("transferAvailableHint");
+if (!selectEl) return;
+
+if (!Array.isArray(accounts) || accounts.length === 0) {
+selectEl.innerHTML = `<option value="">Primary Savings (•••• 4209) — ${money(availableBalanceFallback)}</option>`;
+if (hintEl) hintEl.textContent = `Available: ${money(availableBalanceFallback)}`;
+return;
+}
+
+selectEl.innerHTML = accounts.map(acc => {
+const name = acc.account_name || `${acc.account_type || "Savings"} Account`;
+const last4 = String(acc.account_number || "").replace(/\s+/g, "").slice(-4) || "4209";
+const balText = money(acc.balance ?? 0);
+return `<option value="${safe(acc.id)}">${safe(name)} (•••• ${safe(last4)}) — ${safe(balText)}</option>`;
+}).join("");
+
+updateTransferAvailableHint();
+}
+
+function updateTransferAvailableHint() {
+const selectEl = $("transferFromAccount");
+const hintEl = $("transferAvailableHint");
+if (!hintEl) return;
+const selectedId = selectEl?.value;
+const chosen = customerAccountsList.find(a => String(a.id) === String(selectedId)) || activeCustomerAccount;
+const bal = chosen ? Number(chosen.balance ?? 0) : 0;
+hintEl.textContent = `Available: ${money(bal)}`;
 }
 
 function renderVirtualCardView() {
@@ -2510,6 +2613,7 @@ $("accountCardBalance").textContent = "—";
 $("accountDisplayName").textContent = "Primary Account";
 $("accountApyLabel").textContent = "APY: 2.15%";
 renderLinkedAccountsList([]);
+populateTransferSourceAccounts([], 0);
 return;
 }
 
@@ -2547,6 +2651,7 @@ const formattedApy = `${Number.isFinite(apyVal) ? apyVal.toFixed(2) : "0.15"}%`;
 $("accountApyLabel").textContent = `APY: ${formattedApy}`;
 
 renderLinkedAccountsList(customerAccountsList);
+populateTransferSourceAccounts(customerAccountsList, availableBalance);
 renderAccountHolderLine();
 renderVirtualCardView();
 renderMoreProfileView();
@@ -2557,7 +2662,7 @@ const q = customerTxSearch.trim().toLowerCase();
 return allCustomerTransactions.filter((t) => {
 const status = String(t.status || "").trim().toLowerCase();
 const type = String(t.transaction_type || "").trim().toLowerCase();
-const desc = formatTxLabel(t.description || t.reference, t.status).toLowerCase();
+const desc = parseTransferDetails(t).cleanMemo.toLowerCase();
 const ref = getTxReference(t).toLowerCase();
 const recipient = getTxRecipientName(t).toLowerCase();
 const txId = String(t.id ?? "").toLowerCase();
@@ -2630,7 +2735,7 @@ const badgeSymbol = isDeclined ? "✕" : isPending ? "◷" : isCredit ? "+" : is
 const badgeClass = isDeclined ? "declined" : isPending ? "pending" : isCredit ? "credit" : "debit";
 const amtClass = isDeclined ? "declined-amt" : isCredit ? "credit-amt" : "";
 const prefix = isDeclined ? "" : isCredit ? "+ " : isDebit ? "- " : "";
-const desc = formatTxLabel(t.description || t.reference, t.status);
+const desc = parseTransferDetails(t).cleanMemo || formatTxLabel(t.description || t.reference, t.status);
 const channel = getTxChannelLabel(t);
 const timeOnly = t.created_at && !Number.isNaN(new Date(t.created_at).getTime())
 ? new Date(t.created_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
@@ -3091,7 +3196,6 @@ throw new Error("Please choose a valid date and time.");
 }
 const isoString = new Date(rawDateTimeValue).toISOString();
 
-// Try direct table update first; fall back to RPC if configured in Supabase
 const { error: directErr } = await supabaseClient
 .from("transactions")
 .update({ created_at: isoString })
@@ -3145,6 +3249,7 @@ const statusLower = String(t.status || "").trim().toLowerCase();
 const isPending = statusLower === "pending";
 const isEditingThisDate = String(editingTxDateId) === String(t.id);
 const customerProfile = adminCustomerProfiles.find(p => p.id === t.user_id);
+const parsedDetails = parseTransferDetails(t);
 
 const formattedDate = t.created_at ? new Date(t.created_at).toLocaleString() : "—";
 const defaultInputVal = toLocalDateTimeInputValue(t.created_at || new Date());
@@ -3171,11 +3276,15 @@ const action = `<div class="toolbar">${reviewBtns}${deleteBtn}</div>`;
 const prefix = type === "credit" ? "+" : type === "debit" ? "−" : "";
 const amountClass = type === "credit" ? "amount-credit" : type === "debit" ? "amount-debit" : "";
 
+const recipientBankMeta = parsedDetails.routingNumber !== "—"
+? `${parsedDetails.bankName} · Routing ${parsedDetails.routingNumber}`
+: (parsedDetails.bankName !== "Horizon Bank" ? parsedDetails.bankName : "");
+
 return `<tr>
 <td>${dateCellHtml}</td>
 <td><div style="font-weight:700;color:var(--navy)">${safe(customerProfile?.full_name || "Customer")}</div><div class="muted small">${safe(customerProfile?.email || t.user_id)}</div></td>
-<td>${safe(formatTxLabel(t.description, t.status))}</td>
-<td>${safe(t.recipient_account_name || "—")}</td>
+<td><div>${safe(parsedDetails.cleanMemo)}</div>${parsedDetails.transferType ? `<div class="muted small">${safe(parsedDetails.transferType)}</div>` : ""}</td>
+<td><div>${safe(t.recipient_account_name || "—")}</div>${recipientBankMeta ? `<div class="muted small">${safe(recipientBankMeta)}</div>` : ""}</td>
 <td>${safe(t.recipient_account_number || "—")}</td>
 <td>${safe(t.transaction_type || "—")}</td>
 <td class="${amountClass}">${prefix}${money(t.amount)}</td>
@@ -3703,6 +3812,12 @@ localStorage.setItem(TRANSFER_HIDDEN_KEY, String(isNowHidden));
 applyTransferSectionVisibility(isNowHidden);
 });
 
+$("transferFromAccount")?.addEventListener("change", updateTransferAvailableHint);
+
+$("transferRoutingNumber")?.addEventListener("input", e => {
+e.target.value = e.target.value.replace(/\D/g, "").slice(0, 9);
+});
+
 $("viewAllTransactionsBtn").addEventListener("click", () => {
 showingAllTransactions = !showingAllTransactions;
 renderCustomerTransactionsList();
@@ -3936,12 +4051,24 @@ $("rejectedSignOut").addEventListener("click", signOut);
 
 $("transferForm").addEventListener("submit", async e => {
 e.preventDefault();
+const fromAccountId = $("transferFromAccount")?.value || "";
+const transferType = $("transferType")?.value || "Standard ACH (1-2 business days)";
+const bankName = $("transferBankName").value.trim();
+const routingNumber = $("transferRoutingNumber").value.trim();
 const accountName = $("transferAccountName").value.trim();
 const accountNumber = $("transferAccountNumber").value.trim();
 const amount = Number($("transferAmount").value);
 const description = $("transferDescription").value.trim();
-if (!accountName || !accountNumber || !Number.isFinite(amount) || amount <= 0 || !description) {
-showMessage("transferMessage", "Enter the account name, account number, amount greater than zero, and a description.", "error");
+
+if (!bankName || !/^\d{9}$/.test(routingNumber) || !accountName || !accountNumber || !Number.isFinite(amount) || amount <= 0 || !description) {
+showMessage("transferMessage", "Complete all fields including Recipient Bank Name, a 9-digit Routing Number, Account Name, Account Number, Amount, and Description.", "error");
+return;
+}
+
+const sourceAcct = customerAccountsList.find(a => String(a.id) === String(fromAccountId)) || activeCustomerAccount;
+const availableSourceBal = sourceAcct ? Number(sourceAcct.balance ?? 0) : 0;
+if (sourceAcct && amount > availableSourceBal) {
+showMessage("transferMessage", `Amount exceeds your available balance of ${money(availableSourceBal)} in ${sourceAcct.account_name || "your account"}.`, "error");
 return;
 }
 
@@ -3953,11 +4080,13 @@ showMessage("customerPinSetupMsg", "Please create your 4-digit Transaction PIN f
 return;
 }
 
+const enrichedDescription = `[Bank: ${bankName} | Routing: ${routingNumber} | Type: ${transferType}] ${description}`;
+
 openTxPinModal({
-recipient: accountName,
-accountText: `Account •••• ${accountNumber.slice(-4)}`,
+recipient: `${accountName} (${bankName})`,
+accountText: `Routing ${routingNumber} • Acct •••• ${accountNumber.slice(-4)}`,
 amount,
-typeLabel: `Outgoing Transfer • ${description}`,
+typeLabel: `${transferType} • From ${formatSourceAccountLabel(sourceAcct)}`,
 onAuthorized: async () => {
 const btn = $("transferSubmit");
 btn.disabled = true;
@@ -3967,7 +4096,7 @@ let { error } = await supabaseClient.rpc("submit_demo_transfer", {
 p_account_name: accountName,
 p_account_number: accountNumber,
 p_amount: amount,
-p_description: description
+p_description: enrichedDescription
 });
 if (error && /p_description|function submit_demo_transfer/i.test(error.message || "")) {
 ({ error } = await supabaseClient.rpc("submit_demo_transfer", {
