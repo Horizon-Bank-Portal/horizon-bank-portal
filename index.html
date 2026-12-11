@@ -3145,7 +3145,6 @@ const statusLower = String(t.status || "").trim().toLowerCase();
 const isPending = statusLower === "pending";
 const isEditingThisDate = String(editingTxDateId) === String(t.id);
 const customerProfile = adminCustomerProfiles.find(p => p.id === t.user_id);
-const customerLabel = customerProfile ? `${customerProfile.full_name} (${customerProfile.email})` : t.user_id;
 
 const formattedDate = t.created_at ? new Date(t.created_at).toLocaleString() : "—";
 const defaultInputVal = toLocalDateTimeInputValue(t.created_at || new Date());
