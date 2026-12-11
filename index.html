@@ -255,6 +255,43 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-cib-nav-ico-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center}
 .hb-nav-unread-badge{position:absolute;top:-5px;right:-11px;min-width:15px;height:15px;padding:0 4px;border-radius:999px;background:#dc2626;color:#fff;font-size:9.5px;font-weight:800;line-height:15px;text-align:center;box-shadow:0 0 0 2px #fff}
 
+/* Tier-1 Commercial Bank Transaction Receipt Modal */
+.hb-receipt-modal{background:#fff;border-radius:22px;max-width:410px;width:100%;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 26px 75px rgba(10,22,40,.34);border:1px solid #e2e8f0;margin:auto;color:#0f172a}
+.hb-receipt-top{display:flex;align-items:flex-start;justify-content:space-between;padding:18px 20px 10px;border-bottom:1px solid #f1f5f9}
+.hb-receipt-brand{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:#0f172a;letter-spacing:-.01em}
+.hb-receipt-brand-mark{width:20px;height:20px;border-radius:5px;background:#10233f;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900}
+.hb-receipt-title{font-size:21px;font-weight:800;color:#0f172a;letter-spacing:-.02em;margin-top:2px;line-height:1.15}
+.hb-receipt-close{background:#f8fafc;border:1px solid #e2e8f0;width:32px;height:32px;border-radius:999px;display:grid;place-items:center;font-size:15px;color:#475569;flex-shrink:0}
+.hb-receipt-close:hover{background:#eef2f6;color:#0f172a}
+.hb-receipt-hero{text-align:center;padding:20px 20px 16px}
+.hb-receipt-status-circle{width:54px;height:54px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:24px;font-weight:800}
+.hb-receipt-status-circle.pending{background:#fef3c7;color:#d97706;border:2px solid #fde68a}
+.hb-receipt-status-circle.completed{background:#dcfce7;color:#15803d;border:2px solid #bbf7d0}
+.hb-receipt-status-circle.declined{background:#fee2e2;color:#b91c1c;border:2px solid #fecaca}
+.hb-receipt-subtitle{font-size:15px;font-weight:750;color:#1e293b;margin:0 0 4px}
+.hb-receipt-amount{font-size:34px;font-weight:800;letter-spacing:-.03em;color:#0f172a;line-height:1.1;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.hb-receipt-amount.credit{color:#15803d}
+.hb-receipt-amount.declined{color:#64748b;text-decoration:line-through}
+.hb-receipt-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:11.5px;font-weight:750}
+.hb-receipt-pill.pending{background:#fef3c7;color:#b45309}
+.hb-receipt-pill.completed{background:#dcfce7;color:#15803d}
+.hb-receipt-pill.declined{background:#fee2e2;color:#b91c1c}
+.hb-receipt-pill-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.hb-receipt-card{margin:0 16px 14px;background:#fafbfc;border:1px solid #e2e8f0;border-radius:14px;padding:4px 14px}
+.hb-receipt-group{padding:12px 0;border-bottom:1px solid #e8edf3}
+.hb-receipt-group:last-child{border-bottom:none}
+.hb-receipt-group-title{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#64748b;margin-bottom:8px}
+.hb-receipt-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:4.5px 0;font-size:12.5px}
+.hb-receipt-key{color:#64748b;font-weight:500;flex-shrink:0}
+.hb-receipt-val{color:#0f172a;font-weight:700;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.hb-receipt-disclaimer{padding:0 18px 14px;font-size:11px;line-height:1.45;color:#64748b}
+.hb-receipt-disclaimer p{margin:0 0 8px}
+.hb-receipt-disclaimer p:last-child{margin-bottom:0}
+.hb-receipt-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 18px;border-top:1px solid #f1f5f9;background:#fff;position:sticky;bottom:0}
+.hb-receipt-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:12.5px;font-weight:750;transition:background .15s ease,border-color .15s ease}
+.hb-receipt-btn:hover{background:#f8fafc;border-color:#94a3b8}
+.hb-receipt-feedback{margin:0 16px 12px;padding:8px 12px;border-radius:8px;background:#edf8f1;color:#17633f;border:1px solid #d2eadb;font-size:12px;font-weight:600;text-align:center}
+
 /* More Menu Action Row & Classic Customer Support Panel */
 .hb-more-menu-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f8fafc;border:1px solid #dce3ec;border-radius:12px;padding:13px 14px;text-align:left;transition:all .16s ease}
 .hb-more-menu-item:hover{background:#eef4fb;border-color:#285da8;box-shadow:0 4px 12px rgba(16,35,63,.06)}
@@ -333,6 +370,14 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 .hb-auth-warning{font-size:11px;color:#64748b;line-height:1.45;margin:0 0 14px}
 .hb-auth-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:10px}
 .hb-auth-footer{background:#f8fafc;border-top:1px solid #e2e8f0;padding:9px 16px;font-size:10.5px;color:#64748b;text-align:center}
+
+@media print {
+body * { visibility: hidden; }
+#txDetailsModal, #txDetailsModal * { visibility: visible; }
+#txDetailsModal { position: static; background: #fff; padding: 0; height: auto; }
+.hb-receipt-modal { box-shadow: none; border: 1px solid #cbd5e1; max-height: none; }
+.hb-receipt-actions, .hb-receipt-close { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -1000,14 +1045,18 @@ aria-label="Search transactions"
 </div>
 </div>
 
+<!-- Tier-1 Commercial Bank Official Transaction Receipt Modal -->
 <div id="txDetailsModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="txDetailsTitle">
-<div class="details-panel" style="max-width:560px">
-<div class="section-title">
+<div class="hb-receipt-modal">
+<div class="hb-receipt-top">
 <div>
-<div class="eyebrow">TRANSACTION RECEIPT</div>
-<h2 id="txDetailsTitle">Transaction details</h2>
+<div class="hb-receipt-brand">
+<span class="hb-receipt-brand-mark" aria-hidden="true">H</span>
+<span>Horizon Bank</span>
 </div>
-<button class="secondary" id="closeTxDetails" type="button">Close</button>
+<h2 class="hb-receipt-title" id="txDetailsTitle">Receipt</h2>
+</div>
+<button class="hb-receipt-close" id="closeTxDetails" type="button" aria-label="Close receipt">✕</button>
 </div>
 <div id="txDetailsContent"></div>
 </div>
@@ -1169,6 +1218,7 @@ let customerAccountsList = [];
 let accountNumberRevealed = false;
 let virtualCardDetailsRevealed = false;
 let virtualCardFrozen = false;
+let activeReceiptTx = null;
 
 // Per-customer 4-digit Transaction PIN state
 let customerHasPin = false;
@@ -1739,35 +1789,164 @@ if (explicit) return explicit;
 return tx?.id !== undefined && tx?.id !== null ? `ACCT-${tx.id}` : "Primary Account";
 };
 
+const formatInstitutionalTxId = (tx) => {
+const parsed = tx?.created_at ? new Date(tx.created_at) : new Date();
+const validDate = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+const y = validDate.getFullYear();
+const m = String(validDate.getMonth() + 1).padStart(2, "0");
+const d = String(validDate.getDate()).padStart(2, "0");
+const seq = String(tx?.id ?? "001").padStart(3, "0");
+return `TXN-${y}${m}${d}-${seq}`;
+};
+
+const formatSourceAccountLabel = () => {
+const name = activeCustomerAccount?.account_name || "Primary Savings";
+const rawNum = String(activeCustomerAccount?.account_number || "").replace(/\s+/g, "");
+const last4 = rawNum.slice(-4) || "4209";
+return `${name} (•••• ${last4})`;
+};
+
 function openCustomerTransactionDetails(txId) {
 const tx = allCustomerTransactions.find(item => String(item.id) === String(txId));
 if (!tx) return;
-const type = String(tx.transaction_type || "").toLowerCase();
-const status = String(tx.status || "—");
-const statusLower = status.toLowerCase();
-const isInactive = statusLower === "declined" || statusLower === "rejected" || statusLower === "reversed";
-const isCredit = type === "credit" && !isInactive;
-const isDebit = type === "debit" && !isInactive;
-const amountText = `${isCredit ? "+ " : isDebit ? "- " : ""}${money(tx.amount)}`;
+activeReceiptTx = tx;
 
-$("txDetailsTitle").textContent = formatTxLabel(tx.description || tx.reference, tx.status);
-const cells = [
-["Amount", amountText],
-["Status", status],
-["Transaction type", tx.transaction_type || "—"],
-["Date & time", tx.created_at ? (formatTxDateTime(tx.created_at) || new Date(tx.created_at).toLocaleString()) : "—"],
-["Description", formatTxLabel(tx.description, tx.status)],
-["Reference", getTxReference(tx)],
-["Recipient name", getTxRecipientName(tx)],
-["Recipient account", getTxRecipientAccount(tx)],
-["Transaction ID", `#${tx.id ?? "—"}`]
-];
+const type = String(tx.transaction_type || "").toLowerCase();
+const rawStatus = String(tx.status || "Completed").trim();
+const statusLower = rawStatus.toLowerCase();
+
+const isDeclined = statusLower === "declined" || statusLower === "rejected" || statusLower === "failed" || statusLower === "reversed";
+const isPending = statusLower === "pending";
+const statusCategory = isDeclined ? "declined" : isPending ? "pending" : "completed";
+const statusIcon = isDeclined ? "✕" : isPending ? "🕒" : "✓";
+
+const isCredit = type === "credit" && !isDeclined;
+const isDebit = type === "debit" && !isDeclined;
+const amountText = `${isCredit ? "+" : isDebit ? "-" : ""}${money(tx.amount)}`;
+
+const titleLabel = formatTxLabel(tx.description || tx.reference, tx.status);
+const pillLabel = isPending ? "Pending review" : isDeclined ? (rawStatus.charAt(0).toUpperCase() + rawStatus.slice(1).toLowerCase()) : "Completed";
+const statusDisplay = isPending ? "Pending Review" : (rawStatus.charAt(0).toUpperCase() + rawStatus.slice(1).toLowerCase());
+
+const transferTypeDisplay = type === "credit"
+? (String(tx.description || "").toLowerCase().includes("check") ? "Mobile Check Deposit" : "Incoming Direct Deposit (ACH)")
+: (String(tx.description || "").toLowerCase().includes("bill") ? "Electronic Bill Payment" : "Outgoing Bank Transfer (ACH)");
+
+const dateTimeStr = tx.created_at ? (formatTxDateTime(tx.created_at) || new Date(tx.created_at).toLocaleString()) : "—";
+const refNumber = getTxReference(tx);
+const instTxId = formatInstitutionalTxId(tx);
+const recipientName = getTxRecipientName(tx);
+const recipientAcct = getTxRecipientAccount(tx);
+const memoText = formatTxLabel(tx.description, tx.status);
+
+const disclaimerNotice = isPending
+? "This transfer is pending administrative review. Funds will be deducted upon approval. This is an electronic receipt for your records."
+: isDeclined
+? "This transaction was not completed and no funds were settled. This is an electronic receipt for your records."
+: "This transaction has been processed and recorded on your account ledger. This is an electronic receipt for your records.";
+
+$("txDetailsTitle").textContent = "Receipt";
 $("txDetailsContent").innerHTML = `
-<div class="details-grid">
-${cells.map(([label, val]) => `<div class="detail-cell"><div class="muted">${safe(label)}</div><div class="detail-value">${safe(val)}</div></div>`).join("")}
+<div class="hb-receipt-hero">
+<div class="hb-receipt-status-circle ${statusCategory}" aria-hidden="true">${statusIcon}</div>
+<div class="hb-receipt-subtitle">${safe(titleLabel)}</div>
+<div class="hb-receipt-amount ${isDeclined ? "declined" : isCredit ? "credit" : ""}">${safe(amountText)}</div>
+<div class="hb-receipt-pill ${statusCategory}">
+<span class="hb-receipt-pill-dot" aria-hidden="true"></span>
+<span>${safe(pillLabel)}</span>
 </div>
-<p class="fineprint">Transaction record.</p>
+</div>
+
+<div class="hb-receipt-card">
+<div class="hb-receipt-group">
+<div class="hb-receipt-group-title">TRANSFER DETAILS</div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Date &amp; Time</span><span class="hb-receipt-val">${safe(dateTimeStr)}</span></div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Transfer Type</span><span class="hb-receipt-val">${safe(transferTypeDisplay)}</span></div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Status</span><span class="hb-receipt-val">${safe(statusDisplay)}</span></div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Source Account</span><span class="hb-receipt-val">${safe(formatSourceAccountLabel())}</span></div>
+</div>
+
+<div class="hb-receipt-group">
+<div class="hb-receipt-group-title">RECIPIENT</div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Recipient Name</span><span class="hb-receipt-val">${safe(recipientName)}</span></div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Bank Name</span><span class="hb-receipt-val">Horizon Bank</span></div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Account Number</span><span class="hb-receipt-val">${safe(recipientAcct)}</span></div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Memo / Description</span><span class="hb-receipt-val">${safe(memoText)}</span></div>
+</div>
+
+<div class="hb-receipt-group">
+<div class="hb-receipt-group-title">TRANSACTION METRICS</div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Reference Number</span><span class="hb-receipt-val">${safe(refNumber)}</span></div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Transaction ID</span><span class="hb-receipt-val">${safe(instTxId)}</span></div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Transfer Fee</span><span class="hb-receipt-val">$0.00</span></div>
+<div class="hb-receipt-row"><span class="hb-receipt-key">Total Amount</span><span class="hb-receipt-val">${safe(money(tx.amount))} USD</span></div>
+</div>
+</div>
+
+<div class="hb-receipt-disclaimer">
+<p>${safe(disclaimerNotice)}</p>
+<p><strong>Horizon Bank • Member FDIC</strong><br>Need help? Contact Customer Concierge via the app.</p>
+</div>
+
+<div id="receiptActionFeedback" class="hb-receipt-feedback hidden" aria-live="polite"></div>
+
+<div class="hb-receipt-actions">
+<button type="button" class="hb-receipt-btn" id="shareReceiptBtn">
+<span aria-hidden="true">🔗</span>
+<span>Share Receipt</span>
+</button>
+<button type="button" class="hb-receipt-btn" id="downloadReceiptPdfBtn">
+<span aria-hidden="true">⬇️</span>
+<span>Download PDF</span>
+</button>
+</div>
 `;
+
+$("shareReceiptBtn")?.addEventListener("click", async () => {
+if (!activeReceiptTx) return;
+const summaryText = [
+"HORIZON BANK — OFFICIAL TRANSACTION RECEIPT",
+`Type: ${titleLabel}`,
+`Amount: ${amountText} USD`,
+`Status: ${statusDisplay}`,
+`Date & Time: ${dateTimeStr}`,
+`Recipient: ${recipientName} (${recipientAcct})`,
+`Reference: ${refNumber}`,
+`Transaction ID: ${instTxId}`
+].join("\n");
+
+const feedbackEl = $("receiptActionFeedback");
+try {
+if (navigator.share) {
+await navigator.share({
+title: `Horizon Bank Receipt - ${refNumber}`,
+text: summaryText
+});
+return;
+}
+if (navigator.clipboard?.writeText) {
+await navigator.clipboard.writeText(summaryText);
+} else {
+const ta = document.createElement("textarea");
+ta.value = summaryText;
+ta.style.position = "fixed";
+ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+document.execCommand("copy");
+document.body.removeChild(ta);
+}
+if (feedbackEl) {
+feedbackEl.textContent = "Receipt summary copied to clipboard.";
+feedbackEl.classList.remove("hidden");
+}
+} catch (_) {}
+});
+
+$("downloadReceiptPdfBtn")?.addEventListener("click", () => {
+window.print();
+});
+
 $("txDetailsModal").classList.remove("hidden");
 }
 
