@@ -134,13 +134,15 @@ z-index:0;
 
 .reg-review-note{background:#faf6ee;border:1px solid #f0e2c4;color:#7c5a18;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:500;margin:10px 0 6px}
 
-.primary,.secondary,.quiet,.danger{border:0;border-radius:8px;padding:11px 16px;font-weight:700;transition:all .15s ease}
-.primary{background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary,.secondary,.quiet,.danger{border:0;border-radius:8px;padding:9px 14px;font-weight:700;font-size:13px;transition:all .15s ease}
+.primary{background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .primary:hover{background:var(--navy2)}
-.primary:disabled{opacity:.6;cursor:not-allowed}
+.primary:disabled,.secondary:disabled,.danger:disabled{opacity:.55;cursor:not-allowed}
 .secondary{background:#edf2f8;color:var(--navy)}
+.secondary:hover{background:#e2e9f3}
 .quiet{background:transparent;color:#dce6f2}
-.danger{background:#fff0f0;color:var(--red)}
+.danger{background:#fff0f0;color:var(--red);border:1px solid #f8d7da}
+.danger:hover{background:#ffe2e4}
 .wide{width:100%;margin-top:6px;padding:12.5px 18px;font-size:14px}
 
 .auth-footer-links{margin-top:16px;padding-top:12px;border-top:1px solid #f1f5f9;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#64748b}
@@ -150,33 +152,50 @@ z-index:0;
 .message.success{background:#edf8f1;color:#17633f;border-color:#d2eadb}
 .fineprint{font-size:11.5px;color:#64748b;margin-top:14px;line-height:1.45}
 
-.app-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
+/* Administrator Dashboard Layout & Cards */
+.app-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px}
 .app-head h1{font-family:var(--font-serif);font-size:34px;font-weight:600;letter-spacing:-.02em;margin:5px 0}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{padding:21px}
+.app-head .eyebrow{color:#9a7428}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{padding:22px}
+.card .eyebrow{color:#9a7428}
 .balance-card{background:linear-gradient(135deg,#10233f,#24558f);color:#fff;border:0}
 .balance-card .muted{color:#cfdae8}
 .amount{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:12px 0 2px}
-.metric{font-size:25px;font-weight:800;margin-top:8px}
-.section{margin-top:20px}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.section-title h2{font-size:17px;margin:0}
+.metric{font-size:28px;font-weight:800;margin-top:6px;color:var(--navy);font-variant-numeric:tabular-nums}
+.section{margin-top:22px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.section-title h2{font-size:18px;font-weight:800;color:var(--navy);margin:0}
 .table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;min-width:580px}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}
-th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
-.pill{display:inline-flex;align-items:center;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750;background:#edf2f8;color:#53647a}
-.pill.approved,.pill.completed{background:#eaf6ef;color:var(--green)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}
+th{font-size:10.5px;color:#64748b;text-transform:uppercase;letter-spacing:.08em;background:#f8fafc}
+.pill{display:inline-flex;align-items:center;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:750;background:#edf2f8;color:#53647a;text-transform:capitalize}
+.pill.approved,.pill.completed,.pill.successful,.pill.active{background:#eaf6ef;color:var(--green)}
 .pill.pending{background:#fff5df;color:var(--amber)}
-.pill.rejected,.pill.failed,.pill.reversed,.pill.declined{background:#fff0f0;color:var(--red)}
-.pill.successful{background:#eaf6ef;color:var(--green)}
-.pill.active{background:#eaf6ef;color:var(--green)}
-.pill.suspended,.pill.deactivated{background:#fff0f0;color:var(--red)}
-.customer-item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid var(--line)}
-.customer-item:last-child{border:0}
-.customer-name{font-weight:750}
-.customer-meta{font-size:12px;color:var(--muted)}
+.pill.rejected,.pill.failed,.pill.reversed,.pill.declined,.pill.suspended,.pill.deactivated{background:#fff0f0;color:var(--red)}
+
+/* Customer Management Cards */
+.admin-filter-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.admin-search{flex:1 1 280px;max-width:440px;border:1px solid #cbd5e1;border-radius:8px;padding:10px 13px;background:#fff;font-size:14px}
+.admin-filter-select{border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#fff;font-size:13px;font-weight:600;color:var(--ink)}
+.customer-item{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:#fcfdfe;transition:border-color .15s ease,box-shadow .15s ease}
+.customer-item:hover{border-color:#cbd5e1;box-shadow:0 4px 12px rgba(15,23,42,.04)}
+.customer-item:last-child{margin-bottom:0}
+.customer-name{font-weight:800;font-size:15px;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.customer-meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+.admin-two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:22px}
+@media(max-width:960px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.admin-two-col{grid-template-columns:1fr}
+}
+
+/* Inline Pending Transaction Date/Time Editor */
+.tx-dt-edit-box{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 8px;border-radius:8px}
+.tx-dt-edit-box input[type="datetime-local"]{border:1px solid #cbd5e1;border-radius:6px;padding:5px 8px;font-size:12.5px;background:#fff;color:var(--ink)}
+.btn-xs{padding:5px 9px;font-size:11.5px;border-radius:6px}
+
 .empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}
 .footer{max-width:1180px;margin:0 auto;padding:0 24px 26px;text-align:center;color:#64748b;font-size:11.5px}
 .notice-link{color:#64758c;text-decoration:underline;text-underline-offset:3px}
@@ -194,9 +213,8 @@ th{font-size:10px;color:#8190a3;text-transform:uppercase;letter-spacing:.1em}
 }
 .amount-credit{color:#18794e;font-weight:800}
 .amount-debit{color:#b53b42;font-weight:800}
-.admin-search{width:100%;max-width:440px;border:1px solid #dce3ec;border-radius:8px;padding:12px 13px;background:#fff}
 .details-backdrop{position:fixed;inset:0;width:100%;height:100dvh;background:rgba(10,22,40,.62);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.details-panel{background:#fff;border-radius:14px;max-width:850px;width:100%;max-height:82dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px;box-shadow:0 24px 70px #0004;margin:auto}
+.details-panel{background:#fff;border-radius:14px;max-width:850px;width:100%;max-height:85dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px;box-shadow:0 24px 70px #0004;margin:auto}
 .details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .detail-cell{background:#f5f7fa;border:1px solid var(--line);border-radius:8px;padding:12px}
 .detail-cell .muted{font-size:11px}
@@ -557,7 +575,7 @@ body * { visibility: hidden; }
 </div>
 <div class="reg-review-note">Applications are subject to private identity verification &amp; administrator review.</div>
 <button class="primary wide" id="registerSubmitBtn" type="submit">Request Account Opening →</button>
-<p class="fineprint">Stay informed and help protect your account with EnFact fraud monitoring. Receive alerts about potentially suspicious debit card activity so you can quickly verify transactions and help reduce the risk of fraud. .</p>
+<p class="fineprint">This prototype is not a licensed financial institution. Registration is reviewed before demo customer access is enabled.</p>
 </form>
 
 <div id="authMessage" aria-live="polite"></div>
@@ -953,114 +971,147 @@ aria-label="Search transactions"
 </div>
 </section>
 
+<!-- =========================================================================
+ADMINISTRATOR DASHBOARD (ORGANIZED BY WORKFLOW)
+========================================================================= -->
 <section id="adminView" class="hidden">
 <div class="app-head">
 <div>
-<div class="eyebrow">Administration</div>
+<div class="eyebrow">Administration Console</div>
 <h1>Administrator overview</h1>
-<div class="muted">Review customer registrations, live customer support telemetry, and customer account records.</div>
+<div class="muted">Approve or reject registrations, manage customer profiles &amp; access, edit pending transaction timestamps, and adjust balances.</div>
 </div>
-<div class="toolbar"><button class="secondary" id="adminRefresh" type="button">Refresh records</button></div>
+<div class="toolbar">
+<button class="primary" id="adminRefresh" type="button">↻ Refresh all records</button>
+</div>
 </div>
 
+<div id="adminMessage" aria-live="polite"></div>
+
+<!-- 1. KEY METRICS OVERVIEW -->
 <div class="grid">
-<div class="card"><div class="muted">Total customers</div><div class="metric" id="adminCustomerCount">—</div></div>
-<div class="card"><div class="muted">Pending registrations</div><div class="metric" id="adminPendingCount">—</div></div>
-<div class="card"><div class="muted">Approved customers</div><div class="metric" id="adminApprovedCount">—</div></div>
-<div class="card"><div class="muted">Pending transaction requests</div><div class="metric" id="adminPendingTransactions">—</div></div>
+<div class="card">
+<div class="eyebrow">Total Customers</div>
+<div class="metric" id="adminCustomerCount">—</div>
+</div>
+<div class="card">
+<div class="eyebrow">Pending Registrations</div>
+<div class="metric" id="adminPendingCount">—</div>
+</div>
+<div class="card">
+<div class="eyebrow">Approved Customers</div>
+<div class="metric" id="adminApprovedCount">—</div>
+</div>
+<div class="card">
+<div class="eyebrow">Pending Transactions</div>
+<div class="metric" id="adminPendingTransactions">—</div>
+</div>
 </div>
 
-<div class="card section" id="adminLiveSupportSection">
+<!-- 2. CUSTOMER REGISTRATIONS & PROFILE MANAGEMENT -->
+<div class="card section" id="adminCustomersSection">
 <div class="section-title">
-<h2>Customer Support — Live typing, location &amp; chat monitor</h2>
-<span class="muted small">Administrator only · Supabase Realtime + local sync</span>
-</div>
-
-<div id="adminTypingIndicator" class="hb-typing-banner hidden" aria-live="polite">
-<span class="hb-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-<span id="adminTypingText">Customer is typing…</span>
-</div>
-
-<div class="hb-admin-monitor-grid">
 <div>
-<div class="hb-profile-summary-box" id="adminCustomerIntakeSummary">
-<div class="eyebrow" style="margin-bottom:6px">Latest customer intake details</div>
-<div class="muted small">No customer intake submitted yet.</div>
+<div class="eyebrow">Step 1 · Registrations &amp; Access Control</div>
+<h2>Customer registrations &amp; profiles</h2>
+</div>
+<span class="muted small">Approve, reject, suspend, delete, or edit full profile</span>
 </div>
 
-<div class="hb-profile-summary-box" id="adminCustomerLocationBox">
-<div class="section-title" style="margin-bottom:6px">
-<span class="eyebrow">Customer live location</span>
-<button class="secondary" id="adminSimulateLocationBtn" type="button" style="padding:4px 9px;font-size:11px">Refresh / Ping location</button>
-</div>
-<div id="adminCustomerLocationDetails" class="muted small">Waiting for customer location telemetry…</div>
-</div>
-</div>
-
-<div>
-<div class="eyebrow" style="margin-bottom:6px">Live Customer Support message thread</div>
-<div class="hb-chat-feed" id="adminSupportFeed" style="max-height:210px;margin-top:0">
-<div class="empty">No messages received from customers yet.</div>
-</div>
-<form id="adminReplyForm" style="display:flex;gap:8px;margin-top:8px">
-<input id="adminReplyInput" type="text" maxlength="500" placeholder="Reply directly to customer…" required style="flex:1;border:1px solid #dce3ec;border-radius:8px;padding:10px 12px;background:#fff">
-<button class="primary" type="submit">Send reply</button>
-</form>
-</div>
-</div>
+<div class="admin-filter-bar">
+<input class="admin-search" id="adminCustomerSearch" type="search" placeholder="Search by name, email, phone, or account number…" aria-label="Search customers">
+<select id="adminCustomerApprovalFilter" class="admin-filter-select" aria-label="Filter by registration status">
+<option value="all">All registration statuses</option>
+<option value="pending">Pending approval</option>
+<option value="approved">Approved</option>
+<option value="rejected">Rejected</option>
+</select>
+<select id="adminCustomerAccessFilter" class="admin-filter-select" aria-label="Filter by account access">
+<option value="all">All access states</option>
+<option value="active">Active</option>
+<option value="suspended">Suspended</option>
+<option value="deactivated">Deactivated</option>
+</select>
 </div>
 
-<div class="card section">
-<div class="section-title"><h2>Customer registrations</h2><span class="muted small">Review and update status</span></div>
-<input class="admin-search" id="adminCustomerSearch" type="search" placeholder="Search name, email, or account number" aria-label="Search customers">
 <div id="adminCustomers"><div class="empty">Loading customer profiles…</div></div>
 </div>
-<div class="card section">
+
+<!-- 3. PENDING & RECENT TRANSACTIONS (WITH DATE/TIME EDITOR) -->
+<div class="card section" id="adminTransactionsSection">
 <div class="section-title">
-<h2>Customer notifications &amp; announcements</h2>
-<span class="muted small">Admin communications</span>
+<div>
+<div class="eyebrow">Step 2 · Ledger &amp; Pending Approvals</div>
+<h2>Pending &amp; recent transactions</h2>
+</div>
+<span class="muted small">Edit pending transaction date &amp; time before approving</span>
 </div>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
-<div>
-<h3 style="margin:0 0 8px;font-size:14px;">Send direct notification</h3>
-<div style="display:flex;flex-direction:column;gap:8px;">
-<select id="adminNotifUserId">
-<option value="">Select customer...</option>
+<div class="hb-admin-tx-toolbar">
+<input type="search" id="adminTxSearch" class="hb-admin-tx-search" placeholder="Search description, recipient, or customer…" aria-label="Search admin transactions">
+<select id="adminTxStatusFilter" aria-label="Filter admin transactions by status" class="admin-filter-select">
+<option value="all">All statuses</option>
+<option value="pending">Pending only</option>
+<option value="successful">Successful</option>
+<option value="completed">Completed</option>
+<option value="declined">Declined</option>
+<option value="rejected">Rejected</option>
+<option value="reversed">Reversed</option>
 </select>
-<input id="adminNotifTitle" type="text" placeholder="Notification title">
-<input id="adminNotifMessage" type="text" placeholder="Notification message">
-<button type="button" onclick="sendAdminNotification()">Send notification</button>
-</div>
 </div>
 
-<div>
-<h3 style="margin:0 0 8px;font-size:14px;">Post site-wide announcement</h3>
-<div style="display:flex;flex-direction:column;gap:8px;">
-<input id="adminAnnTitle" type="text" placeholder="Announcement title">
-<input id="adminAnnMessage" type="text" placeholder="Announcement message">
-<input id="adminAnnExpiresAt" type="datetime-local" title="Optional expiration date/time">
-<button type="button" onclick="postAdminAnnouncement()">Publish announcement</button>
-</div>
-</div>
-</div>
-
-<div id="adminCommStatus" class="muted small" style="margin-top:10px;"></div>
-</div>
-<div class="card section">
-<div class="section-title"><h2>Account records</h2></div>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Customer</th><th>Account name</th><th>Account number</th><th>Routing number</th><th>Type</th><th>Account balance</th></tr></thead>
+<thead>
+<tr>
+<th>Date &amp; time</th>
+<th>Customer</th>
+<th>Description</th>
+<th>Recipient name</th>
+<th>Recipient acct</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Status</th>
+<th>Actions &amp; Review</th>
+</tr>
+</thead>
+<tbody id="adminTransactions"><tr><td colspan="9" class="empty">Loading transactions…</td></tr></tbody>
+</table>
+</div>
+</div>
+
+<!-- 4. ACCOUNT RECORDS & MANUAL BALANCE ADJUSTMENTS -->
+<div class="admin-two-col">
+<div class="card">
+<div class="section-title">
+<div>
+<div class="eyebrow">Step 3 · Ledgers</div>
+<h2>Customer account records</h2>
+</div>
+</div>
+<div class="table-wrap">
+<table style="min-width:520px">
+<thead>
+<tr>
+<th>Customer</th>
+<th>Account</th>
+<th>Number</th>
+<th>Routing</th>
+<th>Type</th>
+<th>Balance</th>
+</tr>
+</thead>
 <tbody id="adminAccounts"><tr><td colspan="6" class="empty">Loading account records…</td></tr></tbody>
 </table>
 </div>
 </div>
 
-<div class="card section">
+<div class="card">
 <div class="section-title">
+<div>
+<div class="eyebrow">Direct Ledger Entry</div>
 <h2 id="adjustmentHeading">Add account credit</h2>
-<span class="muted small">Administrator only · Account balances</span>
+</div>
 </div>
 <div class="mode-toggle" role="group" aria-label="Adjustment type">
 <button id="toggleCreditMode" class="active" type="button">Credit (+)</button>
@@ -1085,36 +1136,96 @@ aria-label="Search transactions"
 <label for="creditDescription">Description</label>
 <input id="creditDescription" type="text" maxlength="200" value="Administrator account credit" required>
 </div>
-<button class="primary" id="creditSubmit" type="submit">Add account credit</button>
+<button class="primary wide" id="creditSubmit" type="submit">Add account credit</button>
 <p class="fineprint" id="adjustmentFineprint">Updates customer account records and ledger history.</p>
 </form>
 <div id="creditMessage" aria-live="polite"></div>
 </div>
+</div>
 
+<!-- 5. CUSTOMER NOTIFICATIONS & ANNOUNCEMENTS -->
 <div class="card section">
-<div class="section-title"><h2>Recent transactions</h2><span class="muted small">Filter and review activity</span></div>
-<div class="hb-admin-tx-toolbar">
-<input type="search" id="adminTxSearch" class="hb-admin-tx-search" placeholder="Search description, recipient, or customer ID" aria-label="Search admin transactions">
-<select id="adminTxStatusFilter" aria-label="Filter admin transactions by status" style="border:1px solid #dce3ec;border-radius:8px;padding:9px 12px;font-size:13px;background:#fff">
-<option value="all">All statuses</option>
-<option value="pending">Pending</option>
-<option value="successful">Successful</option>
-<option value="completed">Completed</option>
-<option value="declined">Declined</option>
-<option value="rejected">Rejected</option>
-<option value="reversed">Reversed</option>
+<div class="section-title">
+<div>
+<div class="eyebrow">Step 4 · Client Messaging</div>
+<h2>Customer notifications &amp; announcements</h2>
+</div>
+<span class="muted small">Direct alerts &amp; site-wide banners</span>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+<div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px">
+<h3 style="margin:0 0 8px;font-size:14px;color:var(--navy)">Send direct notification</h3>
+<div style="display:flex;flex-direction:column;gap:8px;">
+<select id="adminNotifUserId" style="border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;background:#fff;font-size:13.5px">
+<option value="">Select customer...</option>
 </select>
-</div>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Date &amp; time</th><th>Customer ID</th><th>Description</th><th>Recipient account name</th><th>Recipient account number</th><th>Type</th><th>Amount</th><th>Status</th><th>Review</th></tr></thead>
-<tbody id="adminTransactions"><tr><td colspan="9" class="empty">Loading transactions…</td></tr></tbody>
-</table>
+<input id="adminNotifTitle" type="text" placeholder="Notification title" style="border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;background:#fff;font-size:13.5px">
+<input id="adminNotifMessage" type="text" placeholder="Notification message" style="border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;background:#fff;font-size:13.5px">
+<button type="button" class="primary" onclick="sendAdminNotification()">Send notification</button>
 </div>
 </div>
-<div id="adminMessage" aria-live="polite"></div>
+
+<div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px">
+<h3 style="margin:0 0 8px;font-size:14px;color:var(--navy)">Post site-wide announcement</h3>
+<div style="display:flex;flex-direction:column;gap:8px;">
+<input id="adminAnnTitle" type="text" placeholder="Announcement title" style="border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;background:#fff;font-size:13.5px">
+<input id="adminAnnMessage" type="text" placeholder="Announcement message" style="border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;background:#fff;font-size:13.5px">
+<input id="adminAnnExpiresAt" type="datetime-local" title="Optional expiration date/time" style="border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;background:#fff;font-size:13.5px">
+<button type="button" class="primary" onclick="postAdminAnnouncement()">Publish announcement</button>
+</div>
+</div>
+</div>
+
+<div id="adminCommStatus" class="muted small" style="margin-top:10px;font-weight:600"></div>
+</div>
+
+<!-- 6. LIVE CUSTOMER SUPPORT MONITOR -->
+<div class="card section" id="adminLiveSupportSection">
+<div class="section-title">
+<div>
+<div class="eyebrow">Step 5 · Concierge Desk</div>
+<h2>Customer Support — Live typing, location &amp; chat monitor</h2>
+</div>
+<span class="muted small">Supabase Realtime + local sync</span>
+</div>
+
+<div id="adminTypingIndicator" class="hb-typing-banner hidden" aria-live="polite">
+<span class="hb-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+<span id="adminTypingText">Customer is typing…</span>
+</div>
+
+<div class="hb-admin-monitor-grid">
+<div>
+<div class="hb-profile-summary-box" id="adminCustomerIntakeSummary">
+<div class="eyebrow" style="margin-bottom:6px">Latest customer intake details</div>
+<div class="muted small">No customer intake submitted yet.</div>
+</div>
+
+<div class="hb-profile-summary-box" id="adminCustomerLocationBox">
+<div class="section-title" style="margin-bottom:6px">
+<span class="eyebrow">Customer live location</span>
+<button class="secondary btn-xs" id="adminSimulateLocationBtn" type="button">Refresh / Ping location</button>
+</div>
+<div id="adminCustomerLocationDetails" class="muted small">Waiting for customer location telemetry…</div>
+</div>
+</div>
+
+<div>
+<div class="eyebrow" style="margin-bottom:6px">Live Customer Support message thread</div>
+<div class="hb-chat-feed" id="adminSupportFeed" style="max-height:210px;margin-top:0">
+<div class="empty">No messages received from customers yet.</div>
+</div>
+<form id="adminReplyForm" style="display:flex;gap:8px;margin-top:8px">
+<input id="adminReplyInput" type="text" maxlength="500" placeholder="Reply directly to customer…" required style="flex:1;border:1px solid #dce3ec;border-radius:8px;padding:10px 12px;background:#fff">
+<button class="primary" type="submit">Send reply</button>
+</form>
+</div>
+</div>
+</div>
 </section>
 
+<!-- MODALS -->
 <div id="balanceInfoModal" class="details-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="balanceInfoTitle">
 <div class="details-panel" style="max-width:500px">
 <div class="section-title">
@@ -1163,8 +1274,8 @@ aria-label="Search transactions"
 <div class="details-panel">
 <div class="section-title">
 <div>
-<div class="eyebrow">Customer record</div>
-<h2 id="customerDetailsTitle">Customer details</h2>
+<div class="eyebrow">Customer profile &amp; ledger</div>
+<h2 id="customerDetailsTitle">View &amp; Edit Customer Profile</h2>
 </div>
 <button class="secondary" id="closeCustomerDetails" type="button">Close</button>
 </div>
@@ -1332,6 +1443,7 @@ let currentProfile = null;
 let currentIsAdmin = false;
 let adjustmentMode = "credit";
 let editingCustomerId = null;
+let editingTxDateId = null;
 let allCustomerTransactions = [];
 let showingAllTransactions = false;
 let customerTxFilter = "all";
@@ -2220,7 +2332,9 @@ showMessage("authMessage", "Sessions use encrypted transport, automatic inactivi
 });
 
 function toLocalDateTimeInputValue(date = new Date()) {
-const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+const parsed = date instanceof Date ? date : new Date(date);
+const valid = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+const local = new Date(valid.getTime() - valid.getTimezoneOffset() * 60000);
 return local.toISOString().slice(0, 16);
 }
 
@@ -2304,6 +2418,7 @@ accountNumberRevealed = false;
 virtualCardDetailsRevealed = false;
 virtualCardFrozen = false;
 editingCustomerId = null;
+editingTxDateId = null;
 showOnly("authView");
 setAuthMode("login");
 }
@@ -2710,8 +2825,37 @@ await syncSupportFromSupabase();
 await refreshCustomerPinStatus();
 }
 
+// =========================================================================
+// ADMINISTRATOR DASHBOARD FUNCTIONS (PROFILES, APPROVALS, TX DATE EDIT)
+// =========================================================================
 let adminCustomerProfiles = [];
 let adminCustomerAccounts = [];
+
+async function saveCustomerProfileChanges(userId, updates) {
+const full_name = String(updates.full_name || "").trim();
+const email = String(updates.email || "").trim();
+const phone_number = String(updates.phone_number || "").trim();
+if (!full_name) {
+throw new Error("Customer full name cannot be empty.");
+}
+if (!email) {
+throw new Error("Customer email cannot be empty.");
+}
+const payload = {
+full_name,
+email,
+phone_number
+};
+if (updates.approval_status) payload.approval_status = updates.approval_status;
+if (updates.account_status) payload.account_status = updates.account_status;
+
+const { error } = await supabaseClient.from("profiles").update(payload).eq("id", userId);
+if (error) throw error;
+editingCustomerId = null;
+await loadAdminData();
+showMessage("adminMessage", `Saved profile updates for "${full_name}".`, "success");
+return true;
+}
 
 async function saveCustomerName(userId, newName) {
 const trimmed = String(newName || "").trim();
@@ -2729,22 +2873,55 @@ return true;
 
 function renderAdminCustomers() {
 populateAdminCustomerDropdown();
-const query = String($("adminCustomerSearch").value || "").trim().toLowerCase();
+const query = String($("adminCustomerSearch")?.value || "").trim().toLowerCase();
+const approvalFilter = String($("adminCustomerApprovalFilter")?.value || "all").toLowerCase();
+const accessFilter = String($("adminCustomerAccessFilter")?.value || "all").toLowerCase();
+
 const matches = adminCustomerProfiles.filter(p => {
 const account = adminCustomerAccounts.find(a => a.user_id === p.id);
-return [p.full_name, p.email, p.phone_number, account?.account_number, account?.routing_number].some(v => String(v || "").toLowerCase().includes(query));
+const appStatus = String(p.approval_status || "pending").toLowerCase();
+const accStatus = String(p.account_status || "active").toLowerCase();
+
+const matchesApproval = approvalFilter === "all" || appStatus === approvalFilter;
+const matchesAccess = accessFilter === "all" || accStatus === accessFilter;
+const matchesQuery = !query || [p.full_name, p.email, p.phone_number, account?.account_number, account?.routing_number]
+.some(v => String(v || "").toLowerCase().includes(query));
+
+return matchesApproval && matchesAccess && matchesQuery;
 });
+
 $("adminCustomers").innerHTML = matches.length ? matches.map(p => {
 const accessStatus = p.account_status || "active";
+const approvalStatus = p.approval_status || "pending";
 const customerAccount = adminCustomerAccounts.find(a => a.user_id === p.id);
 const accountNumber = customerAccount?.account_number || "Not assigned";
 const routingNumber = customerAccount?.routing_number || (customerAccount ? DEFAULT_ROUTING_NUMBER : "Not assigned");
+const balanceText = customerAccount ? money(customerAccount.balance) : "$0.00";
 const isEditing = editingCustomerId === p.id;
 const nameBlock = isEditing
-? `<div class="inline-edit-box"><input type="text" id="editNameInput-${safe(p.id)}" value="${safe(p.full_name || "")}" maxlength="100" aria-label="Edit customer name"><button class="primary" type="button" data-save-name="${safe(p.id)}">Save name</button><button class="secondary" type="button" data-cancel-edit-name="true">Cancel</button></div>`
-: `<div class="customer-name">${safe(p.full_name)}</div>`;
-return `<div class="customer-item"><div>${nameBlock}<div class="customer-meta">${safe(p.email)} · ${safe(p.phone_number)}</div><div class="customer-meta">Account number: <strong>${safe(accountNumber)}</strong> · Routing: <strong>${safe(routingNumber)}</strong></div><div class="customer-meta">Registered ${safe(p.created_at ? new Date(p.created_at).toLocaleDateString() : "—")} · Approval: <span class="pill ${safe(p.approval_status)}">${safe(p.approval_status)}</span> · Access: <span class="pill ${safe(accessStatus)}">${safe(accessStatus)}</span></div></div><div class="toolbar"><button class="secondary" type="button" data-edit-name="${safe(p.id)}">Edit name</button><button class="secondary" type="button" data-customer-details="${safe(p.id)}">View details</button><button class="secondary" type="button" data-reset-pin="${safe(p.id)}" data-customer-name="${safe(p.full_name || p.email || "this customer")}">Reset PIN</button>${p.approval_status !== "approved" ? `<button class="primary" type="button" data-profile="${safe(p.id)}" data-status="approved">Approve</button>` : ""}${p.approval_status !== "rejected" ? `<button class="danger" type="button" data-profile="${safe(p.id)}" data-status="rejected">Reject</button>` : ""}${accessStatus !== "suspended" ? `<button class="secondary" type="button" data-access-profile="${safe(p.id)}" data-access-status="suspended">Suspend</button>` : ""}${accessStatus !== "deactivated" ? `<button class="danger" type="button" data-access-profile="${safe(p.id)}" data-access-status="deactivated">Deactivate</button>` : ""}${accessStatus !== "active" ? `<button class="primary" type="button" data-access-profile="${safe(p.id)}" data-access-status="active">Reactivate</button>` : ""}<button class="danger" type="button" data-delete-customer="${safe(p.id)}" data-customer-name="${safe(p.full_name || p.email || "this customer")}">Delete account</button></div></div>`;
-}).join("") : '<div class="empty">No matching customer records found.</div>';
+? `<div class="inline-edit-box"><input type="text" id="editNameInput-${safe(p.id)}" value="${safe(p.full_name || "")}" maxlength="100" aria-label="Edit customer name"><button class="primary btn-xs" type="button" data-save-name="${safe(p.id)}">Save</button><button class="secondary btn-xs" type="button" data-cancel-edit-name="true">Cancel</button></div>`
+: `<div class="customer-name">${safe(p.full_name || "Unnamed Customer")} <span class="pill ${safe(approvalStatus)}">${safe(approvalStatus)}</span> <span class="pill ${safe(accessStatus)}">${safe(accessStatus)}</span></div>`;
+
+return `
+<div class="customer-item">
+<div style="min-width:0;flex:1">
+${nameBlock}
+<div class="customer-meta"><strong>Email:</strong> ${safe(p.email || "—")} · <strong>Phone:</strong> ${safe(p.phone_number || "—")}</div>
+<div class="customer-meta"><strong>Account:</strong> ${safe(accountNumber)} · <strong>Routing:</strong> ${safe(routingNumber)} · <strong>Balance:</strong> ${safe(balanceText)}</div>
+<div class="customer-meta">Registered ${safe(p.created_at ? new Date(p.created_at).toLocaleDateString() : "—")}</div>
+</div>
+<div class="toolbar">
+${approvalStatus !== "approved" ? `<button class="primary btn-xs" type="button" data-profile="${safe(p.id)}" data-status="approved">✓ Approve</button>` : ""}
+${approvalStatus !== "rejected" ? `<button class="danger btn-xs" type="button" data-profile="${safe(p.id)}" data-status="rejected">✕ Reject</button>` : ""}
+${accessStatus !== "suspended" ? `<button class="secondary btn-xs" type="button" data-access-profile="${safe(p.id)}" data-access-status="suspended">Suspend</button>` : ""}
+${accessStatus !== "active" ? `<button class="primary btn-xs" type="button" data-access-profile="${safe(p.id)}" data-access-status="active">Reactivate</button>` : ""}
+<button class="secondary btn-xs" type="button" data-customer-details="${safe(p.id)}">View &amp; Edit Profile</button>
+<button class="secondary btn-xs" type="button" data-reset-pin="${safe(p.id)}" data-customer-name="${safe(p.full_name || p.email || "this customer")}">Reset PIN</button>
+<button class="danger btn-xs" type="button" data-delete-customer="${safe(p.id)}" data-customer-name="${safe(p.full_name || p.email || "this customer")}">Delete Profile</button>
+</div>
+</div>
+`;
+}).join("") : '<div class="empty">No matching customer profiles found.</div>';
 }
 
 function populateAdminCustomerDropdown() {
@@ -2816,12 +2993,12 @@ if (statusEl) statusEl.textContent = "Failed to publish announcement: " + err.me
 }
 
 async function deleteAdminCustomer(userId, customerLabel = "this customer") {
-if (!confirm(`Are you sure you want to permanently delete ${customerLabel}'s account and immediately block their login access? This will remove their profile, account record, and transaction history.`)) return false;
+if (!confirm(`Are you sure you want to permanently delete ${customerLabel}'s profile and immediately block their login access? This removes their profile, account record, and transaction history.`)) return false;
 const { error } = await supabaseClient.rpc("admin_delete_demo_customer", { p_user_id: userId });
 if (error) throw error;
 $("customerDetailsModal").classList.add("hidden");
 await loadAdminData();
-showMessage("adminMessage", "Customer account deleted and login access blocked.", "success");
+showMessage("adminMessage", "Customer profile deleted and login access blocked.", "success");
 return true;
 }
 
@@ -2837,8 +3014,8 @@ async function showCustomerDetails(userId) {
 const p = adminCustomerProfiles.find(x => x.id === userId);
 if (!p) return;
 const account = adminCustomerAccounts.find(a => a.user_id === userId);
-$("customerDetailsTitle").textContent = p.full_name || "Customer details";
-$("customerDetailsContent").innerHTML = '<div class="empty">Loading customer details…</div>';
+$("customerDetailsTitle").textContent = p.full_name || "Customer Profile";
+$("customerDetailsContent").innerHTML = '<div class="empty">Loading customer profile &amp; ledger…</div>';
 $("customerDetailsModal").classList.remove("hidden");
 try {
 const { data: history, error } = await supabaseClient
@@ -2849,21 +3026,88 @@ const { data: history, error } = await supabaseClient
 .order("id", { ascending: false })
 .limit(50);
 if (error) throw error;
+
 const cells = [
-["Full name", p.full_name || "—"], ["Email", p.email || "—"], ["Phone", p.phone_number || "—"],
-["Account number", account?.account_number || "Not assigned"], ["Routing number", account?.routing_number || (account ? DEFAULT_ROUTING_NUMBER : "Not assigned")],
+["Account number", account?.account_number || "Not assigned"],
+["Routing number", account?.routing_number || (account ? DEFAULT_ROUTING_NUMBER : "Not assigned")],
 ["Account type", account?.account_type || "—"],
-["Account balance", account ? money(account.balance) : "—"], ["Registration approval", p.approval_status || "—"],
-["Account access", p.account_status || "active"], ["Registered", p.created_at ? new Date(p.created_at).toLocaleString() : "—"]
+["Account balance", account ? money(account.balance) : "—"],
+["Registered date", p.created_at ? new Date(p.created_at).toLocaleString() : "—"],
+["User ID", p.id || "—"]
 ];
-const summary = `<div class="details-grid">${cells.map(([label, value]) => `<div class="detail-cell"><div class="muted">${safe(label)}</div><div class="detail-value">${safe(value)}</div></div>`).join("")}</div>`;
-const editNameSection = currentIsAdmin ? `<div class="section" style="padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label for="modalCustomerNameInput" style="font-size:12px;font-weight:750">Edit customer name:</label><input id="modalCustomerNameInput" type="text" value="${safe(p.full_name || "")}" maxlength="100" style="border:1px solid #dce3ec;border-radius:8px;padding:7px 10px;min-width:220px"><button class="primary" type="button" data-modal-save-name="${safe(userId)}">Save name</button></div>` : "";
-const rows = history?.length ? history.map(t => `<tr><td>${safe(t.created_at ? new Date(t.created_at).toLocaleString() : "—")}</td><td>${safe(formatTxLabel(t.description || t.reference, t.status))}</td><td>${safe(t.transaction_type || "—")}</td><td>${money(t.amount)}</td><td><span class="pill ${safe(String(t.status || "").toLowerCase())}">${safe(t.status || "—")}</span></td><td>${currentIsAdmin ? `<button class="danger" type="button" data-delete-tx="${safe(t.id)}" data-detail-user="${safe(userId)}">Delete</button>` : ""}</td></tr>`).join("") : '<tr><td colspan="6" class="empty">No transaction history found.</td></tr>';
-const dangerZone = currentIsAdmin ? `<div class="section" style="padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><strong>Delete customer account</strong><div class="muted small">Removes profile, account record, and transactions and immediately denies login.</div></div><button class="danger" type="button" data-delete-customer="${safe(userId)}" data-customer-name="${safe(p.full_name || p.email || "this customer")}">Delete account</button></div>` : "";
-$("customerDetailsContent").innerHTML = summary + editNameSection + `<div class="section"><h3>Transaction history</h3><div class="table-wrap"><table><thead><tr><th>Date &amp; time</th><th>Description</th><th>Type</th><th>Amount</th><th>Status</th>${currentIsAdmin ? "<th>Action</th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div><p class="fineprint">All account balances and transactions shown are recorded on the account ledger.</p></div>` + dangerZone;
+const accountSummary = `<div class="details-grid" style="margin-bottom:16px">${cells.map(([label, value]) => `<div class="detail-cell"><div class="muted">${safe(label)}</div><div class="detail-value">${safe(value)}</div></div>`).join("")}</div>`;
+
+const editProfileFormHtml = currentIsAdmin ? `
+<form id="modalEditProfileForm" data-modal-user-id="${safe(userId)}" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin-bottom:16px">
+<div class="eyebrow" style="color:#9a7428;margin-bottom:8px">Edit Customer Profile &amp; Status</div>
+<div class="details-grid">
+<div class="field" style="margin:4px 0">
+<label for="modalProfileName">Full Name</label>
+<input id="modalProfileName" type="text" value="${safe(p.full_name || "")}" maxlength="100" required>
+</div>
+<div class="field" style="margin:4px 0">
+<label for="modalProfileEmail">Email Address</label>
+<input id="modalProfileEmail" type="email" value="${safe(p.email || "")}" maxlength="140" required>
+</div>
+<div class="field" style="margin:4px 0">
+<label for="modalProfilePhone">Phone Number</label>
+<input id="modalProfilePhone" type="tel" value="${safe(p.phone_number || "")}" maxlength="40">
+</div>
+<div class="field" style="margin:4px 0">
+<label for="modalProfileApproval">Registration Approval</label>
+<select id="modalProfileApproval">
+<option value="pending" ${(p.approval_status || "pending") === "pending" ? "selected" : ""}>Pending</option>
+<option value="approved" ${p.approval_status === "approved" ? "selected" : ""}>Approved</option>
+<option value="rejected" ${p.approval_status === "rejected" ? "selected" : ""}>Rejected</option>
+</select>
+</div>
+<div class="field" style="margin:4px 0">
+<label for="modalProfileAccess">Account Access Status</label>
+<select id="modalProfileAccess">
+<option value="active" ${(p.account_status || "active") === "active" ? "selected" : ""}>Active</option>
+<option value="suspended" ${p.account_status === "suspended" ? "selected" : ""}>Suspended</option>
+<option value="deactivated" ${p.account_status === "deactivated" ? "selected" : ""}>Deactivated</option>
+</select>
+</div>
+</div>
+<div class="toolbar" style="margin-top:12px">
+<button class="primary" type="submit" id="modalSaveProfileBtn">Save Profile Changes</button>
+</div>
+<div id="modalProfileFeedback" aria-live="polite"></div>
+</form>
+` : "";
+
+const rows = history?.length ? history.map(t => `<tr><td>${safe(t.created_at ? new Date(t.created_at).toLocaleString() : "—")}</td><td>${safe(formatTxLabel(t.description || t.reference, t.status))}</td><td>${safe(t.transaction_type || "—")}</td><td>${money(t.amount)}</td><td><span class="pill ${safe(String(t.status || "").toLowerCase())}">${safe(t.status || "—")}</span></td><td>${currentIsAdmin ? `<button class="danger btn-xs" type="button" data-delete-tx="${safe(t.id)}" data-detail-user="${safe(userId)}">Delete</button>` : ""}</td></tr>`).join("") : '<tr><td colspan="6" class="empty">No transaction history found.</td></tr>';
+const dangerZone = currentIsAdmin ? `<div class="section" style="padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><strong>Delete customer profile</strong><div class="muted small">Permanently removes profile, account record, and transactions and blocks login.</div></div><button class="danger" type="button" data-delete-customer="${safe(userId)}" data-customer-name="${safe(p.full_name || p.email || "this customer")}">Delete profile</button></div>` : "";
+$("customerDetailsContent").innerHTML = editProfileFormHtml + accountSummary + `<div class="section"><h3>Transaction history</h3><div class="table-wrap"><table><thead><tr><th>Date &amp; time</th><th>Description</th><th>Type</th><th>Amount</th><th>Status</th>${currentIsAdmin ? "<th>Action</th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div></div>` + dangerZone;
 } catch (err) {
-$("customerDetailsContent").innerHTML = `<div class="message error">${safe(err.message || "Unable to load transaction history.")}</div>`;
+$("customerDetailsContent").innerHTML = `<div class="message error">${safe(err.message || "Unable to load customer details.")}</div>`;
 }
+}
+
+async function updatePendingTransactionDateTime(transactionId, rawDateTimeValue) {
+if (!rawDateTimeValue || Number.isNaN(new Date(rawDateTimeValue).getTime())) {
+throw new Error("Please choose a valid date and time.");
+}
+const isoString = new Date(rawDateTimeValue).toISOString();
+
+// Try direct table update first; fall back to RPC if configured in Supabase
+const { error: directErr } = await supabaseClient
+.from("transactions")
+.update({ created_at: isoString })
+.eq("id", Number(transactionId));
+
+if (directErr) {
+const { error: rpcErr } = await supabaseClient.rpc("admin_update_transaction_timestamp", {
+p_transaction_id: Number(transactionId),
+p_created_at: isoString
+});
+if (rpcErr) throw directErr;
+}
+
+editingTxDateId = null;
+await loadAdminData();
+showMessage("adminMessage", "Pending transaction date & time updated.", "success");
 }
 
 async function deleteAdminTransaction(transactionId) {
@@ -2880,26 +3124,65 @@ const q = String($("adminTxSearch")?.value || "").trim().toLowerCase();
 const statusFilter = String($("adminTxStatusFilter")?.value || "all").toLowerCase();
 const filtered = adminTransactionsCache.filter(t => {
 const st = String(t.status || "").trim().toLowerCase();
+const customerProfile = adminCustomerProfiles.find(p => p.id === t.user_id);
 const matchesStatus = statusFilter === "all" || st === statusFilter;
-const matchesQuery = !q || [t.user_id, t.description, t.recipient_account_name, t.recipient_account_number, t.transaction_type, t.status]
-.some(v => String(v || "").toLowerCase().includes(q));
+const matchesQuery = !q || [
+t.user_id,
+customerProfile?.full_name,
+customerProfile?.email,
+t.description,
+t.recipient_account_name,
+t.recipient_account_number,
+t.transaction_type,
+t.status
+].some(v => String(v || "").toLowerCase().includes(q));
 return matchesStatus && matchesQuery;
 });
+
 $("adminTransactions").innerHTML = filtered.length ? filtered.map(t => {
 const type = String(t.transaction_type || "").trim().toLowerCase();
 const statusLower = String(t.status || "").trim().toLowerCase();
+const isPending = statusLower === "pending";
+const isEditingThisDate = String(editingTxDateId) === String(t.id);
+const customerProfile = adminCustomerProfiles.find(p => p.id === t.user_id);
+const customerLabel = customerProfile ? `${customerProfile.full_name} (${customerProfile.email})` : t.user_id;
 
-const reviewBtns = statusLower === "pending"
-? `<button class="primary" type="button" data-review="${safe(t.id)}" data-new-status="Successful">Approve</button> <button class="secondary" type="button" data-review="${safe(t.id)}" data-new-status="Declined">Decline</button> <button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Rejected">Reject</button>`
+const formattedDate = t.created_at ? new Date(t.created_at).toLocaleString() : "—";
+const defaultInputVal = toLocalDateTimeInputValue(t.created_at || new Date());
+
+const dateCellHtml = isEditingThisDate
+? `<div><strong>${safe(formattedDate)}</strong></div>
+<div class="tx-dt-edit-box">
+<input type="datetime-local" id="txDtInput-${safe(t.id)}" value="${safe(defaultInputVal)}" aria-label="New date and time">
+<button class="primary btn-xs" type="button" data-save-tx-dt="${safe(t.id)}">Save</button>
+<button class="secondary btn-xs" type="button" data-cancel-tx-dt="true">Cancel</button>
+</div>`
+: `<div>${safe(formattedDate)}</div>${isPending ? `<button class="secondary btn-xs" style="margin-top:4px" type="button" data-edit-tx-dt="${safe(t.id)}">✎ Edit Date/Time</button>` : ""}`;
+
+const reviewBtns = isPending
+? `<button class="primary btn-xs" type="button" data-review="${safe(t.id)}" data-new-status="Successful">✓ Approve</button>
+<button class="secondary btn-xs" type="button" data-review="${safe(t.id)}" data-new-status="Declined">Decline</button>
+<button class="danger btn-xs" type="button" data-review="${safe(t.id)}" data-new-status="Rejected">Reject</button>`
 : (statusLower === "successful" || statusLower === "completed" || statusLower === "approved")
-? `<button class="danger" type="button" data-review="${safe(t.id)}" data-new-status="Reversed">Reverse</button>`
+? `<button class="danger btn-xs" type="button" data-review="${safe(t.id)}" data-new-status="Reversed">Reverse</button>`
 : "";
 
-const deleteBtn = `<button class="danger" type="button" data-delete-tx="${safe(t.id)}">Delete</button>`;
+const deleteBtn = `<button class="danger btn-xs" type="button" data-delete-tx="${safe(t.id)}">Delete</button>`;
 const action = `<div class="toolbar">${reviewBtns}${deleteBtn}</div>`;
 const prefix = type === "credit" ? "+" : type === "debit" ? "−" : "";
 const amountClass = type === "credit" ? "amount-credit" : type === "debit" ? "amount-debit" : "";
-return `<tr><td>${safe(t.created_at ? new Date(t.created_at).toLocaleString() : "—")}</td><td>${safe(t.user_id)}</td><td>${safe(formatTxLabel(t.description, t.status))}</td><td>${safe(t.recipient_account_name || "—")}</td><td>${safe(t.recipient_account_number || "—")}</td><td>${safe(t.transaction_type || "—")}</td><td class="${amountClass}">${prefix}${money(t.amount)}</td><td><span class="pill ${safe(statusLower)}">${safe(t.status || "—")}</span></td><td>${action}</td></tr>`;
+
+return `<tr>
+<td>${dateCellHtml}</td>
+<td><div style="font-weight:700;color:var(--navy)">${safe(customerProfile?.full_name || "Customer")}</div><div class="muted small">${safe(customerProfile?.email || t.user_id)}</div></td>
+<td>${safe(formatTxLabel(t.description, t.status))}</td>
+<td>${safe(t.recipient_account_name || "—")}</td>
+<td>${safe(t.recipient_account_number || "—")}</td>
+<td>${safe(t.transaction_type || "—")}</td>
+<td class="${amountClass}">${prefix}${money(t.amount)}</td>
+<td><span class="pill ${safe(statusLower)}">${safe(t.status || "—")}</span></td>
+<td>${action}</td>
+</tr>`;
 }).join("") : '<tr><td colspan="9" class="empty">No matching transactions found.</td></tr>';
 }
 
@@ -3775,7 +4058,38 @@ btn.disabled = false;
 }
 });
 
+// ADMIN TRANSACTIONS TABLE INTERACTIONS (Edit Date/Time, Approve, Decline, Reject, Reverse, Delete)
 $("adminTransactions").addEventListener("click", async e => {
+const editDtBtn = e.target.closest("button[data-edit-tx-dt]");
+if (editDtBtn) {
+editingTxDateId = editDtBtn.dataset.editTxDt;
+renderAdminTransactionsTable();
+const dtInput = $(`txDtInput-${editingTxDateId}`);
+if (dtInput) dtInput.focus();
+return;
+}
+
+if (e.target.closest("button[data-cancel-tx-dt]")) {
+editingTxDateId = null;
+renderAdminTransactionsTable();
+return;
+}
+
+const saveDtBtn = e.target.closest("button[data-save-tx-dt]");
+if (saveDtBtn) {
+const txId = saveDtBtn.dataset.saveTxDt;
+const dtInput = $(`txDtInput-${txId}`);
+saveDtBtn.disabled = true;
+try {
+await updatePendingTransactionDateTime(txId, dtInput?.value);
+} catch (err) {
+showMessage("adminMessage", err.message || "Unable to update transaction date & time.", "error");
+} finally {
+if (saveDtBtn) saveDtBtn.disabled = false;
+}
+return;
+}
+
 const delBtn = e.target.closest("button[data-delete-tx]");
 if (delBtn) {
 delBtn.disabled = true;
@@ -3788,6 +4102,7 @@ if (delBtn) delBtn.disabled = false;
 }
 return;
 }
+
 const btn = e.target.closest("button[data-review]");
 if (!btn) return;
 const newStatus = btn.dataset.newStatus;
@@ -3808,29 +4123,47 @@ btn.disabled = false;
 }
 });
 
-$("customerDetailsContent").addEventListener("click", async e => {
-const saveModalNameBtn = e.target.closest("button[data-modal-save-name]");
-if (saveModalNameBtn) {
-const userId = saveModalNameBtn.dataset.modalSaveName;
-const input = $("modalCustomerNameInput");
-saveModalNameBtn.disabled = true;
+// MODAL CUSTOMER PROFILE FORM & ACTIONS
+$("customerDetailsContent").addEventListener("submit", async e => {
+const form = e.target.closest("#modalEditProfileForm");
+if (!form) return;
+e.preventDefault();
+const userId = form.dataset.modalUserId;
+const saveBtn = $("modalSaveProfileBtn");
+saveBtn.disabled = true;
 try {
-const ok = await saveCustomerName(userId, input?.value);
-if (ok) await showCustomerDetails(userId);
+await saveCustomerProfileChanges(userId, {
+full_name: $("modalProfileName")?.value,
+email: $("modalProfileEmail")?.value,
+phone_number: $("modalProfilePhone")?.value,
+approval_status: $("modalProfileApproval")?.value,
+account_status: $("modalProfileAccess")?.value
+});
+await showCustomerDetails(userId);
+const fb = $("modalProfileFeedback");
+if (fb) {
+fb.className = "message success";
+fb.textContent = "Profile changes saved.";
+}
 } catch (err) {
-$("customerDetailsContent").insertAdjacentHTML("afterbegin", `<div class="message error">${safe(err.message || "Unable to update customer name.")}</div>`);
+const fb = $("modalProfileFeedback");
+if (fb) {
+fb.className = "message error";
+fb.textContent = err.message || "Unable to save profile changes.";
+}
 } finally {
-if (saveModalNameBtn) saveModalNameBtn.disabled = false;
+if (saveBtn) saveBtn.disabled = false;
 }
-return;
-}
+});
+
+$("customerDetailsContent").addEventListener("click", async e => {
 const delCustBtn = e.target.closest("button[data-delete-customer]");
 if (delCustBtn) {
 delCustBtn.disabled = true;
 try {
 await deleteAdminCustomer(delCustBtn.dataset.deleteCustomer, delCustBtn.dataset.customerName);
 } catch (err) {
-$("customerDetailsContent").insertAdjacentHTML("afterbegin", `<div class="message error">${safe(err.message || "Unable to delete customer account.")}</div>`);
+$("customerDetailsContent").insertAdjacentHTML("afterbegin", `<div class="message error">${safe(err.message || "Unable to delete customer profile.")}</div>`);
 } finally {
 if (delCustBtn) delCustBtn.disabled = false;
 }
@@ -3852,13 +4185,15 @@ if (delBtn) delBtn.disabled = false;
 $("adminRefresh").addEventListener("click", async () => {
 try {
 await loadAdminData();
-showMessage("adminMessage", "Records refreshed.", "success");
+showMessage("adminMessage", "All records refreshed.", "success");
 } catch (e) {
 showMessage("adminMessage", e.message, "error");
 }
 });
 
-$("adminCustomerSearch").addEventListener("input", renderAdminCustomers);
+$("adminCustomerSearch")?.addEventListener("input", renderAdminCustomers);
+$("adminCustomerApprovalFilter")?.addEventListener("change", renderAdminCustomers);
+$("adminCustomerAccessFilter")?.addEventListener("change", renderAdminCustomers);
 
 $("adminCustomers").addEventListener("click", async e => {
 const resetPinBtn = e.target.closest("button[data-reset-pin]");
@@ -3906,7 +4241,7 @@ delCust.disabled = true;
 try {
 await deleteAdminCustomer(delCust.dataset.deleteCustomer, delCust.dataset.customerName);
 } catch (err) {
-showMessage("adminMessage", err.message || "Unable to delete customer account.", "error");
+showMessage("adminMessage", err.message || "Unable to delete customer profile.", "error");
 } finally {
 if (delCust) delCust.disabled = false;
 }
